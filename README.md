@@ -3607,7 +3607,7 @@ flowchart LR
 
 ### 4.1.4. Approach driven ViewPoints Diagrams
 
-Los viewpoints seleccionados permiten observar la arquitectura desde tres perspectivas complementarias: estructura de contenedores, organización interna de un servicio y comportamiento de un flujo crítico.
+Los viewpoints seleccionados permiten observar la arquitectura desde perspectivas complementarias: estructura de contenedores, organización interna de un servicio, modelo de clases, actividades, estados y comportamiento de un flujo crítico.
 
 <p align="center">
   <img src="assets/images/architecture/viewpoints-diagram.svg" alt="GigMap architecture viewpoints" width="1000">
@@ -3710,6 +3710,85 @@ sequenceDiagram
   Concerts-->>Gateway: 201 Created
   Gateway-->>App: Respuesta con el concierto
   App-->>Artist: Muestra evento publicado
+```
+
+**UML Class Viewpoint - Agregado Concert**
+
+El diagrama muestra el modelo objetivo del agregado en `concerts-service`. El artista y los asistentes se representan mediante identificadores, porque `User` pertenece a `iam-service`.
+
+```mermaid
+classDiagram
+  class Concert {
+    +Long id
+    +String title
+    +LocalDateTime datehour
+    +String description
+    +String imageUrl
+    +Long userId
+    +Set~Long~ attendeeIds
+  }
+  class Venue {
+    +Long id
+    +String name
+    +BigDecimal latitude
+    +BigDecimal longitude
+    +String address
+    +Integer capacity
+  }
+  class Platform {
+    +Long id
+    +String name
+    +String imageUrl
+  }
+  class ConcertStatus {
+    <<enumeration>>
+    BORRADOR
+    PUBLICADO
+    ENCURSO
+    FINALIZADO
+    CANCELADO
+  }
+  class Genre {
+    <<enumeration>>
+  }
+  Concert "0..*" --> "1" Venue
+  Concert "0..*" --> "0..1" Platform
+  Concert --> ConcertStatus
+  Concert --> Genre
+```
+
+**UML Activity Viewpoint - Confirmar asistencia**
+
+```mermaid
+flowchart TB
+  Start((Inicio)) --> Request[Solicitar asistencia]
+  Request --> Token{¿JWT válido?}
+  Token -->|No| Denied[Rechazar la solicitud]
+  Token -->|Sí| Concert{¿Existe el concierto?}
+  Concert -->|No| Error[Responder error]
+  Concert -->|Sí| User{¿Existe el usuario en iam-service?}
+  User -->|No| Error
+  User -->|Sí| Duplicate{¿Asistencia ya registrada?}
+  Duplicate -->|Sí| Conflict[Responder 409 Conflict]
+  Duplicate -->|No| Save[Guardar asistencia]
+  Save --> Response[Devolver concierto actualizado]
+  Denied --> End((Fin))
+  Error --> End
+  Conflict --> End
+  Response --> End
+```
+
+**UML State Viewpoint - ConnectionRequest**
+
+Una solicitud solo puede resolverse mientras está pendiente. Al aceptarla se crea la conexión entre ambos usuarios.
+
+```mermaid
+stateDiagram-v2
+  [*] --> PENDING: crear solicitud
+  PENDING --> ACCEPTED: aceptar y crear conexión
+  PENDING --> REJECTED: rechazar
+  ACCEPTED --> [*]
+  REJECTED --> [*]
 ```
 
 ### 4.1.5. Relational/Non Relational Database Diagram
