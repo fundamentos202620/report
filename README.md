@@ -267,6 +267,15 @@ URL de repositorio del reporte del proyecto: `https://github.com/fundamentos2026
       - [5.3.3.6. Software Deployment Evidence for Sprint Review](#5336-software-deployment-evidence-for-sprint-review)
       - [5.3.3.7. Team Collaboration Insights during Sprint](#5337-team-collaboration-insights-during-sprint)
       - [5.3.3.8. Kanban Board](#5338-kanban-board)
+    - [5.3.4. Sprint 4](#534-sprint-4)
+      - [5.3.4.1. Sprint Backlog 4](#5341-sprint-backlog-4)
+      - [5.3.4.2. Development Evidence for Sprint Review](#5342-development-evidence-for-sprint-review)
+      - [5.3.4.3. Testing Suite Evidence for Sprint Review](#5343-testing-suite-evidence-for-sprint-review)
+      - [5.3.4.4. Execution Evidence for Sprint Review](#5344-execution-evidence-for-sprint-review)
+      - [5.3.4.5. Microservices Documentation Evidence for Sprint Review](#5345-microservices-documentation-evidence-for-sprint-review)
+      - [5.3.4.6. Software Deployment Evidence for Sprint Review](#5346-software-deployment-evidence-for-sprint-review)
+      - [5.3.4.7. Team Collaboration Insights during Sprint](#5347-team-collaboration-insights-during-sprint)
+      - [5.3.4.8. Kanban Board](#5348-kanban-board)
 
 
 ## **Student Outcome**
@@ -12140,3 +12149,1000 @@ El conteo no incluye los commits de esta sección. Hasta esta fecha, todos los c
 De los 16 work-items, 13 están en *Done* y 3 en *To-do*. La tabla refleja el estado del código y debe trasladarse al tablero del equipo.
 
 > **Pendiente:** captura y URL pública del tablero del Sprint 3.
+
+### 5.3.4 Sprint 4
+
+#### 5.3.4.1 Sprint Backlog 4
+
+El objetivo del Sprint 4 es completar la migración: extraer los eventos relacionados, retirar el monolito y desplegar todos los microservicios en Docker local. El Sprint implementa la Iteración 4 de ADD, descrita en la sección 4.3.5.
+
+| Id (User Story / driver) | Title | Task Id | Task | Description | Estimation (Hours) | Assigned To | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ADB-30 / US24, US30 | Ver eventos asociados y su detalle | T4-01 | Extraer eventos relacionados | Mover el contexto a `relatedevents-service` con base propia. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-33 / US24 | Ver eventos asociados | T4-02 | Publicar el listado general | Responder `GET /api/v1/related-events`. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-34 / US25 | Confirmar asistencia a eventos asociados | T4-03 | Corregir la participación | Responder 404 si el evento no existe y admitir eventos ya iniciados. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-34 / US34 | Crear evento asociado | T4-04 | Corregir la creación y la actualización | Usar el id de la ruta y validar la fecha al crear o cambiarla. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-31 | Retirar el monolito | T4-05 | Eliminar el monolito | Quitar módulo, contenedor, base y ruta general. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-37 | Proteger las rutas internas | T4-06 | Publicar solo rutas declaradas | Responder 404 a las demás rutas en el gateway. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-32 | Conservar el contrato público | T4-07 | Enrutar y desplegar en Docker Compose | Agregar ruta, contenedor y base del servicio nuevo. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-36 | Separar las capas de analytics | T4-08 | Aplicar CQRS en analytics | Separar los servicios de comando y consulta. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-35 | Probar cada microservicio | T4-09 | Probar relatedevents, analytics y notifications | Agregar pruebas unitarias y escenarios Cucumber. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-35 | Probar cada microservicio | T4-10 | Probar las rutas del gateway | Verificar el destino de cada ruta y los servicios caídos. | Pendiente del equipo | Pendiente del equipo | Done |
+| Ejecución | Disponibilidad | T4-11 | Responder 503 desde el gateway | Reemplazar el error 500 cuando un servicio no responde. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-38 | Completar la documentación OpenAPI | T4-12 | Documentar analytics y notifications | Agregar descripciones, errores y ejemplos. | Pendiente del equipo | Pendiente del equipo | Done |
+| US24, US25, US30, US34 | Eventos asociados | T4-13 | Especificar los criterios en Gherkin | Agregar los archivos `.feature` de las User Stories. | Pendiente del equipo | Pendiente del equipo | Done |
+| Evidencia | Ejecución | T4-14 | Preparar la colección de Postman | Reunir las operaciones del Sprint y los casos de error. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-30 a ADB-38 | Iteración 4 de ADD | T4-15 | Documentar la Iteración 4 y el ADR | Redactar 4.3.5 y ADR 0005. | Pendiente del equipo | Pendiente del equipo | Done |
+| US30 | Ver información detallada del evento asociado | T4-16 | Agregar la imagen del evento | Definir el campo con la aplicación móvil. | Pendiente del equipo | Pendiente del equipo | To-do |
+| US29 | Recibir notificaciones por interacciones sociales | T4-17 | Notificar los comentarios | Actualmente solo se notifican likes y publicaciones. | Pendiente del equipo | Pendiente del equipo | To-do |
+| ADB-32 | Conservar el contrato público | T4-18 | Probar la aplicación móvil contra el gateway | Verificar los flujos de la aplicación. | Pendiente del equipo | Pendiente del equipo | To-do |
+| GitFlow | Integración | T4-19 | Revisar e integrar las ramas en `develop` | Abrir y revisar los pull requests. | Pendiente del equipo | Pendiente del equipo | To-do |
+| Evidencia | Sprint Review | T4-20 | Reunir capturas, video e insights | Completar las evidencias pendientes. | Pendiente del equipo | Pendiente del equipo | To-do |
+
+El estado *Done* indica que la tarea está implementada y verificada localmente; su integración en `develop` corresponde a T4-19.
+
+> **Pendiente:** estimaciones, responsables y fechas del Sprint 4; captura y URL pública del tablero.
+
+#### 5.3.4.2 Development Evidence for Sprint Review
+
+Los principales avances fueron los siguientes:
+
+- **`relatedevents-service`.** Atiende `/api/v1/related-events` con la base `gigmap_relatedevents`.
+- **Retiro del monolito.** Se eliminaron su módulo, contenedor, base y ruta. El producto se ejecuta con siete microservicios y un gateway.
+- **`analytics-service`.** Separa los servicios de comando y consulta.
+- **`notifications-service`.** Valida los datos del dispositivo y documenta sus operaciones.
+- **Gateway.** Publica solo las rutas declaradas y responde 503 si un servicio no está disponible.
+
+Las estrategias aplicadas fueron Strangler Fig, que concluye en este Sprint, descomposición por subdominio, Database per Service y Anti-Corruption Layer. El detalle está en el ADR 0005 del repositorio `gigmap-backend`. La descomposición completa fue la siguiente:
+
+| Sprint | Contextos extraídos | Microservicios |
+| --- | --- | --- |
+| 1 | Analítica y notificaciones | `analytics-service`, `notifications-service` |
+| 2 | Identidad y conciertos | `iam-service`, `concerts-service` |
+| 3 | Comunidades y conexiones | `communities-service`, `connections-service` |
+| 4 | Eventos relacionados | `relatedevents-service` |
+
+También se corrigieron los siguientes problemas:
+
+| Problema | Corrección |
+| --- | --- |
+| La aplicación móvil consulta un listado inexistente | Se publica `GET /api/v1/related-events`. |
+| La actualización ignoraba el id de la ruta | El id de la ruta prevalece y el del cuerpo es opcional. |
+| La regla de fecha futura se validaba en la entidad, también al registrar participantes | La fecha se valida al crear o al cambiarla. |
+| Participar en un evento inexistente respondía 400 | Responde 404. |
+| El gateway respondía 500 con un servicio caído | Responde 503. |
+| Se podían registrar dispositivos sin usuario o sin token | Responde 400. |
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `6e64336` | docs(adr): record related events extraction and monolith retirement | Define service boundaries, gateway routes and the testing scope of Sprint 4. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `9193938` | refactor(relatedevents): extract related events and retire the monolith | Move the last context to its own service and database, publish only declared gateway routes, add the list used by the mobile app and correct updates and participation. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `c3b4705` | test(relatedevents): add executable behavior scenarios | Cover creation, queries, attendance, expired dates and unavailable services. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `59de607` | refactor(analytics): separate commands and queries and add tests | Move persistence out of the controller, document parameters and cover the service with unit and behavior tests. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `a78af21` | feat(notifications): validate device tokens and document examples | Answer 400 without user or token and describe every operation. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `e3a5879` | test(notifications): add dispatch and behavior tests | Cover notices of posts, likes and reminders with unit tests and Cucumber. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `f138200` | test(gateway): verify the destination of each route | Check every published path, token forwarding and that internal paths answer 404. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `867a391` | chore(common): log token failures with the logger | Remove console output from the authentication filter. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `93bb064` | docs(readme): describe the services after retiring the monolith | Update modules, routes, databases, variables and decisions. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `0b13d0b` | fix(gateway): answer 503 when a service cannot be reached | Replace the generic 500 response and verify it with a stopped service. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `31154f2` | docs(postman): add the Sprint 4 collection | Cover related events, analytics and notifications through the gateway. | 02/12/2026 |
+| fundamentos202620/report | `feature/add-iteration-4` | `3061ab2` | docs(report): add iteration 4 design | Describe the related events extraction and the retirement of the monolith. | 02/12/2026 |
+| fundamentos202620/report | `feature/add-iteration-4` | `e95fac4` | docs(report): complete iteration 4 analysis | Record build results, execution cases and remaining work. | 02/12/2026 |
+| fundamentos202620/gigmap-acceptance-tests | `feature/add-sprint-4-features` | `74771c4` | docs(features): add related events user stories | Describe US24, US25, US30 and US34 according to the published behavior. | 02/12/2026 |
+
+> **Pendiente:** los commits están en ramas locales. Tras publicarlos, verificar que los identificadores coincidan y agregar los pull requests.
+
+#### 5.3.4.3 Testing Suite Evidence for Sprint Review
+
+Las pruebas se ejecutan con `./mvnw -B clean verify` sobre H2 en memoria. El resultado fue de **257 pruebas, sin fallos ni errores**.
+
+| Módulo | Unitarias | Integración | Comportamiento (BDD) | Total |
+| --- | --- | --- | --- | --- |
+| `relatedevents-service` | 20 | 5 | 16 | 41 |
+| `analytics-service` | 3 | 1 | 9 | 13 |
+| `notifications-service` | 9 | 3 | 8 | 20 |
+| `gateway` | 0 | 20 | 0 | 20 |
+| `iam-service` | 5 | 10 | 8 | 23 |
+| `concerts-service` | 28 | 8 | 9 | 45 |
+| `communities-service` | 28 | 13 | 15 | 56 |
+| `connections-service` | 19 | 10 | 10 | 39 |
+| **Total** | **112** | **70** | **75** | **257** |
+
+Los siete microservicios cuentan con pruebas unitarias y de comportamiento. Las pruebas de los adaptadores REST se cuentan como unitarias y las de rutas del gateway, como integración. La librería `common` no tiene pruebas propias.
+
+##### 5.3.4.3.1 Core unit tests y pruebas de integración
+
+Se presentan los módulos incorporados o modificados en este Sprint.
+
+| Módulo | Clase | Pruebas | Tipo |
+| --- | --- | --- | --- |
+| relatedevents-service | RelatedEventCommandServiceImplTest | 11 | Unitaria |
+| relatedevents-service | RelatedEventQueryServiceImplTest | 3 | Unitaria |
+| relatedevents-service | RestConcertsContextFacadeAdapterTest | 3 | Unitaria (adaptador) |
+| relatedevents-service | RestUsersContextFacadeAdapterTest | 3 | Unitaria (adaptador) |
+| relatedevents-service | OpenApiIntegrationTest | 2 | Integración |
+| relatedevents-service | RelatedEventIntegrationTest | 3 | Integración |
+| analytics-service | AnalyticsEventCommandServiceImplTest | 1 | Unitaria |
+| analytics-service | AnalyticsEventQueryServiceImplTest | 2 | Unitaria |
+| analytics-service | OpenApiIntegrationTest | 1 | Integración |
+| notifications-service | DeviceTokenCommandServiceImplTest | 2 | Unitaria |
+| notifications-service | NotificationCommandServiceImplTest | 1 | Unitaria |
+| notifications-service | NotificationDispatchServiceTest | 5 | Unitaria |
+| notifications-service | NotificationQueryServiceImplTest | 1 | Unitaria |
+| notifications-service | NotificationIntegrationTest | 2 | Integración |
+| notifications-service | OpenApiIntegrationTest | 1 | Integración |
+| gateway | GatewayRoutesTest | 20 | Integración |
+
+##### 5.3.4.3.2 Behavior tests
+
+Los escenarios se ejecutan sobre la API REST con Cucumber. Se simulan las respuestas de IAM y concerts, y el envío a Firebase.
+
+| User Story / driver | Feature file | Escenarios |
+| --- | --- | --- |
+| US24, US25, US30, US34 | `relatedevents-service/src/test/resources/features/related-events.feature` | 16 |
+| ADB-35, ADB-36 | `analytics-service/src/test/resources/features/analytics.feature` | 9 |
+| US29, ADB-35 | `notifications-service/src/test/resources/features/notifications.feature` | 8 |
+
+**`related-events.feature`**
+
+```gherkin
+Feature: Eventos asociados a un concierto
+  Como usuario
+  Quiero crear, consultar y asistir a eventos asociados a un concierto
+  Para conocer a otros fans
+
+  Background:
+    Given un usuario autenticado y un concierto publicado
+
+  @US34
+  Scenario: Crear un evento asociado
+    When crea el evento "Previa en el parque" para el concierto
+    Then el sistema debe responder con el código 201
+    And el evento "Previa en el parque" debe aparecer en el concierto con fecha y lugar
+
+  @US34
+  Scenario: Crear un evento para un concierto inexistente
+    When crea el evento "Previa" para un concierto inexistente
+    Then el sistema debe responder con el código 400
+
+  @US34
+  Scenario: Crear un evento con una fecha pasada
+    When crea el evento "Previa" con una fecha pasada
+    Then el sistema debe responder con el código 400
+
+  @US34
+  Scenario: Crear un evento sin el servicio de conciertos
+    Given el servicio de conciertos no está disponible
+    When crea el evento "Previa" para el concierto
+    Then el sistema debe responder con el código 503
+
+  @US34
+  Scenario: Cambiar el estado de un evento ya iniciado
+    Given el concierto tiene el evento ya iniciado "Previa"
+    When cambia su estado a "ENCURSO" sin repetir el id en el cuerpo
+    Then el sistema debe responder con el código 200
+    And el estado del evento debe ser "ENCURSO"
+
+  @US34
+  Scenario: Eliminar un evento
+    Given el concierto tiene el evento "Previa"
+    When elimina el evento
+    Then el sistema debe responder con el código 200
+    When consulta los eventos del concierto
+    Then el sistema debe responder con el código 404
+
+  @US24
+  Scenario: Ver los eventos de un concierto
+    Given el concierto tiene el evento "Previa en el parque"
+    When consulta los eventos del concierto
+    Then el sistema debe responder con el código 200
+    And la lista debe contener "Previa en el parque" con fecha y lugar
+
+  @US24
+  Scenario: Ver todos los eventos relacionados
+    Given el concierto tiene el evento "Previa en el parque"
+    When consulta todos los eventos relacionados
+    Then el sistema debe responder con el código 200
+    And la lista debe contener "Previa en el parque" con fecha y lugar
+
+  @US24
+  Scenario: Concierto sin eventos
+    When consulta los eventos del concierto
+    Then el sistema debe responder con el código 404
+
+  @US24
+  Scenario: Consultar sin autenticación
+    When un visitante sin token consulta los eventos
+    Then el sistema debe responder con el código 403
+
+  @US30
+  Scenario: Ver el detalle de un evento
+    Given el concierto tiene el evento "Previa en el parque"
+    When consulta el detalle del evento
+    Then el sistema debe responder con el código 200
+    And el detalle debe mostrar la ubicación, la fecha y la descripción
+
+  @US25
+  Scenario: Confirmar asistencia
+    Given el concierto tiene el evento "Previa"
+    When confirma su asistencia
+    Then el sistema debe responder con el código 200
+    And el usuario debe figurar como participante
+
+  @US25
+  Scenario: Confirmar asistencia a un evento ya iniciado
+    Given el concierto tiene el evento ya iniciado "Previa"
+    When confirma su asistencia
+    Then el sistema debe responder con el código 200
+    And el usuario debe figurar como participante
+
+  @US25
+  Scenario: Cancelar asistencia
+    Given el concierto tiene el evento "Previa"
+    And el usuario confirmó su asistencia
+    When cancela su asistencia
+    Then el sistema debe responder con el código 200
+    And el evento no debe tener participantes
+
+  @US25
+  Scenario: Confirmar asistencia a un evento inexistente
+    When confirma su asistencia a un evento inexistente
+    Then el sistema debe responder con el código 404
+
+  @US25
+  Scenario: Confirmar asistencia sin el servicio de usuarios
+    Given el concierto tiene el evento "Previa"
+    And el servicio de usuarios no está disponible
+    When confirma su asistencia
+    Then el sistema debe responder con el código 503
+```
+
+**`analytics.feature`**
+
+```gherkin
+Feature: Registrar y consultar eventos de analítica
+  Como equipo de GigMap
+  Quiero registrar las interacciones de los usuarios
+  Para calcular las métricas del producto
+
+  Scenario: Registrar un evento
+    When se registra el evento "ARTIST_FOLLOWED" con el detalle "artistId=2"
+    Then el sistema debe responder con el código 201
+    And el evento registrado debe ser "ARTIST_FOLLOWED"
+
+  Scenario: Registrar un tipo en minúsculas
+    When se registra el evento "map_viewed" con el detalle "lima"
+    Then el sistema debe responder con el código 201
+    And el evento registrado debe ser "MAP_VIEWED"
+
+  Scenario: Registrar un tipo inexistente
+    When se registra el evento "UNKNOWN" con el detalle "x"
+    Then el sistema debe responder con el código 400
+
+  Scenario: Registrar un evento sin usuario
+    When se registra un evento sin usuario
+    Then el sistema debe responder con el código 400
+
+  Scenario: Contar eventos por tipo
+    Given se registró el evento "ARTIST_FOLLOWED" con el detalle "artistId=2"
+    And se registró el evento "ARTIST_FOLLOWED" con el detalle "artistId=3"
+    And se registró el evento "MAP_VIEWED" con el detalle "lima"
+    When se cuentan los eventos "ARTIST_FOLLOWED" del último día
+    Then el total debe ser 2
+
+  Scenario: Contar fuera del periodo
+    Given se registró el evento "MAP_VIEWED" con el detalle "lima"
+    When se cuentan los eventos "MAP_VIEWED" de la semana anterior
+    Then el total debe ser 0
+
+  Scenario: Contar sin indicar el periodo
+    When se cuentan los eventos "MAP_VIEWED" sin indicar el periodo
+    Then el sistema debe responder con el código 400
+
+  Scenario: Consultar los enlaces externos visitados
+    Given se registró el evento "EXTERNAL_LINK_CLICKED" con el detalle "spotify"
+    And se registró el evento "MAP_VIEWED" con el detalle "lima"
+    When se consultan los enlaces externos visitados
+    Then el sistema debe responder con el código 200
+    And la lista debe contener solo "spotify"
+
+  Scenario: Registrar sin autenticación
+    When un visitante sin token registra un evento
+    Then el sistema debe responder con el código 403
+```
+
+**`notifications.feature`**
+
+```gherkin
+Feature: Recibir notificaciones
+  Como usuario
+  Quiero recibir avisos de mis interacciones y conciertos
+  Para mantenerme al tanto de la actividad
+
+  Background:
+    Given "Ana" registró el dispositivo "ana-phone"
+    And "Luis" registró el dispositivo "luis-phone"
+
+  @US29
+  Scenario: Recibir un aviso por un like
+    When "Luis" da like a una publicación de "Ana"
+    Then "Ana" debe tener 1 notificación con el título "Nueva interacción"
+    And el dispositivo "ana-phone" debe recibir 1 aviso
+    And "Luis" no debe tener notificaciones
+
+  @US29
+  Scenario: Avisar una publicación nueva a los demás usuarios
+    When "Ana" publica "Hola" en la comunidad "Rock Fans"
+    Then "Luis" debe tener 1 notificación con el título "Ana en Rock Fans"
+    And "Ana" no debe tener notificaciones
+
+  Scenario: Recibir el recordatorio de un concierto
+    When se envía a "Ana" el recordatorio del concierto "Rock Night"
+    Then "Ana" debe tener 1 notificación con el título "Recordatorio de Concierto: Rock Night"
+    And el dispositivo "ana-phone" debe recibir 1 aviso
+
+  Scenario: No repetir el recordatorio
+    When se envía a "Ana" el recordatorio del concierto "Rock Night"
+    And se envía a "Ana" el recordatorio del concierto "Rock Night"
+    Then "Ana" debe tener 1 notificación con el título "Recordatorio de Concierto: Rock Night"
+
+  Scenario: Registrar un dispositivo ya registrado
+    When "Ana" registra el dispositivo "ana-phone"
+    Then el sistema debe responder con el código 400
+
+  Scenario: Registrar un dispositivo sin usuario
+    When se registra un dispositivo sin usuario
+    Then el sistema debe responder con el código 400
+
+  Scenario: Enviar una notificación a un dispositivo
+    When se envía una notificación al dispositivo "ana-phone"
+    Then el sistema debe responder con el código 201
+    And el dispositivo "ana-phone" debe recibir 1 aviso
+
+  Scenario: Consultar sin autenticación
+    When un visitante sin token consulta las notificaciones
+    Then el sistema debe responder con el código 403
+```
+
+##### 5.3.4.3.3 Commits relacionados con Testing
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `c3b4705` | test(relatedevents): add executable behavior scenarios | Cover creation, queries, attendance, expired dates and unavailable services. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `59de607` | refactor(analytics): separate commands and queries and add tests | Move persistence out of the controller, document parameters and cover the service with unit and behavior tests. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `e3a5879` | test(notifications): add dispatch and behavior tests | Cover notices of posts, likes and reminders with unit tests and Cucumber. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `f138200` | test(gateway): verify the destination of each route | Check every published path, token forwarding and that internal paths answer 404. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `0b13d0b` | fix(gateway): answer 503 when a service cannot be reached | Replace the generic 500 response and verify it with a stopped service. | 02/12/2026 |
+| fundamentos202620/gigmap-acceptance-tests | `feature/add-sprint-4-features` | `74771c4` | docs(features): add related events user stories | Describe US24, US25, US30 and US34 according to the published behavior. | 02/12/2026 |
+
+> **Pendiente:** captura de la ejecución de las pruebas y del pipeline de GitHub Actions, que aún no se ha ejecutado sobre estas ramas. No se cubre el aviso por comentarios de US29 ni la imagen del evento de US30, que no están implementados.
+
+#### 5.3.4.4 Execution Evidence for Sprint Review
+
+La solución se ejecutó con Docker Compose el 02/12/2026, con datos de demostración. Las 17 operaciones de los servicios del Sprint respondieron con el código esperado: 14 a través del gateway y las 3 internas de notifications en el puerto del servicio. El detalle está en la sección 5.3.4.5. Además, se verificaron los casos de error:
+
+| Caso | Solicitud | Código | Mensaje |
+| --- | --- | --- | --- |
+| Consultar un concierto sin eventos | `GET /api/v1/related-events/concert/3` | 404 | – |
+| Crear para un concierto inexistente | `POST /api/v1/related-events` | 400 | Concert with id 999999 not found |
+| Crear con un organizador inexistente | `POST /api/v1/related-events` | 400 | User with id 999999 not found |
+| Crear con un tipo inexistente | `POST /api/v1/related-events` | 400 | No enum constant com.staybits.gigmapapi.relatedevents.domain.model.valueobjects.EventTy... |
+| Crear con una fecha pasada | `POST /api/v1/related-events` | 400 | Invalid JSON format or data type mismatch: datehour cannot be in the past |
+| Crear con un título de más de 200 caracteres | `POST /api/v1/related-events` | 400 | Invalid JSON format or data type mismatch: titulo cannot exceed 200 characters |
+| Actualizar un evento inexistente | `PUT /api/v1/related-events/999999` | 404 | – |
+| Actualizar con una fecha pasada | `PUT /api/v1/related-events/2` | 400 | datehour cannot be in the past |
+| Confirmar asistencia a un evento inexistente | `POST /api/v1/related-events/participants` | 404 | – |
+| Confirmar asistencia de un usuario inexistente | `POST /api/v1/related-events/participants` | 400 | User with id 999999 not found |
+| Consultar un evento inexistente | `GET /api/v1/related-events/999999` | 404 | – |
+| Registrar un tipo de analítica inexistente | `POST /api/v1/analytics/events` | 400 | No enum constant com.staybits.gigmapapi.analytics.domain.model.valueobjects.AnalyticsEv... |
+| Contar sin indicar el periodo | `GET /api/v1/analytics/count` | 400 | Required request parameter 'start' for method parameter type LocalDateTime is not present |
+| Registrar un dispositivo sin usuario | `POST /api/v1/device_tokens` | 400 | userId is required |
+| Registrar dos veces un dispositivo | `POST /api/v1/device_tokens` | 400 | Failed to create DeviceToken: Token already exists. |
+| Consultar un usuario sin notificaciones | `GET /api/v1/notifications/user/6` | 404 | – |
+| Consultar eventos sin token | `GET /api/v1/related-events` | 403 | – |
+| Eliminar un evento ya eliminado | `DELETE /api/v1/related-events/2` | 404 | – |
+
+También se detuvo un servicio para comprobar el comportamiento de los demás:
+
+| Servicio detenido | Operación | Resultado |
+| --- | --- | --- |
+| `concerts-service` | Crear un evento | 503 |
+| `concerts-service` | Consultar eventos y confirmar asistencia | 200 |
+| `iam-service` | Crear un evento y confirmar asistencia | 503 |
+| `iam-service` | Consultar un evento | 200 |
+| `relatedevents-service` | Consultar un concierto | 200 |
+| `relatedevents-service` | Consultar eventos | 503 |
+
+Las rutas `/api/v1/internal/**` y las no declaradas respondieron 404 en el gateway. Al eliminar un concierto, su evento relacionado se conservó, según la decisión ADR-29. El entorno no tiene credenciales de Firebase, por lo que las notificaciones se guardan, pero el envío push no se realiza.
+
+El archivo `docs/postman/gigmap-sprint-4.postman_collection.json` de `gigmap-backend` reúne 27 solicitudes. Se reprodujo localmente y sus 31 comprobaciones fueron correctas. Las 45 comprobaciones de la colección del Sprint 3 también fueron correctas sobre esta versión. La ejecución en Postman corresponde al equipo.
+
+Las siguientes capturas muestran solicitudes ejecutadas desde Swagger UI el 02/12/2026, dirigidas al puerto de cada servicio:
+
+*Crear un evento relacionado (201)*
+
+![Crear un evento relacionado (201)](assets/images/execution-evidence/sprint-4/01-create-related-event.png)
+
+*Crear un evento para un concierto inexistente (400)*
+
+![Crear un evento para un concierto inexistente (400)](assets/images/execution-evidence/sprint-4/02-create-unknown-concert-400.png)
+
+*Obtener todos los eventos relacionados (200)*
+
+![Obtener todos los eventos relacionados (200)](assets/images/execution-evidence/sprint-4/03-list-related-events.png)
+
+*Obtener los eventos de un concierto (200)*
+
+![Obtener los eventos de un concierto (200)](assets/images/execution-evidence/sprint-4/04-list-by-concert.png)
+
+*Obtener un evento relacionado (200)*
+
+![Obtener un evento relacionado (200)](assets/images/execution-evidence/sprint-4/05-get-related-event.png)
+
+*Actualizar un evento relacionado (200)*
+
+![Actualizar un evento relacionado (200)](assets/images/execution-evidence/sprint-4/06-update-related-event.png)
+
+*Confirmar asistencia (200)*
+
+![Confirmar asistencia (200)](assets/images/execution-evidence/sprint-4/07-add-participant.png)
+
+*Cancelar asistencia (200)*
+
+![Cancelar asistencia (200)](assets/images/execution-evidence/sprint-4/08-remove-participant.png)
+
+*Eliminar un evento relacionado (200)*
+
+![Eliminar un evento relacionado (200)](assets/images/execution-evidence/sprint-4/09-delete-related-event.png)
+
+*Registrar un evento de analítica (201)*
+
+![Registrar un evento de analítica (201)](assets/images/execution-evidence/sprint-4/10-register-event.png)
+
+*Contar eventos (200)*
+
+![Contar eventos (200)](assets/images/execution-evidence/sprint-4/11-count-events.png)
+
+*Registrar un dispositivo (201)*
+
+![Registrar un dispositivo (201)](assets/images/execution-evidence/sprint-4/12-register-device.png)
+
+*Enviar un recordatorio desde la ruta interna (202)*
+
+![Enviar un recordatorio desde la ruta interna (202)](assets/images/execution-evidence/sprint-4/13-concert-reminder.png)
+
+*Obtener las notificaciones del usuario (200)*
+
+![Obtener las notificaciones del usuario (200)](assets/images/execution-evidence/sprint-4/14-list-notifications.png)
+
+> **Pendiente:** capturas de Postman, capturas de la aplicación móvil y URL del video de ejecución.
+
+#### 5.3.4.5 Microservices Documentation Evidence for Sprint Review
+
+Cada servicio publica su propia especificación OpenAPI 3 mediante springdoc. En este Sprint se documentaron `relatedevents-service`, `analytics-service` y `notifications-service`.
+
+| Servicio | Swagger UI | OpenAPI JSON | Operaciones |
+| --- | --- | --- | --- |
+| `analytics-service` | `http://localhost:8082/swagger-ui.html` | `http://localhost:8082/v3/api-docs` | 3 |
+| `notifications-service` | `http://localhost:8083/swagger-ui.html` | `http://localhost:8083/v3/api-docs` | 6 |
+| `iam-service` | `http://localhost:8084/swagger-ui.html` | `http://localhost:8084/v3/api-docs` | 11 |
+| `concerts-service` | `http://localhost:8085/swagger-ui.html` | `http://localhost:8085/v3/api-docs` | 11 |
+| `communities-service` | `http://localhost:8086/swagger-ui.html` | `http://localhost:8086/v3/api-docs` | 28 |
+| `connections-service` | `http://localhost:8087/swagger-ui.html` | `http://localhost:8087/v3/api-docs` | 7 |
+| `relatedevents-service` | `http://localhost:8088/swagger-ui.html` | `http://localhost:8088/v3/api-docs` | 8 |
+
+Las 74 operaciones tienen descripción. Las URL corresponden al entorno local. Todas las operaciones de esta sección requieren la cabecera `Authorization: Bearer <token>`, excepto las internas. Los ejemplos provienen de la ejecución del 02/12/2026; las listas se muestran con un elemento.
+
+##### 5.3.4.5.1 relatedevents-service
+
+*Swagger UI de relatedevents-service*
+
+![Swagger UI de relatedevents-service](assets/images/execution-evidence/sprint-4/00-swagger-relatedevents.png)
+
+| Verbo | Sintaxis | Acción | Códigos documentados |
+| --- | --- | --- | --- |
+| `POST` | `/api/v1/related-events` | Crear un evento relacionado | 201, 400, 403, 503 |
+| `GET` | `/api/v1/related-events` | Obtener todos los eventos relacionados | 200, 403, 404 |
+| `GET` | `/api/v1/related-events/{relatedEventId}` | Obtener un evento relacionado | 200, 403, 404 |
+| `GET` | `/api/v1/related-events/concert/{concertId}` | Obtener los eventos de un concierto | 200, 403, 404 |
+| `PUT` | `/api/v1/related-events/{relatedEventId}` | Actualizar un evento relacionado | 200, 400, 403, 404 |
+| `DELETE` | `/api/v1/related-events/{relatedEventId}` | Eliminar un evento relacionado | 200, 403, 404 |
+| `POST` | `/api/v1/related-events/participants` | Confirmar asistencia | 200, 400, 403, 404, 503 |
+| `DELETE` | `/api/v1/related-events/participants` | Cancelar asistencia | 200, 400, 403, 404 |
+
+**Crear un evento relacionado** — `POST /api/v1/related-events`
+
+Solicitud:
+
+```json
+{
+  "concertId": 3,
+  "titulo": "Previa en el parque",
+  "datehour": "2030-11-29T17:00:00",
+  "descripcion": "Juntada de fans",
+  "tipo": "PREVIA",
+  "venue": {
+    "name": "Parque 99915",
+    "address": "Av. Venezuela, Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "status": "PUBLICADO",
+  "organizadorId": 7
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 2,
+  "concertId": 3,
+  "titulo": "Previa en el parque",
+  "datehour": "2030-11-29T17:00:00",
+  "descripcion": "Juntada de fans",
+  "tipo": "PREVIA",
+  "venue": {
+    "name": "Parque 99915",
+    "address": "Av. Venezuela, Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "status": "PUBLICADO",
+  "organizadorId": 7,
+  "participantes": []
+}
+```
+
+**Obtener todos los eventos relacionados** — `GET /api/v1/related-events`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "concertId": 1,
+    "titulo": "Previa central",
+    "datehour": "2030-11-29T17:00:00",
+    "descripcion": "Juntada de fans",
+    "tipo": "PREVIA",
+    "venue": {
+      "name": "Parque 44833",
+      "address": "Av. Venezuela, Lima",
+      "latitude": -12.0564,
+      "longitude": -77.0844,
+      "capacity": 32000
+    },
+    "status": "PUBLICADO",
+    "organizadorId": 4,
+    "participantes": [
+      4
+    ]
+  }
+]
+```
+
+**Obtener un evento relacionado** — `GET /api/v1/related-events/2`
+
+Respuesta `200`:
+
+```json
+{
+  "id": 2,
+  "concertId": 3,
+  "titulo": "Previa en el parque",
+  "datehour": "2030-11-29T17:00:00",
+  "descripcion": "Juntada de fans",
+  "tipo": "PREVIA",
+  "venue": {
+    "name": "Parque 99915",
+    "address": "Av. Venezuela, Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "status": "PUBLICADO",
+  "organizadorId": 7,
+  "participantes": []
+}
+```
+
+**Obtener los eventos de un concierto** — `GET /api/v1/related-events/concert/3`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 2,
+    "concertId": 3,
+    "titulo": "Previa en el parque",
+    "datehour": "2030-11-29T17:00:00",
+    "descripcion": "Juntada de fans",
+    "tipo": "PREVIA",
+    "venue": {
+      "name": "Parque 99915",
+      "address": "Av. Venezuela, Lima",
+      "latitude": -12.0564,
+      "longitude": -77.0844,
+      "capacity": 32000
+    },
+    "status": "PUBLICADO",
+    "organizadorId": 7,
+    "participantes": []
+  }
+]
+```
+
+**Actualizar un evento relacionado** — `PUT /api/v1/related-events/2`
+
+Solicitud:
+
+```json
+{
+  "titulo": "Previa central",
+  "datehour": "2030-11-29T17:00:00",
+  "descripcion": "Juntada de fans",
+  "venue": {
+    "name": "Parque 99915",
+    "address": "Av. Venezuela, Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "status": "PUBLICADO"
+}
+```
+
+Respuesta `200`:
+
+```json
+{
+  "id": 2,
+  "concertId": 3,
+  "titulo": "Previa central",
+  "datehour": "2030-11-29T17:00:00",
+  "descripcion": "Juntada de fans",
+  "tipo": "PREVIA",
+  "venue": {
+    "name": "Parque 99915",
+    "address": "Av. Venezuela, Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "status": "PUBLICADO",
+  "organizadorId": 7,
+  "participantes": []
+}
+```
+
+**Eliminar un evento relacionado** — `DELETE /api/v1/related-events/2`
+
+Respuesta `200`:
+
+```json
+"Related event with given id successfully deleted"
+```
+
+**Confirmar asistencia** — `POST /api/v1/related-events/participants`
+
+Solicitud:
+
+```json
+{
+  "relatedEventId": 2,
+  "userId": 7
+}
+```
+
+Respuesta `200`:
+
+```json
+{
+  "id": 2,
+  "concertId": 3,
+  "titulo": "Previa central",
+  "datehour": "2030-11-29T17:00:00",
+  "descripcion": "Juntada de fans",
+  "tipo": "PREVIA",
+  "venue": {
+    "name": "Parque 99915",
+    "address": "Av. Venezuela, Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "status": "PUBLICADO",
+  "organizadorId": 7,
+  "participantes": [
+    7
+  ]
+}
+```
+
+**Cancelar asistencia** — `DELETE /api/v1/related-events/participants`
+
+Solicitud:
+
+```json
+{
+  "relatedEventId": 2,
+  "userId": 7
+}
+```
+
+Respuesta `200`:
+
+```json
+{
+  "id": 2,
+  "concertId": 3,
+  "titulo": "Previa central",
+  "datehour": "2030-11-29T17:00:00",
+  "descripcion": "Juntada de fans",
+  "tipo": "PREVIA",
+  "venue": {
+    "name": "Parque 99915",
+    "address": "Av. Venezuela, Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "status": "PUBLICADO",
+  "organizadorId": 7,
+  "participantes": []
+}
+```
+
+##### 5.3.4.5.2 analytics-service
+
+*Swagger UI de analytics-service*
+
+![Swagger UI de analytics-service](assets/images/execution-evidence/sprint-4/00-swagger-analytics.png)
+
+| Verbo | Sintaxis | Acción | Códigos documentados |
+| --- | --- | --- | --- |
+| `POST` | `/api/v1/analytics/events` | Registrar un evento de analítica | 201, 400, 403 |
+| `GET` | `/api/v1/analytics/count?userId=&eventType=&start=&end=` | Contar eventos por tipo y periodo | 200, 400, 403 |
+| `GET` | `/api/v1/analytics/external-link-clicks?userId=&start=&end=` | Obtener los enlaces externos visitados | 200, 400, 403 |
+
+**Registrar un evento de analítica** — `POST /api/v1/analytics/events`
+
+Solicitud:
+
+```json
+{
+  "eventType": "ARTIST_FOLLOWED",
+  "userId": 7,
+  "metadata": "artistId=6"
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 3,
+  "eventType": "ARTIST_FOLLOWED",
+  "userId": 7,
+  "metadata": "artistId=6",
+  "createdAt": "2026-12-02T20:25:04.289908378"
+}
+```
+
+**Contar eventos por tipo y periodo** — `GET /api/v1/analytics/count?userId=7&eventType=ARTIST_FOLLOWED&start=2026-01-01T00:00:00&end=2030-01-01T00:00:00`
+
+Respuesta `200`:
+
+```json
+1
+```
+
+**Obtener los enlaces externos visitados** — `GET /api/v1/analytics/external-link-clicks?userId=7&start=2026-01-01T00:00:00&end=2030-01-01T00:00:00`
+
+Respuesta `200`:
+
+```json
+[
+  "spotify"
+]
+```
+
+##### 5.3.4.5.3 notifications-service
+
+Las operaciones internas se usan entre servicios y no se publican en el gateway; se ejecutaron en el puerto 8083.
+
+*Swagger UI de notifications-service*
+
+![Swagger UI de notifications-service](assets/images/execution-evidence/sprint-4/00-swagger-notifications.png)
+
+| Verbo | Sintaxis | Acción | Códigos documentados |
+| --- | --- | --- | --- |
+| `POST` | `/api/v1/device_tokens` | Registrar un dispositivo | 201, 400, 403 |
+| `POST` | `/api/v1/notifications?token=&title=&body=` | Enviar una notificación a un dispositivo | 201, 400, 403 |
+| `GET` | `/api/v1/notifications/user/{userId}` | Obtener las notificaciones de un usuario | 200, 403, 404 |
+| `POST` | `/api/v1/internal/notifications/post-like` | Avisar un like (interna) | 202 |
+| `POST` | `/api/v1/internal/notifications/new-post` | Avisar una publicación nueva (interna) | 202 |
+| `POST` | `/api/v1/internal/notifications/concert-reminder` | Enviar el recordatorio de un concierto (interna) | 202 |
+
+**Registrar un dispositivo** — `POST /api/v1/device_tokens`
+
+Solicitud:
+
+```json
+{
+  "userId": 7,
+  "token": "tok99915"
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "userId": 7,
+  "token": "tok99915"
+}
+```
+
+**Enviar una notificación a un dispositivo** — `POST /api/v1/notifications?token=tok99915&title=Hola&body=Mensaje`
+
+Respuesta `201`:
+
+```json
+"Notification created!"
+```
+
+**Obtener las notificaciones de un usuario** — `GET /api/v1/notifications/user/7`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 7,
+    "userId": 7,
+    "title": "Recordatorio de Concierto: Rock Night",
+    "body": "¡No te pierdas el concierto en Parque hoy a las 20:00!",
+    "createdAt": "2026-12-02T20:25:05.352888",
+    "readAt": null
+  }
+]
+```
+
+**Avisar un like (interna)** — `POST /api/v1/internal/notifications/post-like`
+
+Solicitud:
+
+```json
+{
+  "authorId": 7,
+  "likerUsername": "luis",
+  "postId": 1
+}
+```
+
+Respuesta `202` sin contenido.
+
+**Avisar una publicación nueva (interna)** — `POST /api/v1/internal/notifications/new-post`
+
+Solicitud:
+
+```json
+{
+  "postId": 1,
+  "postContent": "Hola",
+  "communityName": "Rock",
+  "username": "art",
+  "userId": 6
+}
+```
+
+Respuesta `202` sin contenido.
+
+**Enviar el recordatorio de un concierto (interna)** — `POST /api/v1/internal/notifications/concert-reminder`
+
+Solicitud:
+
+```json
+{
+  "userId": 7,
+  "concertId": 3,
+  "concertTitle": "Rock Night",
+  "venueName": "Parque",
+  "dateTime": "2030-11-29T20:00:00"
+}
+```
+
+Respuesta `202` sin contenido.
+
+##### 5.3.4.5.4 Observaciones y commits
+
+- Los recintos de los eventos relacionados son propios del servicio y se buscan por nombre.
+- Las consultas de listas responden 404 si no hay resultados; los enlaces externos de analytics responden una lista vacía.
+- No se valida que el usuario autenticado sea el organizador al actualizar o eliminar un evento.
+- `OpenApiIntegrationTest` verifica la descripción de cada operación y la respuesta 403 de las protegidas.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `9193938` | refactor(relatedevents): extract related events and retire the monolith | Move the last context to its own service and database, publish only declared gateway routes, add the list used by the mobile app and correct updates and participation. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `59de607` | refactor(analytics): separate commands and queries and add tests | Move persistence out of the controller, document parameters and cover the service with unit and behavior tests. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `a78af21` | feat(notifications): validate device tokens and document examples | Answer 400 without user or token and describe every operation. | 02/12/2026 |
+
+#### 5.3.4.6 Software Deployment Evidence for Sprint Review
+
+El despliegue se realiza en Docker local con un contenedor por servicio.
+
+| Contenedor | Puerto | Base de datos |
+| --- | --- | --- |
+| `gigmap-gateway` | 8080 | – |
+| `gigmap-analytics` | 8082 | `gigmap_analytics` |
+| `gigmap-notifications` | 8083 | `gigmap_notifications` |
+| `gigmap-iam` | 8084 | `gigmap_iam` |
+| `gigmap-concerts` | 8085 | `gigmap_concerts` |
+| `gigmap-communities` | 8086 | `gigmap_communities` |
+| `gigmap-connections` | 8087 | `gigmap_connections` |
+| `gigmap-relatedevents` | 8088 | `gigmap_relatedevents` |
+| `gigmap-postgres` | 5432 | PostgreSQL 16 con las siete bases |
+
+Pasos realizados:
+
+1. Detener el entorno anterior sin borrar sus datos, incluido el contenedor del monolito:
+
+   ```bash
+   docker compose -p gigmap-s3 down --remove-orphans
+   ```
+
+2. Construir las imágenes y levantar los contenedores en un volumen nuevo:
+
+   ```bash
+   docker compose -p gigmap-s4 up -d --build
+   ```
+
+3. Comprobar los nueve contenedores con `docker ps`.
+4. Comprobar que cada servicio publique su especificación en `/v3/api-docs` (200 en los puertos 8082 a 8088).
+5. Enviar las solicitudes al gateway en el puerto 8080.
+
+El volumen debe ser nuevo porque las bases se crean solo en la primera inicialización. Se comprobó que la base `gigmap_monolith` ya no existe y que cada servicio contiene solo sus tablas:
+
+| Base | Tablas |
+| --- | --- |
+| `gigmap_relatedevents` | `related_events`, `related_event_participants`, `venues` |
+| `gigmap_analytics` | `analytics_events` |
+| `gigmap_notifications` | `device_tokens`, `notifications`, `user_notifications` |
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `9193938` | refactor(relatedevents): extract related events and retire the monolith | Move the last context to its own service and database, publish only declared gateway routes, add the list used by the mobile app and correct updates and participation. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `0b13d0b` | fix(gateway): answer 503 when a service cannot be reached | Replace the generic 500 response and verify it with a stopped service. | 02/12/2026 |
+
+> **Pendiente:** capturas de la construcción, de `docker ps` y de Docker Desktop.
+
+#### 5.3.4.7 Team Collaboration Insights during Sprint
+
+Con corte al 02/12/2026, el trabajo del Sprint está en ramas locales y aún no aparece en los Insights de GitHub.
+
+| Repositorio | Ramas | Commits |
+| --- | --- | --- |
+| `gigmap-backend` | `feature/relatedevents-service` | 11 |
+| `report` | `feature/add-iteration-4` | 2 |
+| `gigmap-acceptance-tests` | `feature/add-sprint-4-features` | 1 |
+| `gigmap-mobile` | – | 0 |
+
+El conteo no incluye los commits de esta sección. Hasta esta fecha, todos los commits pertenecen a una sola cuenta (`ariaalizz`). En `gigmap-backend`, `feature/relatedevents-service` parte de `feature/connections-service`, por lo que debe integrarse después de ella.
+
+> **Pendiente:** participación de los demás integrantes en la implementación, pull requests con su revisión y capturas de Insights (Contributors, Commits y Network).
+
+#### 5.3.4.8 Kanban Board
+
+| To-do | In-Process | To-Review | Done |
+| --- | --- | --- | --- |
+| T4-16, T4-17, T4-18, T4-19, T4-20 | – | – | T4-01, T4-02, T4-03, T4-04, T4-05, T4-06, T4-07, T4-08, T4-09, T4-10, T4-11, T4-12, T4-13, T4-14, T4-15 |
+
+De los 20 work-items, 15 están en *Done* y 5 en *To-do*. La tabla refleja el estado del código y debe trasladarse al tablero del equipo.
+
+> **Pendiente:** captura y URL pública del tablero del Sprint 4.
