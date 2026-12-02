@@ -220,6 +220,14 @@ URL de repositorio del reporte del proyecto: `https://github.com/fundamentos2026
       - [4.3.4.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces](#4345-instantiate-architectural-elements-allocate-responsibilities-and-define-interfaces)
       - [4.3.4.6. Sketch Views (C4 & UML) and Record Design Decisions](#4346-sketch-views-c4--uml-and-record-design-decisions)
       - [4.3.4.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)](#4347-analysis-of-current-design-and-review-iteration-goal-kanban-board)
+    - [4.3.5. Iteration 4: Related Events Extraction and Monolith Retirement](#435-iteration-4-related-events-extraction-and-monolith-retirement)
+      - [4.3.5.1. Architectural Design Backlog 5](#4351-architectural-design-backlog-5)
+      - [4.3.5.2. Establish Iteration Goal by Selecting Drivers](#4352-establish-iteration-goal-by-selecting-drivers)
+      - [4.3.5.3. Choose One or More Elements of the System to Refine](#4353-choose-one-or-more-elements-of-the-system-to-refine)
+      - [4.3.5.4. Choose One or More Design Concepts That Satisfy the Selected Drivers](#4354-choose-one-or-more-design-concepts-that-satisfy-the-selected-drivers)
+      - [4.3.5.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces](#4355-instantiate-architectural-elements-allocate-responsibilities-and-define-interfaces)
+      - [4.3.5.6. Sketch Views (C4 & UML) and Record Design Decisions](#4356-sketch-views-c4--uml-and-record-design-decisions)
+      - [4.3.5.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)](#4357-analysis-of-current-design-and-review-iteration-goal-kanban-board)
 - [Capítulo V: Product Implementation, Validation & Deployment](#capítulo-v-product-implementation-validation--deployment)
   - [5.1. Testing Suites & General Patterns](#51-testing-suites--general-patterns)
     - [5.1.1. Backend Application Core Testing Suite](#511-backend-application-core-testing-suite)
@@ -5085,6 +5093,203 @@ Las capturas de la ejecución están pendientes.
 | Pruebas de analytics y gateway | Por hacer | Agregar pruebas unitarias y de integración. |
 
 La Iteración 4 extraerá `relatedevents-service` y eliminará el monolito.
+
+### 4.3.5. Iteration 4: Related Events Extraction and Monolith Retirement
+
+#### 4.3.5.1. Architectural Design Backlog 5
+
+Este backlog reúne los drivers de la última etapa de extracción y los pendientes de las iteraciones anteriores que condicionan el cierre de la migración.
+
+| ID | Driver o preocupación | Origen | Prioridad | Resultado esperado |
+| --- | --- | --- | --- | --- |
+| ADB-30 | Extraer eventos relacionados | ADB-07 | Alta | Desplegar `relatedevents-service` con proceso y base propios. |
+| ADB-31 | Retirar el monolito | ADB-07 | Alta | Eliminar el módulo, su base, su contenedor y la ruta general del gateway. |
+| ADB-32 | Conservar el contrato público | ADB-17 | Alta | Mantener rutas y formato JSON de `/api/v1/**`. |
+| ADB-33 | Publicar el listado que consulta la aplicación móvil | Revisión de contratos | Alta | Responder `GET /api/v1/related-events`. |
+| ADB-34 | Corregir la actualización y la participación en eventos | Revisión de código | Media | Respetar el id de la ruta, responder 404 y admitir cambios en eventos ya iniciados. |
+| ADB-35 | Probar cada microservicio | ADB-20 | Alta | Ejecutar pruebas unitarias y de comportamiento en los siete servicios, y pruebas de rutas en el gateway. |
+| ADB-36 | Separar las capas de analytics | Revisión de código | Media | Evitar el acceso del controlador al repositorio. |
+| ADB-37 | Impedir el acceso externo a las rutas internas por el gateway | ADR 0001 | Alta | Responder 404 a `/api/v1/internal/**`. |
+| ADB-38 | Completar la documentación OpenAPI | ADB-19 | Media | Describir operaciones, errores y ejemplos en analytics y notifications. |
+
+#### 4.3.5.2. Establish Iteration Goal by Selecting Drivers
+
+El objetivo de la Iteración 4 es completar la migración: todas las rutas del producto se atienden desde microservicios y el monolito deja de existir.
+
+Los drivers seleccionados son:
+
+- **Descomposición:** extraer el último contexto y retirar el monolito (ADB-30 y ADB-31).
+- **Evolución de contratos:** mantener lo publicado y agregar el listado que ya consulta la aplicación móvil (ADB-32 y ADB-33).
+- **Corrección funcional:** resolver la actualización y la participación (ADB-34).
+- **Capacidad de prueba:** cubrir todos los microservicios y las rutas del gateway (ADB-35).
+- **Modificabilidad:** aplicar en analytics las capas de los demás servicios (ADB-36).
+- **Seguridad:** no exponer rutas internas por el gateway (ADB-37).
+- **Documentación:** completar los ejemplos de las solicitudes (ADB-38).
+
+#### 4.3.5.3. Choose One or More Elements of the System to Refine
+
+Los elementos a refinar son el **monolito**, el **gateway**, **analytics-service** y **notifications-service**.
+
+| Elemento | Situación inicial | Resultado de la iteración |
+| --- | --- | --- |
+| Related events | Único contexto del monolito. | `relatedevents-service` con base `gigmap_relatedevents`. |
+| `monolith` | Proceso y base residuales. | Eliminado. |
+| `gateway` | Envía al monolito toda ruta no asignada. | Dirige `related-events` a su servicio y responde 404 a las rutas no asignadas. Sus rutas se prueban. |
+| `analytics-service` | El controlador usa el repositorio y no hay pruebas. | Servicios de comando y consulta, y pruebas. |
+| `notifications-service` | Sin pruebas de comportamiento ni ejemplos. | Escenarios BDD y documentación completa. |
+
+#### 4.3.5.4. Choose One or More Design Concepts That Satisfy the Selected Drivers
+
+| Driver | Concepto de diseño | Justificación | Alternativa descartada |
+| --- | --- | --- | --- |
+| ADB-30 | Descomposición por subdominio | Es un modelo distinto y solo necesita consultar usuarios y conciertos. | Unirlo a concerts, que mezcla dos agregados con propietarios distintos. |
+| ADB-30 | Anti-Corruption Layer propia del consumidor | El servicio depende de puertos propios y no de los modelos de iam y concerts. | Adaptadores compartidos en `common`. |
+| ADB-31 | Cierre de Strangler Fig | No queda tráfico que el monolito deba atender. | Mantenerlo como respaldo, que duplica la operación. |
+| ADB-32 y ADB-37 | Lista explícita de rutas en el gateway | Solo se publica lo que se declara. | Ruta general con exclusiones. |
+| ADB-34 | Reglas del negocio en el comando que las requiere | La fecha se valida al crear o actualizar, no al registrar participantes. | Validación de fecha en la entidad, que se repite en cada cambio. |
+| ADB-35 | BDD con Cucumber y pruebas de rutas con servidores simulados | Verifica el comportamiento y el destino de cada ruta sin desplegar todo el sistema. | Validación manual con Docker. |
+| ADB-36 | CQRS y arquitectura en capas | Aplica la misma estructura en todos los servicios. | Mantener el acceso directo. |
+| ADB-38 | Documentación generada desde el código | Evita diferencias entre la API y su documentación. | Documento externo. |
+
+#### 4.3.5.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces
+
+| Elemento | Puerto | Responsabilidad | Interfaces |
+| --- | --- | --- | --- |
+| `relatedevents-service` | 8088 | Eventos previos y posteriores a un concierto, sus recintos y participantes. | `/api/v1/related-events` |
+| `UsersContextFacade` | – | Puerto hacia identidad. | `findById` |
+| `ConcertsContextFacade` | – | Puerto hacia conciertos. | `existsById` |
+| `RelatedEventQueryService` | – | Consultar por id, por concierto y el listado completo. | Consultas de related events |
+| `AnalyticsEventCommandService` | – | Registrar eventos de analítica. | `CreateAnalyticsEventCommand` |
+| `AnalyticsEventQueryService` | – | Contar eventos y listar enlaces externos visitados. | `CountAnalyticsEventsQuery`, `GetExternalLinkClicksQuery` |
+| `gateway` | 8080 | Único punto de entrada; publica solo rutas declaradas. | `/api/v1/**` de los siete servicios |
+
+Las tablas `related_events`, `related_event_participants` y `venues` pasan a `gigmap_relatedevents`. La tabla `venues` es propia del servicio y no se comparte con concerts. No se migran datos: la base arranca vacía en el entorno local.
+
+#### 4.3.5.6. Sketch Views (C4 & UML) and Record Design Decisions
+
+**C4 - Container View (Iteración 4)**
+
+```mermaid
+flowchart TB
+  Client[Aplicación cliente]
+  Gateway[gateway :8080]
+  Analytics[analytics-service :8082]
+  Notifications[notifications-service :8083]
+  Iam[iam-service :8084]
+  Concerts[concerts-service :8085]
+  Communities[communities-service :8086]
+  Connections[connections-service :8087]
+  Related[relatedevents-service :8088]
+  Push[Firebase Cloud Messaging]
+  DbI[(gigmap_iam)]
+  DbC[(gigmap_concerts)]
+  DbCo[(gigmap_communities)]
+  DbCn[(gigmap_connections)]
+  DbR[(gigmap_relatedevents)]
+  DbA[(gigmap_analytics)]
+  DbN[(gigmap_notifications)]
+
+  Client --> Gateway
+  Gateway --> Iam
+  Gateway --> Concerts
+  Gateway --> Communities
+  Gateway --> Connections
+  Gateway --> Related
+  Gateway --> Analytics
+  Gateway --> Notifications
+  Related -->|REST directo| Iam
+  Related -->|REST directo| Concerts
+  Communities -->|REST directo| Iam
+  Communities -->|REST directo| Notifications
+  Connections -->|REST directo| Iam
+  Concerts -->|REST directo| Iam
+  Concerts -->|REST directo| Notifications
+  Iam -->|REST directo| Analytics
+  Notifications --> Push
+  Iam --> DbI
+  Concerts --> DbC
+  Communities --> DbCo
+  Connections --> DbCn
+  Related --> DbR
+  Analytics --> DbA
+  Notifications --> DbN
+```
+
+**C4 - Component View (relatedevents-service)**
+
+```mermaid
+flowchart TB
+  Gateway[gateway]
+  subgraph RelatedService[relatedevents-service]
+    Controller[RelatedEventsController]
+    Commands[RelatedEventCommandServiceImpl]
+    Queries[RelatedEventQueryServiceImpl]
+    Users[UsersContextFacade]
+    ConcertsPort[ConcertsContextFacade]
+    UsersAdapter[RestUsersContextFacadeAdapter]
+    ConcertsAdapter[RestConcertsContextFacadeAdapter]
+    Repo[RelatedEventRepository y VenueRepository]
+  end
+  Gateway --> Controller
+  Controller --> Commands
+  Controller --> Queries
+  Commands --> Users
+  Commands --> ConcertsPort
+  Commands --> Repo
+  Queries --> Repo
+  UsersAdapter -.->|implementa| Users
+  ConcertsAdapter -.->|implementa| ConcertsPort
+  UsersAdapter --> Iam[iam-service]
+  ConcertsAdapter --> Concerts[concerts-service]
+  Repo --> Db[(gigmap_relatedevents)]
+```
+
+**UML - Crear un evento relacionado**
+
+```mermaid
+sequenceDiagram
+  participant App as Aplicación cliente
+  participant Gateway as gateway
+  participant Related as relatedevents-service
+  participant Concerts as concerts-service
+  participant Iam as iam-service
+
+  App->>Gateway: POST /api/v1/related-events
+  Gateway->>Related: Enruta y reenvía Authorization
+  Related->>Concerts: GET /api/v1/concerts/{concertId}
+  alt concerts no disponible
+    Related-->>Gateway: 503 Service Unavailable
+    Gateway-->>App: 503 Service Unavailable
+  else concierto inexistente
+    Related-->>Gateway: 400 Bad Request
+    Gateway-->>App: 400 Bad Request
+  else concierto existente
+    Concerts-->>Related: Concierto
+    Related->>Iam: GET /api/v1/users/{organizadorId}
+    Iam-->>Related: Usuario
+    Related->>Related: Guarda el recinto y el evento
+    Related-->>Gateway: 201 Created
+    Gateway-->>App: 201 Created
+  end
+```
+
+**Design Decisions**
+
+El detalle está en `docs/adr/0005-relatedevents-extraction-and-monolith-retirement.md` del repositorio `gigmap-backend`.
+
+| ID | Decisión | Driver | Consecuencia |
+| --- | --- | --- | --- |
+| ADR-28 | Crear `relatedevents-service` con recintos propios. | ADB-30 | El recinto se duplica entre servicios y se evita compartir tablas. |
+| ADR-29 | Conservar los eventos cuando se elimina su concierto. | ADB-30 | Se acepta una referencia sin concierto hasta contar con mensajería. |
+| ADR-30 | Eliminar el monolito y la ruta general del gateway. | ADB-31, ADB-37 | Una ruta no declarada responde 404 y las internas no se publican por el gateway. |
+| ADR-31 | Agregar el listado general de eventos relacionados. | ADB-33 | Sigue la convención de responder 404 si no hay elementos. |
+| ADR-32 | Tomar de la ruta el id de la actualización y validar la fecha solo al crear o actualizar. | ADB-34 | El id del cuerpo deja de ser obligatorio y se ignora. |
+| ADR-33 | Separar comandos y consultas en analytics. | ADB-36 | El controlador ya no conoce el repositorio. |
+| ADR-34 | Exigir pruebas de comportamiento en todos los servicios y de rutas en el gateway. | ADB-35 | El build verifica el destino de cada ruta publicada. |
+
+#### 4.3.5.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)
+
+El diseño está definido y su implementación está en curso. El análisis se completará con los resultados de la compilación y de la ejecución.
 
 # Capítulo V: Product Implementation, Validation & Deployment
 
