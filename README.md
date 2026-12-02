@@ -196,6 +196,14 @@ URL de repositorio del reporte del proyecto: `https://github.com/fundamentos2026
       - [4.3.1.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces](#4315-instantiate-architectural-elements-allocate-responsibilities-and-define-interfaces)
       - [4.3.1.6. Sketch Views (C4 & UML) and Record Design Decisions](#4316-sketch-views-c4--uml-and-record-design-decisions)
       - [4.3.1.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)](#4317-analysis-of-current-design-and-review-iteration-goal-kanban-board)
+    - [4.3.2. Iteration 1: Leaf Contexts Extraction and API Gateway](#432-iteration-1-leaf-contexts-extraction-and-api-gateway)
+      - [4.3.2.1. Architectural Design Backlog 2](#4321-architectural-design-backlog-2)
+      - [4.3.2.2. Establish Iteration Goal by Selecting Drivers](#4322-establish-iteration-goal-by-selecting-drivers)
+      - [4.3.2.3. Choose One or More Elements of the System to Refine](#4323-choose-one-or-more-elements-of-the-system-to-refine)
+      - [4.3.2.4. Choose One or More Design Concepts That Satisfy the Selected Drivers](#4324-choose-one-or-more-design-concepts-that-satisfy-the-selected-drivers)
+      - [4.3.2.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces](#4325-instantiate-architectural-elements-allocate-responsibilities-and-define-interfaces)
+      - [4.3.2.6. Sketch Views (C4 & UML) and Record Design Decisions](#4326-sketch-views-c4--uml-and-record-design-decisions)
+      - [4.3.2.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)](#4327-analysis-of-current-design-and-review-iteration-goal-kanban-board)
 - [Capítulo V: Product Implementation, Validation & Deployment](#capítulo-v-product-implementation-validation--deployment)
   - [5.1. Testing Suites & General Patterns](#51-testing-suites--general-patterns)
     - [5.1.1. Backend Application Core Testing Suite](#511-backend-application-core-testing-suite)
@@ -4412,6 +4420,188 @@ La Iteración 0 alcanza su objetivo porque define los elementos principales, sus
 | Definir observabilidad | Por hacer | Seleccionar logs, métricas, trazas y alertas. |
 
 La siguiente iteración se concentra en los contextos hoja (analytics y notifications), el gateway y la comunicación entre servicios. Los resultados de esta revisión alimentan nuevamente el Architectural Design Backlog.
+
+### 4.3.2. Iteration 1: Leaf Contexts Extraction and API Gateway
+
+#### 4.3.2.1. Architectural Design Backlog 2
+
+Este backlog toma los drivers de la Iteración 0 que pueden abordarse extrayendo los contextos hoja del monolito.
+
+| ID | Driver o preocupación | Origen | Prioridad | Resultado esperado |
+| --- | --- | --- | --- | --- |
+| ADB-08 | Extraer los contextos hoja con bajo riesgo | ADB-07 | Alta | Separar analytics y notifications sin modificar el contrato público. |
+| ADB-09 | Entrada única para los clientes externos | ADB-06 | Alta | Enrutar `/api/v1/**` hacia el servicio responsable. |
+| ADB-10 | Protección de cada servicio | ADB-01 | Alta | Validar el JWT en cada proceso de forma uniforme. |
+| ADB-11 | Propiedad de datos | ADB-07 | Alta | Asignar una base de datos a cada servicio. |
+| ADB-12 | Comunicación entre servicios | ADB-05 | Media | Definir cómo el monolito utiliza las capacidades extraídas. |
+| ADB-13 | Entorno reproducible | Restricción de Docker Compose | Media | Levantar la solución con un comando y sin credenciales en el código. |
+
+#### 4.3.2.2. Establish Iteration Goal by Selecting Drivers
+
+El objetivo de la Iteración 1 es extraer `analytics` y `notifications` a microservicios desplegables de forma independiente e incorporar el gateway, sin reescribir los casos de uso del monolito ni romper la aplicación móvil.
+
+Los drivers seleccionados son:
+
+- **Descomposición:** comprobar la estrategia de extracción con los contextos de menor acoplamiento (ADB-08 y ADB-11).
+- **Evolución de contratos:** conservar las rutas públicas detrás de una entrada única (ADB-09).
+- **Seguridad:** evitar que un servicio dependa del gateway para protegerse (ADB-10).
+- **Mantenibilidad:** aislar los casos de uso del mecanismo de comunicación (ADB-12).
+- **Despliegue reproducible:** construir y ejecutar todos los contenedores localmente (ADB-13).
+
+#### 4.3.2.3. Choose One or More Elements of the System to Refine
+
+El elemento a refinar es el **monolito**, del que se separan los contextos que no dependen de otros contextos de negocio.
+
+| Elemento | Situación inicial | Resultado de la iteración |
+| --- | --- | --- |
+| Analytics | Contexto interno del monolito. | `analytics-service` con proceso y base propios. |
+| Notifications | Contexto interno del monolito. | `notifications-service` con proceso y base propios. |
+| Seguridad y clases compartidas | Código interno del monolito. | Librería `common` utilizada por los servicios. |
+| Entrada de clientes | Acceso directo al monolito. | `gateway` como entrada prevista para los clientes externos. |
+| Monolito | Siete contextos. | Cinco contextos pendientes: authentication, concerts, communities, connections y relatedevents. |
+
+#### 4.3.2.4. Choose One or More Design Concepts That Satisfy the Selected Drivers
+
+| Driver | Concepto de diseño | Justificación | Alternativa descartada |
+| --- | --- | --- | --- |
+| ADB-08 | Strangler Fig y descomposición por subdominio | Permite extraer contextos por etapas. | Extraer todos los contextos a la vez, por su alcance y riesgo. |
+| ADB-08 | Monorepo Maven multi-módulo | Mantiene una historia, un pipeline y versiones comunes durante la migración. | Un repositorio por servicio, prematuro en esta etapa. |
+| ADB-09 | API Gateway con Spring Cloud Gateway MVC | Conserva el modelo de programación Spring MVC. | Gateway reactivo (WebFlux), que mezcla dos modelos. |
+| ADB-10 | JWT validado en cada servicio | Mantiene la protección en accesos directos. | Validación solo en el gateway. |
+| ADB-11 | Database per Service | Evita el acoplamiento mediante tablas compartidas. | Base de datos compartida. |
+| ADB-12 | Puertos y adaptadores REST (Anti-Corruption Layer) | Conserva los casos de uso y encapsula el contrato remoto. | Broker de mensajes, diferido por su costo operativo. |
+| ADB-13 | Contenedores y configuración por entorno | Hace reproducible el despliegue y externaliza los secretos. | Credenciales en archivos de propiedades. |
+
+#### 4.3.2.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces
+
+| Elemento | Puerto | Responsabilidad | Interfaces |
+| --- | --- | --- | --- |
+| `gateway` | 8080 | Enrutar las solicitudes externas y aplicar CORS. | `/api/v1/**`, `/actuator/health` |
+| `monolith` | 8081 | Mantener los cinco contextos pendientes. | Rutas no extraídas de `/api/v1/**` |
+| `analytics-service` | 8082 | Registrar y consultar eventos. | `POST /api/v1/analytics/events`, `GET /api/v1/analytics/count`, `GET /api/v1/analytics/external-link-clicks` |
+| `notifications-service` | 8083 | Gestionar device tokens, notificaciones y envío push. | `/api/v1/device_tokens`, `/api/v1/notifications` |
+| API interna de notifications | 8083 | Recibir disparos de otros servicios. | `POST /api/v1/internal/notifications/new-post`, `/concert-reminder` y `/post-like` |
+| `AnalyticsPort` y `RestAnalyticsAdapter` | – | Consultar analítica desde authentication. | `countEvents`, `findExternalLinkMetadata` |
+| `NotificationsContextFacade` y `RestNotificationsContextFacadeAdapter` | – | Solicitar notificaciones desde concerts y communities. | `notifyAllUsersOfNewPost`, `sendConcertReminder`, `notifyUserOfPostLike` |
+| `common` | – | Compartir JWT, OpenAPI, auditoría y manejo de excepciones. | Librería Maven |
+
+El gateway dirige analytics y notifications a sus servicios y el resto de `/api/v1/**` al monolito. Los adaptadores reenvían la cabecera `Authorization` cuando existe una solicitud de usuario en curso. Los datos se distribuyen en `gigmap_monolith`, `gigmap_analytics` y `gigmap_notifications`.
+
+#### 4.3.2.6. Sketch Views (C4 & UML) and Record Design Decisions
+
+**C4 - Container View (Iteración 1)**
+
+```mermaid
+flowchart TB
+  Client[Aplicación cliente]
+  Gateway[gateway :8080]
+  Monolith[monolith :8081]
+  Analytics[analytics-service :8082]
+  Notifications[notifications-service :8083]
+  DbM[(gigmap_monolith)]
+  DbA[(gigmap_analytics)]
+  DbN[(gigmap_notifications)]
+  Push[Firebase Cloud Messaging]
+
+  Client --> Gateway
+  Gateway --> Monolith
+  Gateway --> Analytics
+  Gateway --> Notifications
+  Monolith -->|REST directo| Analytics
+  Monolith -->|REST directo| Notifications
+  Monolith --> DbM
+  Analytics --> DbA
+  Notifications --> DbN
+  Notifications --> Push
+```
+
+**UML - Componentes del monolito y adaptadores**
+
+```mermaid
+classDiagram
+  class AnalyticsPort {
+    <<interface>>
+    +countEvents(userId, eventType, start, end) long
+    +findExternalLinkMetadata(userId, start, end) List
+  }
+  class NotificationsContextFacade {
+    <<interface>>
+    +notifyAllUsersOfNewPost(postId, postContent, communityName, username, userId)
+    +sendConcertReminder(userId, concertId, concertTitle, venueName, dateTime)
+    +notifyUserOfPostLike(authorId, likerUsername, postId)
+  }
+  AnalyticsPort <|.. RestAnalyticsAdapter
+  NotificationsContextFacade <|.. RestNotificationsContextFacadeAdapter
+  ArtistStatsQueryService ..> AnalyticsPort
+  ConcertReminderScheduler ..> NotificationsContextFacade
+  PostCreatedEventHandler ..> NotificationsContextFacade
+  PostLikedEventHandler ..> NotificationsContextFacade
+```
+
+**UML - Consultar estadísticas de artista**
+
+```mermaid
+sequenceDiagram
+  participant App as Aplicación cliente
+  participant Gateway as gateway
+  participant Monolith as monolith
+  participant Analytics as analytics-service
+  participant DB as gigmap_analytics
+
+  App->>Gateway: GET /api/v1/artists/{artistId}/stats
+  Gateway->>Monolith: Enruta y reenvía Authorization
+  Monolith->>Monolith: Valida JWT
+  loop Por cada semana
+    Monolith->>Analytics: GET /api/v1/analytics/count (por tipo de evento)
+    Analytics->>Analytics: Valida JWT
+    Analytics->>DB: Cuenta eventos
+    DB-->>Analytics: Total
+    Analytics-->>Monolith: Total
+    Monolith->>Analytics: GET /api/v1/analytics/external-link-clicks
+    Analytics->>DB: Consulta metadata
+    DB-->>Analytics: Metadata
+    Analytics-->>Monolith: Lista de metadata
+  end
+  Monolith-->>Gateway: Estadísticas semanales
+  Gateway-->>App: 200 OK
+```
+
+**Design Decisions**
+
+El detalle está en `docs/adr/0001-sprint-1-microservices-extraction.md` del repositorio `gigmap-backend`.
+
+| ID | Decisión | Driver | Consecuencia |
+| --- | --- | --- | --- |
+| ADR-07 | Usar un monorepo Maven con un módulo por servicio. | ADB-08 | Un solo pipeline, pero el ciclo de vida del código queda unido. |
+| ADR-08 | Conservar los puertos y sustituir su implementación por adaptadores REST. | ADB-12 | Los casos de uso no cambian, pero las llamadas locales pasan a depender de la red. |
+| ADR-09 | Compartir seguridad y utilidades mediante `common`. | ADB-10 | Uniformidad entre servicios a cambio de una dependencia común. |
+| ADR-10 | Gestionar el esquema con JPA `ddl-auto=update`. | ADB-11 | Reduce el trabajo inicial, pero el esquema no queda versionado. |
+| ADR-11 | Permitir sin JWT los endpoints internos de notifications. | ADB-12 | El planificador no tiene contexto de usuario; queda como deuda porque el puerto 8083 se publica en el host. |
+
+#### 4.3.2.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)
+
+La iteración alcanza el objetivo de extracción: ambos contextos tienen módulo, proceso, Dockerfile y base propios, y el monolito los consume mediante adaptadores. La compilación completa y sus 96 pruebas finalizan sin fallos (90 del monolito y 6 de notifications). La ejecución integrada con Docker Compose está pendiente de evidencia.
+
+| Driver | Resultado | Evidencia o pendiente |
+| --- | --- | --- |
+| ADB-08 | Cumplido | Módulos `analytics-service` y `notifications-service`, commit `b2abf59`. |
+| ADB-09 | Parcial | Rutas configuradas; la aplicación móvil aún apunta a la URL de Render. |
+| ADB-10 | Parcial | JWT en cada servicio, excepto los endpoints internos de notifications. |
+| ADB-11 | Cumplido | Una base por servicio en `init-databases.sql`. |
+| ADB-12 | Parcial | Adaptadores implementados, sin timeouts ni manejo de indisponibilidad. |
+| ADB-13 | Parcial | Archivo de Compose válido; falta evidencia de ejecución. |
+
+| Pendiente | Estado | Próximo paso |
+| --- | --- | --- |
+| Aislar los fallos de notifications | Por hacer | Los manejadores de eventos llaman de forma síncrona y propagan el error; definir la política en la Iteración 2. |
+| Corregir la frecuencia de los recordatorios | Por hacer | La expresión cron se ejecuta cada minuto sobre una ventana de una hora, por lo que puede repetir recordatorios; corregir al extraer concerts. |
+| Proteger los endpoints internos | Por hacer | Definir autenticación entre servicios en la Iteración 2. |
+| Probar analytics y gateway | Por hacer | Agregar pruebas unitarias y de integración. |
+| Ejecutar escenarios BDD | Por hacer | Incorporar un runner para los archivos `.feature`. |
+| Incorporar una capa de aplicación en analytics | Por hacer | El controlador accede directamente al repositorio. |
+| Conectar la aplicación móvil al gateway | Por hacer | Configurar la URL del entorno local. |
+
+La Iteración 2 extraerá `iam-service` y `concerts-service`, y abordará primero la ruptura de las relaciones entre `User` y los demás contextos.
 
 # Capítulo V: Product Implementation, Validation & Deployment
 
