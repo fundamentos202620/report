@@ -3542,7 +3542,7 @@ El diseño de GigMap no solo responde a necesidades de negocio, sino que se fund
 
 **Software Design Principles (SOLID & Others)**
 
-- **Single Responsibility Principle (SRP):** Este principio fundamenta la elección de una Arquitectura de Microservicios. Cada servicio (Concerts, Communities, Users, Notifications) tiene una única razón para cambiar, evitando que la complejidad de un dominio afecte a los demás.
+- **Single Responsibility Principle (SRP):** Este principio fundamenta la elección de una Arquitectura de Microservicios. Cada servicio (IAM, Concerts, Communities, Connections, Related Events, Notifications y Analytics) tiene una única razón para cambiar, evitando que la complejidad de un dominio afecte a los demás.
 - **Dependency Inversion Principle (DIP):** Aplicado mediante el Repository Pattern, permitiendo que las capas de alto nivel (Dominio) no dependan de las de bajo nivel (Infraestructura/Base de Datos), facilitando la testabilidad y el mantenimiento.
 - **Separation of Concerns (SoC):** Se refleja en la adopción de la Layered Architecture dentro de cada microservicio, separando estrictamente la lógica de negocio de los contratos de API y el acceso a datos.
 - **Interface Segregation Principle (ISP):** Las APIs de cada microservicio están diseñadas para exponer solo lo necesario para sus consumidores específicos (Fans o Artistas), evitando dependencias innecesarias.
@@ -3558,7 +3558,7 @@ El diseño de GigMap no solo responde a necesidades de negocio, sino que se fund
 | --- | --- |
 | IDE | Visual Studio Code / IntelliJ IDEA |
 | Lenguaje / Framework Backend | Java / Spring Boot |
-| Framework Frontend | Angular |
+| Aplicación móvil | Kotlin / Jetpack Compose |
 | Base de Datos | PostgreSQL |
 | Testing | JUnit / Mockito |
 | CI / CD | GitHub Actions |
@@ -3576,9 +3576,12 @@ Para satisfacer los atributos de calidad definidos en el ADD, se han seleccionad
 
 **Architectural Patterns**
 
-- **API Gateway Pattern:** Punto de entrada único que centraliza la autenticación (JWT) e identificación de usuarios, además del enrutamiento, resolviendo la restricción de seguridad del sistema.
-- **Saga Pattern (Choreography-based):** Utilizado para gestionar la consistencia de datos en transacciones que cruzan múltiples microservicios (como el flujo de registro de asistencia y publicación de eventos) sin utilizar bloqueos de base de datos pesados.
-- **CQRS (Command Query Responsibility Segregation):** Aplicado parcialmente para separar las operaciones de actualización de datos (creación de conciertos o publicaciones) de las consultas de reportes complejos (listados de eventos o estadísticas de comunidad).
+- **API Gateway Pattern:** Punto de entrada único que enruta las solicitudes externas y reenvía la cabecera `Authorization`. La validación del JWT ocurre en cada microservicio.
+- **Strangler Fig Pattern:** Permite reemplazar el monolito por etapas: el gateway redirige cada grupo de rutas al microservicio extraído mientras el resto continúa en el monolito.
+- **Database per Service:** Cada microservicio es propietario de su base de datos y los demás acceden a esa información únicamente mediante su API.
+- **Anti-Corruption Layer:** Los puertos y adaptadores REST traducen los contratos de otros servicios para que sus modelos no ingresen al dominio propio.
+- **CQRS (Command Query Responsibility Segregation):** Aplicado a nivel de código mediante servicios de comandos y servicios de consultas, sobre la base de datos de cada microservicio.
+- **Saga Pattern (alternativa diferida):** No forma parte de la arquitectura inicial. Se reevaluará si un flujo requiere coordinar transacciones entre varios microservicios.
 
 ### 4.1.3. Context Diagram
 
@@ -3612,34 +3615,56 @@ Los viewpoints seleccionados permiten observar la arquitectura desde tres perspe
 
 **C4 - Container Viewpoint**
 
-Este viewpoint muestra los contenedores principales de GigMap y sus relaciones. Todos los clientes ingresan mediante el API Gateway; los servicios internos administran sus responsabilidades y utilizan PostgreSQL mediante repositorios.
+Este viewpoint muestra los siete microservicios de la arquitectura objetivo de GigMap. Los clientes externos ingresan mediante el API Gateway; las llamadas entre servicios son directas y cada servicio es propietario de su base de datos.
 
 ```mermaid
 flowchart TB
-  Client[Aplicacion movil y landing page]
+  Client[Aplicación móvil Android]
   Gateway[API Gateway]
-  Identity[User and Identity Service]
-  Concert[Concert Service]
-  Attendance[Attendance Service]
-  Community[Community Service]
-  Notification[Notification Service]
-  Database[(PostgreSQL)]
-  Maps[Map Provider Adapter]
-  Push[Push Provider Adapter]
+  Iam[iam-service]
+  Concerts[concerts-service]
+  Communities[communities-service]
+  Connections[connections-service]
+  RelatedEvents[relatedevents-service]
+  Notifications[notifications-service]
+  Analytics[analytics-service]
+  subgraph PG[Servidor PostgreSQL]
+    DbI[(gigmap_iam)]
+    DbC[(gigmap_concerts)]
+    DbM[(gigmap_communities)]
+    DbX[(gigmap_connections)]
+    DbR[(gigmap_relatedevents)]
+    DbN[(gigmap_notifications)]
+    DbA[(gigmap_analytics)]
+  end
+  Maps[Proveedor de mapas]
+  Push[Firebase Cloud Messaging]
 
-  Client --> Gateway
-  Gateway --> Identity
-  Gateway --> Concert
-  Gateway --> Attendance
-  Gateway --> Community
-  Identity --> Database
-  Concert --> Database
-  Attendance --> Database
-  Community --> Database
-  Concert --> Maps
-  Attendance -.->|AttendanceConfirmed| Notification
-  Concert -.->|ConcertCreated| Notification
-  Notification --> Push
+  Client -->|REST| Gateway
+  Client -->|SDK| Maps
+  Gateway --> Iam
+  Gateway --> Concerts
+  Gateway --> Communities
+  Gateway --> Connections
+  Gateway --> RelatedEvents
+  Gateway --> Notifications
+  Gateway --> Analytics
+  Concerts --> Iam
+  Communities --> Iam
+  Connections --> Iam
+  RelatedEvents --> Iam
+  RelatedEvents --> Concerts
+  Concerts --> Notifications
+  Communities --> Notifications
+  Iam --> Analytics
+  Iam --> DbI
+  Concerts --> DbC
+  Communities --> DbM
+  Connections --> DbX
+  RelatedEvents --> DbR
+  Notifications --> DbN
+  Analytics --> DbA
+  Notifications --> Push
 ```
 
 **Layered Viewpoint - Concert Service**
@@ -3667,140 +3692,279 @@ flowchart LR
 ```mermaid
 sequenceDiagram
   actor Artist as Artista
-  participant App as Aplicacion
+  participant App as Aplicación móvil
   participant Gateway as API Gateway
-  participant Concert as Concert Service
-  participant DB as PostgreSQL
-  participant Notification as Notification Service
+  participant Concerts as concerts-service
+  participant Iam as iam-service
+  participant DB as gigmap_concerts
 
   Artist->>App: Completa formulario del concierto
   App->>Gateway: POST /api/v1/concerts
-  Gateway->>Gateway: Valida JWT y rol Artist
-  Gateway->>Concert: Envia CreateConcertDTO
-  Concert->>Concert: Valida reglas de dominio
-  Concert->>DB: Guarda concierto
-  DB-->>Concert: Concert creado
-  Concert-->>Notification: Publica ConcertCreated
-  Concert-->>Gateway: 201 Created
+  Gateway->>Concerts: Enruta y reenvía Authorization
+  Concerts->>Concerts: Valida JWT
+  Concerts->>Iam: Consulta usuario y rol
+  Iam-->>Concerts: Usuario con rol ARTIST
+  Concerts->>Concerts: Valida reglas de dominio
+  Concerts->>DB: Guarda concierto
+  DB-->>Concerts: Concierto creado
+  Concerts-->>Gateway: 201 Created
   Gateway-->>App: Respuesta con el concierto
   App-->>Artist: Muestra evento publicado
 ```
 
 ### 4.1.5. Relational/Non Relational Database Diagram
 
-En esta primera versión se selecciona un modelo relacional en PostgreSQL porque GigMap necesita mantener relaciones consistentes entre usuarios, artistas, conciertos, comunidades y asistencias. La base de datos se presenta como un modelo lógico común para documentar el dominio; en una implementación de microservicios, cada servicio deberá ser responsable de sus propias tablas y no acceder directamente a las tablas internas de otro servicio.
+Se selecciona un modelo relacional en PostgreSQL y se aplica el patrón Database per Service: un único servidor aloja siete bases de datos y cada microservicio accede solo a la suya. Los diagramas presentan el modelo objetivo; mientras dure la migración, los contextos aún no extraídos comparten la base `gigmap_monolith`.
 
 <p align="center">
   <img src="assets/images/architecture/database-diagram.svg" alt="GigMap relational database diagram" width="1000">
 </p>
 
+**`iam-service` – base `gigmap_iam`**
+
 ```mermaid
 erDiagram
-  USER ||--o| ARTIST_PROFILE : "has"
-  USER ||--o{ ATTENDANCE : "confirms"
-  CONCERT ||--o{ ATTENDANCE : "receives"
-  ARTIST_PROFILE ||--o{ CONCERT : "publishes"
-  USER ||--o{ COMMUNITY_MEMBERSHIP : "joins"
-  COMMUNITY ||--o{ COMMUNITY_MEMBERSHIP : "contains"
-  COMMUNITY ||--o{ POST : "has"
-  USER ||--o{ POST : "creates"
-  POST ||--o{ POST_REACTION : "receives"
-  USER ||--o{ POST_REACTION : "makes"
-  CONCERT ||--o{ RELATED_EVENT : "groups"
-  USER ||--o{ RELATED_EVENT : "creates"
-
-  USER {
-    uuid user_id PK
-    string email UK
-    string password_hash
-    string role
-    string display_name
-    string location_consent
-    datetime created_at
+  users ||--o{ user_following_artists : "follows"
+  users {
+    bigint id PK
+    varchar email UK
+    varchar username UK
+    varchar name
+    varchar password_hash
+    varchar role
+    varchar image_url
+    text description
+    varchar banner_url
+    varchar music_genre
+    varchar website
+    varchar spotify_url
+    varchar instagram_url
+    varchar youtube_url
+    timestamp created_at
+    timestamp updated_at
   }
-
-  ARTIST_PROFILE {
-    uuid artist_id PK
-    uuid user_id FK
-    string stage_name
-    string biography
-    string photo_url
+  user_following_artists {
+    bigint fan_id PK, FK
+    bigint artist_id PK, FK
   }
+```
 
-  CONCERT {
-    uuid concert_id PK
-    uuid artist_id FK
-    string title
-    string description
-    string genre
-    datetime start_at
-    string venue_name
+**`concerts-service` – base `gigmap_concerts`**
+
+```mermaid
+erDiagram
+  venues ||--o{ concerts : "hosts"
+  platforms |o--o{ concerts : "sells"
+  concerts ||--o{ concert_attendees : "receives"
+  concerts {
+    bigint id PK
+    varchar title
+    timestamp datehour
+    text description
+    varchar image_url
+    bigint venue_id FK
+    bigint platform_id FK
+    bigint user_id
+    varchar status
+    varchar genre
+    timestamp created_at
+    timestamp updated_at
+  }
+  venues {
+    bigint id PK
+    varchar name
     decimal latitude
     decimal longitude
-    string status
-    datetime created_at
+    varchar address
+    int capacity
+    timestamp created_at
+    timestamp updated_at
   }
-
-  ATTENDANCE {
-    uuid attendance_id PK
-    uuid user_id FK
-    uuid concert_id FK
-    string status
-    datetime confirmed_at
-    datetime cancelled_at
+  platforms {
+    bigint id PK
+    varchar name
+    varchar image_url
+    timestamp created_at
+    timestamp updated_at
   }
-
-  COMMUNITY {
-    uuid community_id PK
-    uuid owner_id FK
-    string name
-    string description
-    datetime created_at
+  concert_attendees {
+    bigint concert_id PK, FK
+    bigint user_id PK
   }
+```
 
-  COMMUNITY_MEMBERSHIP {
-    uuid membership_id PK
-    uuid user_id FK
-    uuid community_id FK
-    datetime joined_at
+**`communities-service` – base `gigmap_communities`**
+
+```mermaid
+erDiagram
+  communities ||--o{ community_members : "contains"
+  communities ||--o{ posts : "has"
+  posts ||--o{ post_likes : "receives"
+  communities ||--o{ threads : "has"
+  threads ||--o{ comments : "has"
+  communities {
+    bigint id PK
+    varchar name
+    varchar image_url
+    varchar description
+    varchar genre
+    timestamp created_at
+    timestamp updated_at
   }
-
-  POST {
-    uuid post_id PK
-    uuid community_id FK
-    uuid author_id FK
-    string content
-    string image_url
-    datetime created_at
+  community_members {
+    bigint community_id PK, FK
+    bigint user_id PK
   }
-
-  POST_REACTION {
-    uuid reaction_id PK
-    uuid post_id FK
-    uuid user_id FK
-    string reaction_type
-    datetime created_at
+  posts {
+    bigint id PK
+    varchar content
+    varchar image_url
+    bigint community_id FK
+    bigint user_id
+    timestamp created_at
+    timestamp updated_at
   }
+  post_likes {
+    bigint post_id PK, FK
+    bigint user_id PK
+  }
+  threads {
+    bigint id PK
+    varchar title
+    varchar content
+    varchar image_url
+    bigint community_id FK
+    bigint user_id
+    timestamp created_at
+    timestamp updated_at
+  }
+  comments {
+    bigint id PK
+    text content
+    bigint thread_id FK
+    bigint user_id
+    timestamp created_at
+    timestamp updated_at
+  }
+  reactions {
+    bigint id PK
+    varchar emoji
+    bigint user_id
+    bigint thread_id
+    bigint comment_id
+    timestamp created_at
+    timestamp updated_at
+  }
+  reports {
+    bigint id PK
+    text reason
+    varchar status
+    bigint reporter_id
+    bigint thread_id
+    bigint comment_id
+    timestamp created_at
+    timestamp updated_at
+  }
+```
 
-  RELATED_EVENT {
-    uuid related_event_id PK
-    uuid concert_id FK
-    uuid creator_id FK
-    string title
-    string location
-    datetime start_at
-    string status
+**`connections-service` – base `gigmap_connections`**
+
+```mermaid
+erDiagram
+  connections {
+    bigint id PK
+    bigint fan1_id
+    bigint fan2_id
+    timestamp created_at
+    timestamp updated_at
+  }
+  connection_requests {
+    bigint id PK
+    bigint requester_id
+    bigint target_id
+    varchar status
+    timestamp created_at
+    timestamp updated_at
+  }
+```
+
+**`relatedevents-service` – base `gigmap_relatedevents`**
+
+```mermaid
+erDiagram
+  related_events ||--o{ related_event_participants : "receives"
+  related_events {
+    bigint id PK
+    bigint concert_id
+    bigint venue_id
+    bigint organizer_id
+    varchar title
+    timestamp datehour
+    text description
+    varchar type
+    varchar status
+    timestamp created_at
+    timestamp updated_at
+  }
+  related_event_participants {
+    bigint related_event_id PK, FK
+    bigint user_id PK
+  }
+```
+
+**`notifications-service` – base `gigmap_notifications`**
+
+```mermaid
+erDiagram
+  notifications ||--o{ user_notifications : "delivers"
+  notifications {
+    bigint id PK
+    varchar title
+    varchar body
+    bigint concert_id
+    timestamp created_at
+    timestamp updated_at
+  }
+  user_notifications {
+    bigint id PK
+    bigint user_id
+    bigint notification_id FK
+    timestamp read_at
+    timestamp delivered_at
+    timestamp created_at
+    timestamp updated_at
+  }
+  device_tokens {
+    bigint id PK
+    bigint user_id
+    varchar token
+    timestamp created_at
+    timestamp updated_at
+  }
+```
+
+**`analytics-service` – base `gigmap_analytics`**
+
+```mermaid
+erDiagram
+  analytics_events {
+    bigint id PK
+    varchar event_type
+    bigint user_id
+    text metadata
+    timestamp created_at
+    timestamp updated_at
   }
 ```
 
 **Restricciones principales del modelo:**
 
-- `USER.email` debe ser único.
-- La combinación `ATTENDANCE.user_id` y `ATTENDANCE.concert_id` debe ser única para evitar asistencias duplicadas.
-- La combinación `COMMUNITY_MEMBERSHIP.user_id` y `COMMUNITY_MEMBERSHIP.community_id` debe ser única.
-- La combinación `POST_REACTION.post_id` y `POST_REACTION.user_id` debe ser única.
-- `CONCERT.artist_id`, `ATTENDANCE.user_id`, `ATTENDANCE.concert_id`, `POST.community_id` y `POST.author_id` deben tener claves foráneas válidas.
-- Las coordenadas de `CONCERT` solo deben almacenarse cuando el usuario u organizador haya proporcionado información de ubicación válida.
+- Solo existen claves foráneas entre tablas de una misma base. Las columnas que identifican recursos de otro servicio (por ejemplo, `concerts.user_id` o `related_events.concert_id`) almacenan el identificador sin clave foránea y se validan mediante la API del servicio propietario.
+- `users.email` y `users.username` deben ser únicos.
+- Las claves compuestas de `concert_attendees`, `community_members`, `post_likes`, `related_event_participants` y `user_following_artists` evitan registros duplicados.
+- Las reacciones son únicas por usuario, emoji y destino: (`user_id`, `thread_id`, `emoji`) y (`user_id`, `comment_id`, `emoji`).
+- Los «me gusta» de publicaciones pertenecen a `communities-service` (`post_likes`), no al usuario.
+- Los nombres de tablas y columnas del modelo objetivo están en inglés; el contrato JSON que consume la aplicación móvil se mantiene sin cambios.
 
 ### 4.1.6. Design Patterns
 
@@ -3808,13 +3972,13 @@ En esta sección se describen los patrones de diseño aplicados en el desarrollo
 
 **Repository Pattern:** Se aplica en todos los microservicios para desacoplar la lógica de dominio de la infraestructura de persistencia (PostgreSQL). Esto permite que las reglas de negocio de GigMap no dependan directamente de las consultas SQL, facilitando la realización de pruebas unitarias y permitiendo cambiar el motor de base de datos en el futuro sin afectar el núcleo del sistema.
 
-**Data Transfer Object (DTO):** Utilizado para el intercambio de información entre el API Gateway y los microservicios, así como entre las capas internas de cada servicio. El uso de DTOs asegura que solo se exponga la información necesaria hacia el cliente, protegiendo datos sensibles de los usuarios y optimizando el ancho de banda.
+**Data Transfer Object (DTO):** Utilizado para el intercambio de información entre los clientes y los microservicios, así como entre las capas internas de cada servicio. El uso de DTOs asegura que solo se exponga la información necesaria hacia el cliente, protegiendo datos sensibles de los usuarios y optimizando el ancho de banda.
 
-**Factory Pattern:** Implementado principalmente en el Notification Service y el Report Service. Permite crear diferentes tipos de notificaciones (Push, Email) o formatos de reporte (JSON, PDF) de manera dinámica según los parámetros de la solicitud, sin acoplar la lógica de creación con la de ejecución.
+**Assembler Pattern:** Se aplica en la capa de interfaces de cada microservicio. Los assemblers transforman los recursos REST en comandos y las entidades de dominio en recursos de respuesta, de modo que los controladores no acceden a los detalles de construcción de los objetos.
 
 **Dependency Injection (DI):** Fundamental para la arquitectura de GigMap. Se utiliza para gestionar las dependencias entre servicios, repositorios y controladores. Esto facilita la inversión de control, permitiendo que los componentes sean más modulares y fáciles de testear mediante el uso de mocks.
 
-**Adapter Pattern:** Se aplica en servicios de integración con APIs externas (por ejemplo, mapas o notificaciones). El adaptador traduce la interfaz de la API externa a una interfaz propia del sistema GigMap, actuando como una capa de protección (Anti-Corruption Layer) ante cambios en el servicio de terceros.
+**Adapter Pattern:** Se aplica en la comunicación con otros microservicios y con proveedores externos, como el de notificaciones push. El adaptador traduce la interfaz externa a una interfaz propia del sistema GigMap, actuando como una capa de protección (Anti-Corruption Layer) ante cambios en el otro servicio.
 
 ### 4.1.7. Tactics
 
@@ -3826,7 +3990,7 @@ Escenario: Cuando la cantidad de conciertos publicados, comunidades activas y us
 
 Tácticas:
 
-- Arquitectura basada en microservicios: Cada módulo del sistema (conciertos, comunidades, usuarios, notificaciones) opera de forma independiente, permitiendo escalar únicamente los componentes con mayor demanda sin afectar al resto.
+- Arquitectura basada en microservicios: Cada servicio (IAM, conciertos, comunidades, conexiones, eventos asociados, notificaciones y analítica) opera de forma independiente, permitiendo escalar únicamente los componentes con mayor demanda sin afectar al resto.
 - API Gateway como punto de entrada único: Centraliza el enrutamiento de solicitudes hacia los microservicios correspondientes, distribuyendo la carga de manera ordenada y permitiendo incorporar nuevos servicios sin modificar los existentes.
 - Base de datos relacional con modelo optimizado: El uso de PostgreSQL con relaciones bien definidas entre entidades permite manejar grandes volúmenes de registros sin comprometer la integridad ni el rendimiento de las consultas.
 
@@ -3836,9 +4000,9 @@ Escenario: Cuando un usuario intenta acceder a información o ejecutar operacion
 
 Tácticas:
 
-- Autenticación mediante JWT: Cada solicitud al sistema debe incluir un token válido que identifique al usuario y su rol antes de permitir cualquier operación.
-- Autorización por roles en cada endpoint: El API Gateway y cada microservicio validan que el rol del usuario coincida con los permisos requeridos para ejecutar la operación solicitada.
-- Cifrado de contraseñas y datos sensibles: Las contraseñas se almacenan cifradas y la información personal se protege tanto en tránsito como en reposo.
+- Autenticación mediante JWT: Cada solicitud al sistema protegida debe incluir un token válido que identifique al usuario antes de permitir la operación.
+- Autorización por roles: Cada microservicio valida que el rol del usuario coincida con los permisos requeridos para ejecutar la operación solicitada.
+- Cifrado de contraseñas y datos sensibles: Las contraseñas se almacenan mediante un hash seguro (BCrypt) y los recursos que las exponen se excluyen de las respuestas.
 - Aislamiento del servicio de autenticación: La lógica de registro e inicio de sesión se encapsula en un servicio dedicado que maneja validaciones y errores de forma controlada.
 
 **3. Disponibilidad**
@@ -3849,7 +4013,7 @@ Tácticas:
 
 - Separación de servicios independientes: Al estar cada módulo desacoplado, un fallo en el servicio de notificaciones o en la integración con servicios externos no afecta el funcionamiento de los módulos de conciertos o usuarios.
 - Manejo controlado de fallos externos: Ante la indisponibilidad de servicios de mapas o notificaciones push, el sistema responde con mensajes claros al usuario y permite que el resto de funcionalidades continúe operando con normalidad.
-- Despliegue en infraestructura cloud con contenedores: Los servicios están preparados para ejecutarse en entornos cloud con variables de entorno y configuración externa, facilitando la recuperación ante fallos y el reinicio automático de instancias.
+- Despliegue en contenedores: Los servicios se ejecutan localmente con Docker Compose, con configuración externa mediante variables de entorno y reinicio automático de los contenedores.
 
 **4. Rendimiento**
 
@@ -3857,8 +4021,8 @@ Escenario: Cuando varios usuarios realizan consultas simultáneas sobre conciert
 
 Tácticas:
 
-- Paginación de resultados: Las consultas de conciertos, publicaciones y listas de usuarios se devuelven en páginas para reducir el volumen de datos transferidos en cada solicitud.
-- Distribución de carga mediante API Gateway: Al centralizar el enrutamiento, el API Gateway permite distribuir las solicitudes entre los microservicios disponibles, evitando que un solo servicio concentre toda la carga.
+- Paginación de resultados (planificada): Las consultas de conciertos, publicaciones y listas de usuarios se devolverán en páginas para reducir el volumen de datos transferidos en cada solicitud.
+- Enrutamiento mediante API Gateway: Cada grupo de rutas se dirige al microservicio responsable, por lo que la carga de un contexto no se concentra en el mismo proceso que los demás.
 - Almacenamiento de imágenes en servicio externo: Las fotografías de eventos y perfiles se guardan en un servicio de almacenamiento separado, y la base de datos PostgreSQL solo conserva la URL correspondiente, reduciendo el peso de las consultas.
 
 **5. Usabilidad**
@@ -3877,9 +4041,9 @@ Escenario: Cuando un usuario confirma su asistencia a un concierto o publica un 
 
 Tácticas:
 
-- Estados de asistencia definidos y trazables: Cada confirmación pasa por estados claros (registrada, cancelada), con fecha, usuario responsable y referencia del evento, asegurando trazabilidad completa.
+- Asistencia única por usuario y concierto: La clave compuesta de `concert_attendees` impide registrar dos veces la misma asistencia y la cancelación elimina el registro.
 - Validación antes de confirmar operaciones: El servicio correspondiente verifica la existencia y disponibilidad del recurso antes de actualizar el estado, evitando registros incorrectos ante fallos en la comunicación con otros servicios.
-- Restricciones en base de datos: Se aplican constraints relacionales en PostgreSQL para evitar inconsistencias entre conciertos, asistencias y usuarios, garantizando coherencia en la información almacenada.
+- Restricciones en base de datos: Se aplican constraints relacionales en PostgreSQL dentro de cada base; las referencias a otros servicios se validan mediante su API.
 
 ## 4.2. Architectural Drivers
 
@@ -3887,7 +4051,7 @@ Tácticas:
 
 El propósito del diseño arquitectónico de GigMap es definir una estructura que permita conectar a fans de la música con conciertos y artistas emergentes de forma segura, rápida y confiable. La arquitectura debe soportar el descubrimiento de eventos mediante geolocalización, la publicación de conciertos por parte de artistas, la interacción en comunidades y el envío de notificaciones personalizadas.
 
-El diseño busca equilibrar las necesidades funcionales del producto con sus atributos de calidad. En particular, debe proteger los datos personales y de ubicación, mantener tiempos de respuesta adecuados, permitir el crecimiento progresivo de usuarios y eventos, y conservar la consistencia de operaciones como la confirmación de asistencia. El alcance de esta arquitectura comprende la aplicación cliente, el API Gateway, los servicios de usuarios, conciertos, comunidades y notificaciones, sus integraciones externas y la persistencia de datos.
+El diseño busca equilibrar las necesidades funcionales del producto con sus atributos de calidad. En particular, debe proteger los datos personales y de ubicación, mantener tiempos de respuesta adecuados, permitir el crecimiento progresivo de usuarios y eventos, y conservar la consistencia de operaciones como la confirmación de asistencia. El alcance de esta arquitectura comprende la aplicación cliente, el API Gateway, los servicios de identidad, conciertos, comunidades, conexiones, eventos asociados, notificaciones y analítica, sus integraciones externas y la persistencia de datos.
 
 ### 4.2.2. Primary Functionality (Primary User Stories)
 
@@ -3926,6 +4090,7 @@ El diseño arquitectónico está condicionado por las siguientes restricciones d
 - El backend se desarrollará con Java y Spring Boot.
 - La comunicación entre los clientes y el backend se realizará mediante una API REST versionada.
 - PostgreSQL será el sistema principal de persistencia relacional.
+- La solución se desplegará localmente mediante Docker Compose.
 - La solución debe incluir una aplicación móvil y una landing page como canales de interacción con el producto.
 - La autenticación debe utilizar contraseñas protegidas y tokens JWT para acceder a operaciones privadas.
 - La geolocalización y la visualización de mapas dependen de un proveedor externo y de los permisos del dispositivo.
@@ -3942,7 +4107,7 @@ Las siguientes preocupaciones arquitectónicas representan asuntos que deben res
 
 | Preocupación | Riesgo para GigMap | Aspecto que debe resolverse |
 | --- | --- | --- |
-| Límites de los servicios | Una separación incorrecta puede producir servicios muy acoplados o difíciles de mantener. | Definir responsabilidades y propiedad de datos para usuarios, conciertos, comunidades y notificaciones. |
+| Límites de los servicios | Una separación incorrecta puede producir servicios muy acoplados o difíciles de mantener. | Definir responsabilidades y propiedad de datos para identidad, conciertos, comunidades, conexiones, eventos asociados, notificaciones y analítica. |
 | Consistencia de asistencias | Una falla o reintento puede crear asistencias duplicadas. | Usar validaciones, restricciones únicas y una estrategia clara para operaciones repetidas. |
 | Seguridad por roles | Un fan podría ejecutar operaciones reservadas para artistas u organizadores. | Centralizar autenticación y aplicar autorización también dentro de cada servicio protegido. |
 | Privacidad de ubicación | La ubicación puede revelar información sensible sobre los usuarios. | Solicitar consentimiento, minimizar la retención y evitar exponer coordenadas innecesarias. |
@@ -3956,7 +4121,7 @@ Estas preocupaciones no son todavía soluciones definitivas. Funcionan como entr
 
 ## 4.3. ADD Iterations
 
-Las iteraciones ADD permiten transformar los drivers arquitectónicos en una solución progresivamente más detallada. Para esta entrega se desarrollará una única primera iteración.
+Las iteraciones ADD permiten transformar los drivers arquitectónicos en una solución progresivamente más detallada. La Iteración 0 define la arquitectura inicial y la descomposición objetivo; cada Sprint desarrolla después una iteración que refina una parte de ella (la Iteración N corresponde al Sprint N).
 
 ### 4.3.1. Iteration 0: Initial Architecture
 
@@ -3972,6 +4137,7 @@ El backlog arquitectónico reúne los aspectos que deben resolverse primero porq
 | ADB-04 | Rendimiento y escalabilidad | US01, US05, US06, US28 | Alta | Soportar consultas concurrentes mediante paginación, índices y escalamiento independiente. |
 | ADB-05 | Disponibilidad de integraciones externas | US05, US27, US28 | Media | Aislar fallos de mapas y notificaciones mediante adaptadores, timeouts y reintentos. |
 | ADB-06 | Evolución de contratos REST | TS-01, TS-04, TS-05, TS-22, TS-23 | Media | Mantener contratos versionados para que los clientes puedan evolucionar sin romperse. |
+| ADB-07 | Descomposición del monolito en microservicios | Transversal | Alta | Definir los límites, la propiedad de datos y el orden de extracción de cada bounded context. |
 
 #### 4.3.1.2. Establish Iteration Goal by Selecting Drivers
 
@@ -3984,40 +4150,42 @@ Para alcanzar este objetivo se seleccionan los siguientes drivers:
 - **Integridad:** impedir asistencias duplicadas y validar la existencia de los recursos antes de modificarlos.
 - **Escalabilidad:** permitir que el servicio de conciertos crezca sin escalar innecesariamente los servicios de usuarios o comunidades.
 - **Disponibilidad:** evitar que la caída de mapas o notificaciones inutilice la consulta principal de conciertos.
+- **Descomposición:** convertir cada bounded context en un microservicio con base de datos propia, sin interrumpir el contrato público que consume la aplicación móvil.
 
 El resultado de esta iteración será una vista inicial de componentes, responsabilidades, interfaces y relaciones entre los servicios principales. Las funcionalidades sociales y las notificaciones avanzadas se mantendrán como preocupaciones para iteraciones posteriores, aunque sus puntos de integración quedarán identificados.
 
 #### 4.3.1.3. Choose One or More Elements of the System to Refine
 
-El elemento seleccionado para refinar es la **plataforma GigMap**, representada inicialmente como un sistema único. Este elemento se descompone en los siguientes contenedores lógicos:
+El elemento seleccionado para refinar es la **plataforma GigMap**, cuyo backend parte de un monolito Spring Boot con siete bounded contexts. Se descompone por subdominio: cada bounded context corresponde a un microservicio.
 
-| Elemento a refinar | Responsabilidad inicial | Drivers atendidos |
-| --- | --- | --- |
-| Aplicación móvil/web | Presentar mapas, formularios, listados y detalles de conciertos. | Usabilidad, rendimiento y privacidad. |
-| API Gateway | Recibir solicitudes, validar tokens, aplicar límites y enrutar peticiones. | Seguridad, evolución de contratos y disponibilidad. |
-| User and Identity Service | Registrar usuarios, iniciar sesión y administrar roles y perfiles. | Seguridad e integridad. |
-| Concert Service | Crear, consultar, filtrar y actualizar conciertos. | Rendimiento, escalabilidad e integridad. |
-| Attendance Service | Registrar y cancelar asistencias de fans. | Integridad y consistencia. |
-| Community Service | Gestionar comunidades, membresías y publicaciones. | Evolución y mantenibilidad. |
-| Notification Service | Preparar y enviar recordatorios y alertas cercanas. | Disponibilidad y procesamiento asíncrono. |
-| PostgreSQL | Persistir usuarios, conciertos, asistencias y comunidades. | Integridad y trazabilidad. |
-| Map Provider | Proporcionar mapas y geocodificación. | Integración externa y disponibilidad. |
+| Elemento a refinar | Bounded context | Responsabilidad inicial | Drivers atendidos | Iteración de extracción |
+| --- | --- | --- | --- | --- |
+| Aplicación móvil | – | Presentar mapas, formularios, listados y detalles de conciertos. | Usabilidad, rendimiento y privacidad. | – |
+| `gateway` | – | Recibir y enrutar las solicitudes de clientes externos. | Evolución de contratos. | 1 |
+| `analytics-service` | Analytics | Registrar y consultar eventos de analítica. | Escalabilidad. | 1 |
+| `notifications-service` | Notifications | Gestionar device tokens y enviar notificaciones push. | Disponibilidad. | 1 |
+| `iam-service` | Authentication | Registrar usuarios, iniciar sesión, administrar perfiles, roles y seguimiento de artistas. | Seguridad e integridad. | 2 |
+| `concerts-service` | Concerts | Gestionar conciertos, recintos, plataformas, asistencias y recordatorios. | Rendimiento, escalabilidad e integridad. | 2 |
+| `communities-service` | Communities | Gestionar comunidades, publicaciones, foros y reacciones. | Escalabilidad y mantenibilidad. | 3 |
+| `connections-service` | Connections | Gestionar solicitudes y conexiones entre usuarios. | Mantenibilidad. | 3 |
+| `relatedevents-service` | Related Events | Gestionar eventos asociados a conciertos y sus participantes. | Mantenibilidad. | 4 |
 
-La selección de estos elementos permite refinar primero el flujo de mayor valor para GigMap sin intentar diseñar todos los detalles de la plataforma en una sola iteración.
+El orden responde a las dependencias: primero los contextos hoja, luego los más consultados por los demás (iam y concerts) y al final el más acoplado (related events). Al terminar la Iteración 4 se elimina el monolito. La asistencia no se separa en un servicio propio, porque comparte invariantes y ciclo de vida con el agregado `Concert`.
 
 #### 4.3.1.4. Choose One or More Design Concepts That Satisfy the Selected Drivers
 
 | Driver seleccionado | Concepto de diseño | Justificación |
 | --- | --- | --- |
-| Seguridad | API Gateway, JWT y autorización por roles | Centraliza la validación inicial y evita que las operaciones privadas se expongan sin identidad y permisos válidos. Cada servicio también valida las reglas de autorización que le corresponden. |
+| Seguridad | JWT validado en cada servicio y autorización por roles | El gateway reenvía la cabecera `Authorization` y cada servicio valida el token y sus reglas, de modo que sigue protegido aunque se alcance sin pasar por el gateway. |
 | Rendimiento | API REST versionada, paginación e índices geográficos | Reduce el volumen de datos por consulta y permite que la búsqueda de eventos cercanos utilice índices adecuados. |
 | Integridad | Repository Pattern, constraints únicas y validación de dominio | Mantiene las reglas de negocio separadas de PostgreSQL y evita más de una asistencia para el mismo usuario y concierto. |
-| Escalabilidad | Microservicios con responsabilidades delimitadas | Permite escalar Concert Service o Notification Service según su demanda sin replicar toda la plataforma. |
+| Escalabilidad | Microservicios con responsabilidades delimitadas | Permite escalar `concerts-service` o `notifications-service` según su demanda sin replicar toda la plataforma. |
 | Disponibilidad | Adapter Pattern, timeouts y reintentos controlados | Aísla la dependencia de proveedores externos y permite que las funciones principales continúen cuando una integración falla. |
 | Mantenibilidad | Arquitectura por capas y DTOs | Separa API, aplicación, dominio e infraestructura, y evita exponer directamente las entidades internas. |
-| Comunicación eventual | Eventos internos para notificaciones | La confirmación de asistencia no debe esperar a que termine el envío de una notificación; esta puede procesarse de forma asíncrona. |
+| Comunicación entre servicios | REST directo mediante puertos y adaptadores (Anti-Corruption Layer) | Evita introducir un broker antes de necesitarlo; el dominio depende de un puerto y no de la tecnología de comunicación. |
+| Descomposición | Strangler Fig, descomposición por subdominio y Database per Service | Permite extraer los contextos por etapas detrás del gateway, sin cambiar el contrato público ni compartir tablas. |
 
-En esta primera iteración no se aplicará CQRS ni Saga a todos los flujos. Se mantienen como alternativas para escenarios que realmente requieran separación de lecturas y escrituras o coordinación entre varios servicios. Esto evita agregar complejidad antes de validar la necesidad.
+CQRS se aplica en el código separando servicios de comandos y de consultas, sobre la misma base de datos de cada servicio. Saga y la mensajería asíncrona se mantienen como alternativas para escenarios que realmente requieran coordinación entre varios servicios.
 
 #### 4.3.1.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces
 
@@ -4025,21 +4193,22 @@ La siguiente asignación convierte los conceptos de diseño en elementos concret
 
 | Elemento | Responsabilidades | Interfaces principales |
 | --- | --- | --- |
-| Aplicación móvil/web | Gestionar interacción, permisos de ubicación, navegación y presentación de respuestas. | HTTPS con `/api/v1/auth`, `/api/v1/concerts` y `/api/v1/attendances`. |
-| API Gateway | Validar JWT, aplicar autorización inicial, enrutar solicitudes y uniformizar errores. | API pública REST `/api/v1/*`. |
-| User and Identity Service | Registrar usuarios, autenticar credenciales, emitir JWT y administrar perfiles. | `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `GET/PUT /api/v1/users/{userId}`. |
-| Concert Service | Crear, listar, filtrar, consultar, actualizar y eliminar conciertos autorizados. | `GET/POST /api/v1/concerts`, `GET/PUT/DELETE /api/v1/concerts/{concertId}`. |
-| Attendance Service | Confirmar o cancelar la asistencia y evitar duplicados. | `POST/DELETE /api/v1/concerts/{concertId}/attendees`. |
-| Community Service | Crear comunidades, administrar membresías y gestionar publicaciones. | `/api/v1/communities` y `/api/v1/posts`. |
-| Notification Service | Consumir eventos internos, crear recordatorios y entregar notificaciones. | Consumidor de eventos `ConcertCreated` y `AttendanceConfirmed`; adaptador de proveedor push. |
-| PostgreSQL | Persistir datos con claves foráneas, índices y restricciones únicas. | Repositorios internos de cada servicio; no se expone directamente a los clientes. |
-| Map Provider Adapter | Traducir la API externa de mapas a una interfaz propia de GigMap. | `getNearbyEvents(latitude, longitude, radius)` y `geocode(address)`. |
+| Aplicación móvil | Gestionar interacción, permisos de ubicación, navegación y presentación de respuestas. | REST con el gateway bajo `/api/v1/*`; SDK del proveedor de mapas. |
+| `gateway` | Enrutar las solicitudes externas y reenviar la cabecera `Authorization`. | API pública REST `/api/v1/*`. |
+| `iam-service` | Registrar usuarios, autenticar credenciales, emitir JWT, administrar perfiles y seguimiento de artistas. | `/api/v1/auth`, `/api/v1/users`, `/api/v1/artists`. |
+| `concerts-service` | Crear, listar, filtrar, actualizar y eliminar conciertos; registrar y cancelar asistencias. | `/api/v1/concerts`, `POST/DELETE /api/v1/concerts/attendees`. |
+| `communities-service` | Administrar comunidades, membresías, publicaciones, foros, comentarios y reacciones. | `/api/v1/communities`, `/api/v1/posts`, `/api/v1/forums`. |
+| `connections-service` | Enviar, aceptar y rechazar solicitudes de conexión. | `/api/v1/connections`. |
+| `relatedevents-service` | Crear eventos asociados y administrar sus participantes. | `/api/v1/related-events`. |
+| `notifications-service` | Registrar device tokens y entregar notificaciones push. | `/api/v1/notifications`, `/api/v1/device_tokens`; API interna `/api/v1/internal/notifications`. |
+| `analytics-service` | Registrar y contabilizar eventos de analítica. | `/api/v1/analytics`. |
+| PostgreSQL | Persistir los datos en una base de datos por servicio. | Repositorios internos de cada servicio; no se expone a los clientes. |
 
-Las interfaces REST deben intercambiar DTOs, utilizar códigos HTTP consistentes y transportar el identificador del usuario autenticado a partir del JWT. Las entidades de dominio y las credenciales no se exponen directamente. Para la asistencia, la combinación `userId` y `concertId` deberá ser única en la persistencia.
+Las interfaces REST deben intercambiar DTOs, utilizar códigos HTTP consistentes y transportar el identificador del usuario autenticado a partir del JWT. Las entidades de dominio y las credenciales no se exponen directamente. Entre servicios solo se comparten identificadores: no existen claves foráneas ni tablas compartidas. Para la asistencia, la combinación `userId` y `concertId` deberá ser única en la persistencia.
 
 #### 4.3.1.6. Sketch Views (C4 & UML) and Record Design Decisions
 
-Los siguientes diagramas están escritos en Mermaid para que puedan visualizarse en GitHub y en editores compatibles. Representan las vistas iniciales de contexto, contenedores y un flujo UML de confirmación de asistencia.
+Los siguientes diagramas muestran la arquitectura objetivo y están escritos en Mermaid para que puedan visualizarse en GitHub y en editores compatibles. Representan las vistas iniciales de contexto, contenedores y un flujo UML de confirmación de asistencia.
 
 **C4 - Context View**
 
@@ -4060,30 +4229,52 @@ flowchart LR
 **C4 - Container View**
 
 ```mermaid
-flowchart LR
-  Client[Aplicacion movil/web]
+flowchart TB
+  Client[Aplicación móvil Android]
   Gateway[API Gateway]
-  Identity[User and Identity Service]
-  Concerts[Concert Service]
-  Attendance[Attendance Service]
-  Communities[Community Service]
-  Notifications[Notification Service]
-  Database[(PostgreSQL)]
-  Maps[Map Provider Adapter]
-  Push[Push Provider]
+  Iam[iam-service]
+  Concerts[concerts-service]
+  Communities[communities-service]
+  Connections[connections-service]
+  RelatedEvents[relatedevents-service]
+  Notifications[notifications-service]
+  Analytics[analytics-service]
+  subgraph PG[Servidor PostgreSQL]
+    DbI[(gigmap_iam)]
+    DbC[(gigmap_concerts)]
+    DbM[(gigmap_communities)]
+    DbX[(gigmap_connections)]
+    DbR[(gigmap_relatedevents)]
+    DbN[(gigmap_notifications)]
+    DbA[(gigmap_analytics)]
+  end
+  Maps[Proveedor de mapas]
+  Push[Firebase Cloud Messaging]
 
-  Client --> Gateway
-  Gateway --> Identity
+  Client -->|REST| Gateway
+  Client -->|SDK| Maps
+  Gateway --> Iam
   Gateway --> Concerts
-  Gateway --> Attendance
   Gateway --> Communities
-  Identity --> Database
-  Concerts --> Database
-  Attendance --> Database
-  Communities --> Database
-  Concerts --> Maps
-  Attendance -.->|AttendanceConfirmed| Notifications
-  Concerts -.->|ConcertCreated| Notifications
+  Gateway --> Connections
+  Gateway --> RelatedEvents
+  Gateway --> Notifications
+  Gateway --> Analytics
+  Concerts --> Iam
+  Communities --> Iam
+  Connections --> Iam
+  RelatedEvents --> Iam
+  RelatedEvents --> Concerts
+  Concerts --> Notifications
+  Communities --> Notifications
+  Iam --> Analytics
+  Iam --> DbI
+  Concerts --> DbC
+  Communities --> DbM
+  Connections --> DbX
+  RelatedEvents --> DbR
+  Notifications --> DbN
+  Analytics --> DbA
   Notifications --> Push
 ```
 
@@ -4092,25 +4283,23 @@ flowchart LR
 ```mermaid
 sequenceDiagram
   actor Fan
-  participant App as Aplicacion movil
+  participant App as Aplicación móvil
   participant Gateway as API Gateway
-  participant Attendance as Attendance Service
-  participant Concert as Concert Service
-  participant DB as PostgreSQL
-  participant Notify as Notification Service
+  participant Concerts as concerts-service
+  participant Iam as iam-service
+  participant DB as gigmap_concerts
 
   Fan->>App: Presiona Confirmar asistencia
-  App->>Gateway: POST /api/v1/concerts/{id}/attendees
-  Gateway->>Gateway: Valida JWT y rol Fan
-  Gateway->>Attendance: Solicita registro de asistencia
-  Attendance->>Concert: Verifica existencia y estado del concierto
-  Concert-->>Attendance: Concierto valido
-  Attendance->>DB: Inserta asistencia unica
-  DB-->>Attendance: Registro confirmado
-  Attendance-->>Gateway: 201 Created
-  Attendance-->>Notify: Publica AttendanceConfirmed
-  Gateway-->>App: Confirmacion de asistencia
-  App-->>Fan: Actualiza estado del boton
+  App->>Gateway: POST /api/v1/concerts/attendees
+  Gateway->>Concerts: Enruta y reenvía Authorization
+  Concerts->>Concerts: Valida JWT y existencia del concierto
+  Concerts->>Iam: Verifica que el usuario exista
+  Iam-->>Concerts: Usuario válido
+  Concerts->>DB: Guarda asistencia única
+  DB-->>Concerts: Registro confirmado
+  Concerts-->>Gateway: Concierto actualizado
+  Gateway-->>App: Confirmación de asistencia
+  App-->>Fan: Actualiza estado del botón
 ```
 
 **Design Decisions**
@@ -4118,23 +4307,32 @@ sequenceDiagram
 | ID | Decisión | Driver atendido | Consecuencia |
 | --- | --- | --- | --- |
 | ADR-01 | Usar API Gateway como entrada única para los clientes. | Seguridad y evolución de contratos. | Simplifica el acceso externo, pero introduce un componente crítico que debe monitorearse. |
-| ADR-02 | Separar Concert Service y Attendance Service. | Escalabilidad e integridad. | Permite evolucionar ambos dominios, pero exige contratos claros entre servicios. |
-| ADR-03 | Mantener PostgreSQL como persistencia principal en esta iteración. | Integridad y restricciones del proyecto. | Facilita relaciones y constraints; una futura separación de bases requerirá resolver consistencia distribuida. |
-| ADR-04 | Procesar notificaciones mediante eventos internos. | Disponibilidad y rendimiento. | La confirmación no queda bloqueada por el proveedor push, pero se requieren reintentos y monitoreo. |
+| ADR-02 | Asignar un microservicio por bounded context y mantener la asistencia dentro de `concerts-service`. | Descomposición e integridad. | Los límites siguen al dominio y la asistencia conserva sus invariantes, pero ambas capacidades escalan juntas. |
+| ADR-03 | Usar una base de datos por servicio en un único servidor PostgreSQL. | Integridad y descomposición. | Cada servicio es dueño de sus datos; se renuncia a las claves foráneas entre contextos y a las transacciones distribuidas. |
+| ADR-04 | Comunicar los servicios por REST directo y diferir el broker de mensajes. | Mantenibilidad y rendimiento. | Reduce la infraestructura inicial, pero acopla temporalmente a los servicios y exige timeouts y manejo de fallos. |
+| ADR-05 | Validar el JWT en cada servicio. | Seguridad. | Ningún servicio depende del gateway para protegerse, pero todos comparten la configuración del secreto. |
+| ADR-06 | Desplegar la solución completa localmente con Docker Compose. | Restricción del proyecto. | El entorno es reproducible con un solo comando, sin la elasticidad de un proveedor cloud. |
 
 #### 4.3.1.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)
 
-La primera iteración alcanza su objetivo porque define los elementos principales, sus responsabilidades, las interfaces iniciales y los diagramas necesarios para el flujo de autenticación, consulta y asistencia a conciertos. También relaciona cada decisión con los drivers arquitectónicos seleccionados.
+La Iteración 0 alcanza su objetivo porque define los elementos principales, sus responsabilidades, las interfaces iniciales y los diagramas necesarios para el flujo de autenticación, consulta y asistencia a conciertos. También relaciona cada decisión con los drivers arquitectónicos seleccionados.
 
 | Pendiente | Estado | Próximo paso |
 | --- | --- | --- |
-| Refinar el modelo entidad-relación por servicio | Por hacer | Detallar tablas, claves, índices y restricciones de PostgreSQL. |
+| Definir el modelo entidad-relación por servicio | Hecho | Detallar índices en la iteración de cada servicio. |
+| Responder `409 Conflict` ante asistencias duplicadas | Por hacer | Hoy la operación repetida es idempotente; alinear con el escenario de integridad en la Iteración 2. |
+| Incluir el rol en la autorización de los servicios | Por hacer | Decidir en la Iteración 2 si el JWT incluye el rol o si se consulta a `iam-service`. |
+| Paginar las consultas de listados | Por hacer | Definir parámetros sin romper el contrato actual. |
 | Validar proveedor de mapas | Por hacer | Comparar costo, cobertura, límites y facilidad de integración. |
 | Definir contratos completos de la API | Por hacer | Documentar cuerpos de solicitud, respuestas y errores. |
-| Diseñar comunidades y publicaciones | Por hacer | Crear una vista específica para el Community Service. |
+| Extraer analytics y notifications, e incorporar el gateway | Hecho | Documentar como Iteración 1. |
+| Extraer iam y concerts | Por hacer | Romper las relaciones de `User` con otros contextos (Iteración 2). |
+| Extraer communities y connections | Por hacer | Refinar sus contratos hacia iam (Iteración 3). |
+| Extraer related events y retirar el monolito | Por hacer | Completar el despliegue con Docker Compose (Iteración 4). |
+| Incorporar timeouts y manejo de fallos entre servicios | Por hacer | Definir la política en la Iteración 2. |
 | Definir observabilidad | Por hacer | Seleccionar logs, métricas, trazas y alertas. |
 
-La siguiente iteración deberá concentrarse en el modelo de datos, la integración geográfica y la comunicación entre servicios. Los resultados de esta revisión alimentan nuevamente el Architectural Design Backlog.
+La siguiente iteración se concentra en los contextos hoja (analytics y notifications), el gateway y la comunicación entre servicios. Los resultados de esta revisión alimentan nuevamente el Architectural Design Backlog.
 
 # Capítulo V: Product Implementation, Validation & Deployment
 
