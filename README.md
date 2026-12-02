@@ -4802,7 +4802,7 @@ El detalle está en `docs/adr/0002-iam-service-extraction.md` y `docs/adr/0003-c
 
 #### 4.3.3.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)
 
-La extracción de identidad y conciertos está implementada. La compilación completa finaliza con 130 pruebas sin fallos: 60 del monolito, 21 de `iam-service`, 43 de `concerts-service` y 6 de notifications. Entre ellas se ejecutan escenarios BDD de registro, inicio de sesión, creación de conciertos y asistencia.
+La extracción de identidad y conciertos está implementada. La compilación completa finaliza con 134 pruebas sin fallos: 60 del monolito, 23 de `iam-service`, 45 de `concerts-service` y 6 de notifications. Entre ellas se ejecutan escenarios BDD de registro, inicio de sesión, creación de conciertos y asistencia.
 
 La solución se ejecutó con Docker Compose y se verificó a través del gateway:
 
