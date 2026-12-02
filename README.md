@@ -9352,7 +9352,7 @@ Las User Stories relacionadas ya formaban parte del producto; en este Sprint se 
 | ADB-21 | Frecuencia de recordatorios | T2-08 | Corregir el planificador | Ejecutarlo cada hora sobre ventanas consecutivas y tolerar fallos de envío. | Pendiente del equipo | Pendiente del equipo | Done |
 | ADB-20 | Pruebas de comportamiento | T2-09 | Ejecutar escenarios con Cucumber | Automatizar registro, inicio de sesión, creación de conciertos y asistencia. | Pendiente del equipo | Pendiente del equipo | Done |
 | ADB-17 | Conservar el contrato público | T2-10 | Enrutar y desplegar en Docker Compose | Agregar rutas, contenedores y bases de ambos servicios. | Pendiente del equipo | Pendiente del equipo | Done |
-| Criterio de documentación | OpenAPI por servicio | T2-11 | Documentar con ejemplos en Swagger | Agregar ejemplos de parámetros y cuerpos en ambos servicios. | Pendiente del equipo | Pendiente del equipo | Done |
+| Criterio de documentación | OpenAPI por servicio | T2-11 | Documentar con ejemplos en Swagger | Agregar ejemplos y respuestas de error en ambos servicios. | Pendiente del equipo | Pendiente del equipo | Done |
 | ADB-14 a ADB-21 | Iteración 2 de ADD | T2-12 | Documentar la Iteración 2 y los ADR | Redactar 4.3.3, ADR 0002 y ADR 0003. | Pendiente del equipo | Pendiente del equipo | Done |
 | ADB-17 | Conservar el contrato público | T2-13 | Probar la aplicación móvil contra el gateway | Configurar la URL local y verificar los flujos, incluidos los datos nulos. | Pendiente del equipo | Pendiente del equipo | To-do |
 | GitFlow | Integración | T2-14 | Revisar e integrar las ramas en `develop` | Abrir y revisar los pull requests de las ramas del Sprint. | Pendiente del equipo | Pendiente del equipo | To-do |
@@ -9384,6 +9384,8 @@ Las estrategias de descomposición aplicadas fueron Strangler Fig, descomposici�
 | fundamentos202620/gigmap-backend | `feature/concerts-service` | `d153211` | test(concerts): run creation and attendance scenarios with Cucumber | Cover rejected users, missing authentication and IAM unavailability. | 02/12/2026 |
 | fundamentos202620/gigmap-backend | `feature/concerts-service` | `8be96c3` | feat(gateway): route concerts requests and run concerts-service in compose | Add the gateway route, the container and the gigmap_concerts database. | 02/12/2026 |
 | fundamentos202620/gigmap-backend | `feature/concerts-service` | `41cd26b` | docs(adr): record concerts-service extraction | Document the decision, its consequences and the local configuration. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/openapi-error-responses` | `0edcf2e` | docs(openapi): document shared error responses per service | Add 403 and 503 responses with examples, align documented codes with the actual behavior, use each service name and verify the published specification. | 02/12/2026 |
+| fundamentos202620/gigmap-acceptance-tests | `feature/add-sprint-2-features` | `f8a852b` | test(acceptance): add Gherkin specs for US10, US13 and US17 | Cover fan registration, concert details and attendance, including rejected registration and missing artist data. | 02/12/2026 |
 | fundamentos202620/report | `feature/add-iteration-2` | `0c84005` | docs(architecture): add iteration 2 with iam-service extraction | Document drivers, design concepts, views, decisions and pending work of the second ADD iteration. | 02/12/2026 |
 | fundamentos202620/report | `feature/add-iteration-2` | `3b1f1c3` | docs(architecture): complete iteration 2 with concerts-service | Update views, decisions, verification results and pending work after extracting concerts. | 02/12/2026 |
 
@@ -9391,15 +9393,15 @@ Las estrategias de descomposición aplicadas fueron Strangler Fig, descomposici�
 
 #### 5.3.2.3 Testing Suite Evidence for Sprint Review
 
-Las pruebas se ejecutan con `./mvnw -B verify` sobre H2 en memoria. El resultado fue de **130 pruebas, sin fallos ni errores**.
+Las pruebas se ejecutan con `./mvnw -B verify` sobre H2 en memoria. El resultado fue de **134 pruebas, sin fallos ni errores**.
 
 | Módulo | Unitarias | Integración | Comportamiento (BDD) | Total |
 | --- | --- | --- | --- | --- |
-| `iam-service` | 5 | 8 | 8 | 21 |
-| `concerts-service` | 28 | 6 | 9 | 43 |
+| `iam-service` | 5 | 10 | 8 | 23 |
+| `concerts-service` | 28 | 8 | 9 | 45 |
 | `monolith` | 41 | 19 | 0 | 60 |
 | `notifications-service` | 4 | 2 | 0 | 6 |
-| **Total** | **78** | **35** | **17** | **130** |
+| **Total** | **78** | **39** | **17** | **134** |
 
 Las pruebas de los adaptadores REST, que usan un servidor HTTP local, se cuentan como unitarias. `analytics-service`, `common` y `gateway` no tienen pruebas propias.
 
@@ -9411,6 +9413,7 @@ Las pruebas de los adaptadores REST, que usan un servidor HTTP local, se cuentan
 | iam | UserQueryServiceImplTest | 4 | Unitaria |
 | iam | AuthIntegrationTest | 3 | Integración |
 | iam | UserIntegrationTest | 5 | Integración |
+| iam | OpenApiIntegrationTest | 2 | Integración |
 | concerts | ConcertCommandServiceImplTest | 7 | Unitaria |
 | concerts | ConcertQueryServiceImplTest | 5 | Unitaria |
 | concerts | ConcertReminderSchedulerTest | 3 | Unitaria |
@@ -9418,6 +9421,7 @@ Las pruebas de los adaptadores REST, que usan un servidor HTTP local, se cuentan
 | concerts | VenueResourceTest | 5 | Unitaria |
 | concerts | RestUsersContextFacadeAdapterTest | 5 | Unitaria (adaptador) |
 | concerts | ConcertIntegrationTest | 6 | Integración |
+| concerts | OpenApiIntegrationTest | 2 | Integración |
 
 ##### 5.3.2.3.2 Behavior tests
 
@@ -9608,10 +9612,13 @@ Feature: Registro de usuario
 | --- | --- | --- | --- | --- | --- |
 | fundamentos202620/gigmap-backend | `feature/iam-service` | `208d6c8` | test(iam): run registration and login scenarios with Cucumber | Move the feature files to iam-service, use valid roles and add step definitions over the REST API. | 02/12/2026 |
 | fundamentos202620/gigmap-backend | `feature/concerts-service` | `d153211` | test(concerts): run creation and attendance scenarios with Cucumber | Cover rejected users, missing authentication and IAM unavailability. | 02/12/2026 |
+| fundamentos202620/gigmap-acceptance-tests | `feature/add-sprint-2-features` | `f8a852b` | test(acceptance): add Gherkin specs for US10, US13 and US17 | Cover fan registration, concert details and attendance, including rejected registration and missing artist data. | 02/12/2026 |
+
+En `gigmap-acceptance-tests` se agregaron `US10.feature`, `US13.feature` y `US17.feature`, con dos escenarios cada uno. Son especificaciones de la aplicación y no tienen runner.
 
 Los commits de extracción también trasladan y adaptan las pruebas unitarias y de integración existentes.
 
-> **Pendiente:** captura de la ejecución de las pruebas y del pipeline de GitHub Actions, que aún no se ha ejecutado sobre estas ramas. Los escenarios de US01, US06, US24, US30 y US34 no están automatizados en el backend. En `gigmap-acceptance-tests` faltan `US10.feature`, `US13.feature` y `US17.feature`.
+> **Pendiente:** captura de la ejecución de las pruebas y del pipeline de GitHub Actions, que aún no se ha ejecutado sobre estas ramas. Los escenarios de US01, US06, US24, US30 y US34 no están automatizados en el backend.
 
 #### 5.3.2.4 Execution Evidence for Sprint Review
 
@@ -9656,16 +9663,16 @@ Las URL corresponden al entorno local. Excepto el registro y el inicio de sesió
 | Verbo | Sintaxis | Acción | Códigos documentados |
 | --- | --- | --- | --- |
 | `POST` | `/api/v1/auth/register` | Registrar un usuario | 201, 400 |
-| `POST` | `/api/v1/auth/login` | Iniciar sesión con email o username | 200, 401 |
-| `GET` | `/api/v1/users?ids=` | Obtener usuarios; `ids` filtra por identificador y `communityId`, aún no implementado, devuelve una lista vacía | 200, 401 |
-| `GET` | `/api/v1/users/{userId}` | Obtener un usuario | 200, 401, 404 |
-| `GET` | `/api/v1/users/{userId}/details` | Obtener el detalle de un usuario | 200, 401, 404 |
-| `PUT` | `/api/v1/users/{userId}` | Actualizar un usuario | 200, 404 |
-| `PUT` | `/api/v1/users/{userId}/follow/{artistId}` | Seguir a un artista | 200, 400 |
-| `GET` | `/api/v1/users/{userId}/following/{artistId}` | Saber si el usuario sigue al artista | 200, 404 |
-| `GET` | `/api/v1/users/{userId}/following` | Obtener los artistas seguidos | 200, 401 |
-| `PUT` | `/api/v1/users/{userId}/unfollow/{artistId}` | Dejar de seguir a un artista | 200, 400 |
-| `GET` | `/api/v1/artists/{artistId}/stats` | Obtener las métricas semanales del propio artista | 200, 400, 401, 403 |
+| `POST` | `/api/v1/auth/login` | Iniciar sesión con email o username | 200, 400, 401 |
+| `GET` | `/api/v1/users?ids=` | Obtener usuarios; `ids` filtra por identificador y `communityId`, aún no implementado, devuelve una lista vacía | 200, 403 |
+| `GET` | `/api/v1/users/{userId}` | Obtener un usuario | 200, 403, 404 |
+| `GET` | `/api/v1/users/{userId}/details` | Obtener el detalle de un usuario | 200, 403, 404 |
+| `PUT` | `/api/v1/users/{userId}` | Actualizar un usuario | 200, 400, 403 |
+| `PUT` | `/api/v1/users/{userId}/follow/{artistId}` | Seguir a un artista | 200, 400, 403 |
+| `GET` | `/api/v1/users/{userId}/following/{artistId}` | Saber si el usuario sigue al artista | 200, 403 |
+| `GET` | `/api/v1/users/{userId}/following` | Obtener los artistas seguidos | 200, 403 |
+| `PUT` | `/api/v1/users/{userId}/unfollow/{artistId}` | Dejar de seguir a un artista | 200, 400, 403 |
+| `GET` | `/api/v1/artists/{artistId}/stats` | Obtener las métricas semanales del propio artista | 200, 400, 403, 503 |
 
 **Registrar un usuario** — `POST /api/v1/auth/register`
 
@@ -9892,17 +9899,17 @@ Respuesta `200`:
 
 | Verbo | Sintaxis | Acción | Códigos documentados |
 | --- | --- | --- | --- |
-| `POST` | `/api/v1/concerts` | Crear un concierto | 201, 400 |
-| `POST` | `/api/v1/concerts/attendees` | Confirmar asistencia | 200, 400, 404 |
-| `GET` | `/api/v1/concerts` | Obtener los conciertos | 200, 404 |
-| `GET` | `/api/v1/concerts/{concertId}` | Obtener un concierto | 200, 404 |
-| `GET` | `/api/v1/concerts/genre/{genre}` | Filtrar por género | 200, 404 |
-| `GET` | `/api/v1/concerts/artist/{artistId}` | Obtener los conciertos de un artista | 200, 404 |
-| `GET` | `/api/v1/concerts/{id}/attendees` | Obtener los asistentes | 200, 404 |
-| `GET` | `/api/v1/concerts/attended/{userId}` | Obtener los conciertos a los que asiste un usuario | 200, 404 |
-| `PUT` | `/api/v1/concerts/{concertId}` | Actualizar un concierto | 200, 404 |
-| `DELETE` | `/api/v1/concerts/attendees` | Cancelar asistencia | 200, 400, 404 |
-| `DELETE` | `/api/v1/concerts/{concertId}` | Eliminar un concierto | 200, 404 |
+| `POST` | `/api/v1/concerts` | Crear un concierto | 201, 400, 403, 503 |
+| `POST` | `/api/v1/concerts/attendees` | Confirmar asistencia | 200, 400, 403, 503 |
+| `GET` | `/api/v1/concerts` | Obtener los conciertos | 200, 403, 404 |
+| `GET` | `/api/v1/concerts/{concertId}` | Obtener un concierto | 200, 403, 404 |
+| `GET` | `/api/v1/concerts/genre/{genre}` | Filtrar por género | 200, 400, 403, 404 |
+| `GET` | `/api/v1/concerts/artist/{artistId}` | Obtener los conciertos de un artista | 200, 403, 404 |
+| `GET` | `/api/v1/concerts/{id}/attendees` | Obtener los asistentes | 200, 400, 403 |
+| `GET` | `/api/v1/concerts/attended/{userId}` | Obtener los conciertos a los que asiste un usuario | 200, 403, 404 |
+| `PUT` | `/api/v1/concerts/{concertId}` | Actualizar un concierto | 200, 400, 403, 404 |
+| `DELETE` | `/api/v1/concerts/attendees` | Cancelar asistencia | 200, 400, 403 |
+| `DELETE` | `/api/v1/concerts/{concertId}` | Eliminar un concierto | 200, 403, 404 |
 
 **Crear un concierto** — `POST /api/v1/concerts`
 
@@ -10396,14 +10403,16 @@ Concert with given id successfully deleted
 
 ##### 5.3.2.5.3 Observaciones y commits
 
-- Sin token, los servicios responden 403, mientras que la especificación de IAM documenta 401; se unificará en el siguiente Sprint.
-- Las respuestas 403 y 503 deben agregarse a las operaciones que pueden devolverlas.
+- Sin un token válido, las operaciones protegidas responden 403, y así se documentan en ambos servicios.
+- Se documentan los 503 de las operaciones que requieren otro servicio: crear un concierto, confirmar asistencia y consultar estadísticas.
+- `OpenApiIntegrationTest` verifica que las 11 operaciones de cada servicio tengan descripción y la respuesta 403 cuando están protegidas.
 - Las consultas de listas de conciertos responden 404 si no hay resultados, igual que en el Sprint 1.
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
 | --- | --- | --- | --- | --- | --- |
 | fundamentos202620/gigmap-backend | `feature/iam-service` | `e03a8f4` | refactor(iam): extract iam-service from the monolith | Move authentication, users and artists to their own module and database. Remaining contexts store user ids and read users through UsersContextFacade, keeping the public JSON contract. | 02/12/2026 |
 | fundamentos202620/gigmap-backend | `feature/concerts-service` | `f4802f5` | refactor(concerts): extract concerts-service from the monolith | Move concerts to their own module and database. Related events keep the concert id, own their venue and status, and check concerts through ConcertsContextFacade. Reminders run hourly over consecutive windows and tolerate failed deliveries. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/openapi-error-responses` | `0edcf2e` | docs(openapi): document shared error responses per service | Add 403 and 503 responses with examples, align documented codes with the actual behavior, use each service name and verify the published specification. | 02/12/2026 |
 
 > **Pendiente:** capturas de Swagger UI de ambos servicios.
 
@@ -10455,12 +10464,12 @@ Con corte al 02/12/2026, el trabajo del Sprint está en ramas locales y aún no 
 
 | Repositorio | Ramas | Commits |
 | --- | --- | --- |
-| `gigmap-backend` | `feature/iam-service`, `feature/concerts-service` | 9 |
+| `gigmap-backend` | `feature/iam-service`, `feature/concerts-service`, `feature/openapi-error-responses` | 10 |
 | `report` | `feature/add-iteration-2` | 2 |
 | `gigmap-mobile` | – | 0 |
-| `gigmap-acceptance-tests` | – | 0 |
+| `gigmap-acceptance-tests` | `feature/add-sprint-2-features` | 1 |
 
-Hasta esta fecha, todos los commits pertenecen a una sola cuenta (`ariaalizz`). La rama `feature/concerts-service` parte de `feature/iam-service`, por lo que deben integrarse en ese orden.
+Hasta esta fecha, todos los commits pertenecen a una sola cuenta (`ariaalizz`). En `gigmap-backend`, cada rama parte de la anterior, por lo que deben integrarse en el orden indicado.
 
 > **Pendiente:** participación de los demás integrantes en la implementación, pull requests con su revisión y capturas de Insights (Contributors, Commits y Network).
 
