@@ -5110,7 +5110,7 @@ Este backlog reúne los drivers de la última etapa de extracción y los pendien
 | ADB-35 | Probar cada microservicio | ADB-20 | Alta | Ejecutar pruebas unitarias y de comportamiento en los siete servicios, y pruebas de rutas en el gateway. |
 | ADB-36 | Separar las capas de analytics | Revisión de código | Media | Evitar el acceso del controlador al repositorio. |
 | ADB-37 | Impedir el acceso externo a las rutas internas por el gateway | ADR 0001 | Alta | Responder 404 a `/api/v1/internal/**`. |
-| ADB-38 | Completar la documentación OpenAPI | ADB-19 | Media | Describir operaciones, errores y ejemplos en analytics y notifications. |
+| ADB-38 | Completar la documentación OpenAPI | Revisión de código | Media | Describir operaciones, errores y ejemplos en analytics y notifications. |
 
 #### 4.3.5.2. Establish Iteration Goal by Selecting Drivers
 
@@ -5146,7 +5146,7 @@ Los elementos a refinar son el **monolito**, el **gateway**, **analytics-service
 | ADB-30 | Anti-Corruption Layer propia del consumidor | El servicio depende de puertos propios y no de los modelos de iam y concerts. | Adaptadores compartidos en `common`. |
 | ADB-31 | Cierre de Strangler Fig | No queda tráfico que el monolito deba atender. | Mantenerlo como respaldo, que duplica la operación. |
 | ADB-32 y ADB-37 | Lista explícita de rutas en el gateway | Solo se publica lo que se declara. | Ruta general con exclusiones. |
-| ADB-34 | Reglas del negocio en el comando que las requiere | La fecha se valida al crear o actualizar, no al registrar participantes. | Validación de fecha en la entidad, que se repite en cada cambio. |
+| ADB-34 | Reglas del negocio en el comando que las requiere | La fecha se valida al crear o al cambiarla, no al registrar participantes. | Validación de fecha en la entidad, que se repite en cada cambio. |
 | ADB-35 | BDD con Cucumber y pruebas de rutas con servidores simulados | Verifica el comportamiento y el destino de cada ruta sin desplegar todo el sistema. | Validación manual con Docker. |
 | ADB-36 | CQRS y arquitectura en capas | Aplica la misma estructura en todos los servicios. | Mantener el acceso directo. |
 | ADB-38 | Documentación generada desde el código | Evita diferencias entre la API y su documentación. | Documento externo. |
@@ -5283,13 +5283,55 @@ El detalle está en `docs/adr/0005-relatedevents-extraction-and-monolith-retirem
 | ADR-29 | Conservar los eventos cuando se elimina su concierto. | ADB-30 | Se acepta una referencia sin concierto hasta contar con mensajería. |
 | ADR-30 | Eliminar el monolito y la ruta general del gateway. | ADB-31, ADB-37 | Una ruta no declarada responde 404 y las internas no se publican por el gateway. |
 | ADR-31 | Agregar el listado general de eventos relacionados. | ADB-33 | Sigue la convención de responder 404 si no hay elementos. |
-| ADR-32 | Tomar de la ruta el id de la actualización y validar la fecha solo al crear o actualizar. | ADB-34 | El id del cuerpo deja de ser obligatorio y se ignora. |
+| ADR-32 | Tomar de la ruta el id de la actualización y validar la fecha solo al crear o al cambiarla. | ADB-34 | El id del cuerpo deja de ser obligatorio y se ignora. |
 | ADR-33 | Separar comandos y consultas en analytics. | ADB-36 | El controlador ya no conoce el repositorio. |
 | ADR-34 | Exigir pruebas de comportamiento en todos los servicios y de rutas en el gateway. | ADB-35 | El build verifica el destino de cada ruta publicada. |
 
 #### 4.3.5.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)
 
-El diseño está definido y su implementación está en curso. El análisis se completará con los resultados de la compilación y de la ejecución.
+La migración está implementada: los siete contextos se ejecutan como microservicios y el monolito fue retirado. La compilación completa finaliza con 257 pruebas sin fallos: 23 de `iam-service`, 45 de `concerts-service`, 56 de `communities-service`, 39 de `connections-service`, 41 de `relatedevents-service`, 13 de `analytics-service`, 20 de `notifications-service` y 20 del gateway. Entre ellas se ejecutan 33 escenarios BDD nuevos: 16 de eventos relacionados, 9 de analytics y 8 de notifications.
+
+| Driver | Estado | Evidencia en el repositorio |
+| --- | --- | --- |
+| ADB-30 | Cumplido | Módulo `relatedevents-service`, con base y contenedor propios. |
+| ADB-31 | Cumplido | Módulo, base, contenedor y ruta del monolito eliminados. |
+| ADB-32 | Cumplido | Rutas y campos JSON sin cambios; colección de Postman del Sprint 3 ejecutada sin fallos. |
+| ADB-33 | Cumplido | `GET /api/v1/related-events`. Falta comprobarlo desde la aplicación móvil. |
+| ADB-34 | Cumplido | `RelatedEventCommandServiceImplTest` y `related-events.feature`. |
+| ADB-35 | Cumplido | Pruebas unitarias y escenarios Cucumber en los siete servicios; `GatewayRoutesTest`. |
+| ADB-36 | Cumplido | `AnalyticsEventCommandService` y `AnalyticsEventQueryService`. |
+| ADB-37 | Cumplido en el gateway | `/api/v1/internal/**` responde 404 en el gateway; el compose local aún publica los puertos de cada servicio. |
+| ADB-38 | Cumplido en las solicitudes | Las 74 operaciones tienen descripción. Los cuerpos y parámetros de consulta de analytics y notifications tienen ejemplos. Faltan ejemplos en respuestas de estadísticas de `iam-service`. |
+
+Resultados de la ejecución con Docker Compose el 02/12/2026, con solicitudes enviadas al gateway:
+
+| Caso | Resultado |
+| --- | --- |
+| Crear un evento con `concerts-service` detenido | 503 |
+| Consultar eventos y confirmar asistencia con `concerts-service` detenido | 200 |
+| Crear un evento y confirmar asistencia con `iam-service` detenido | 503 |
+| Consultar un evento con `iam-service` detenido | 200 |
+| Consultar un concierto con `relatedevents-service` detenido | 200 |
+| Consultar eventos con `relatedevents-service` detenido | 503 |
+| Consultar un evento después de eliminar su concierto | 200 |
+| Enviar una solicitud a `/api/v1/internal/**` | 404 |
+
+La ejecución permitió corregir una condición no prevista: el gateway respondía 500 cuando un servicio no estaba disponible y ahora responde 503. También mostró que, con `iam-service` detenido, la consulta de un concierto tarda cerca de 2 segundos por el límite de conexión, y que el gateway puede tardar algunos segundos en volver a reconocer un servicio reiniciado.
+
+| Elemento | Estado en Kanban | Próxima acción |
+| --- | --- | --- |
+| Extracción y retiro del monolito | Hecho | – |
+| Revisión por el equipo e integración a `develop` | Por hacer | Abrir los PR de las ramas apiladas. |
+| Autorización por propietario y rol del organizador | Por hacer | Definir las reglas con el equipo. |
+| Autenticación entre servicios y puertos internos | Por hacer | Incluirlo en el diseño de la arquitectura en la nube. |
+| Reintentos y mensajería asíncrona | Por hacer | Evaluar un broker; permitiría eliminar los eventos de un concierto eliminado. |
+| Imagen del evento asociado (US30) | Por hacer | El modelo no la incluye; definir el campo con mobile. |
+| Aviso por comentarios (US29) | Por hacer | Solo se notifican likes y publicaciones. |
+| Aplicación móvil contra el gateway local | Por hacer | Ejecutar la aplicación con la URL del gateway. |
+
+El objetivo de la iteración se cumple en el entorno local. La arquitectura en la nube se diseña en la sección 5.4.1.
+
+> **Pendiente:** enlace y captura del tablero Kanban del equipo.
 
 # Capítulo V: Product Implementation, Validation & Deployment
 
