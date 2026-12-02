@@ -77,6 +77,17 @@ const html = `<!doctype html>
 </head>
 <body>
 ${file}
+<script src="node_modules/mermaid/dist/mermaid.min.js"></script>
+<script>
+  document.querySelectorAll('pre > code.language-mermaid').forEach((code) => {
+    const diagram = document.createElement('div');
+    diagram.className = 'mermaid';
+    diagram.textContent = code.textContent;
+    code.parentElement.replaceWith(diagram);
+  });
+  mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
+  mermaid.run({ querySelector: '.mermaid', suppressErrors: true });
+</script>
 </body>
 </html>
 `;
