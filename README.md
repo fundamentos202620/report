@@ -276,6 +276,9 @@ URL de repositorio del reporte del proyecto: `https://github.com/fundamentos2026
       - [5.3.4.6. Software Deployment Evidence for Sprint Review](#5346-software-deployment-evidence-for-sprint-review)
       - [5.3.4.7. Team Collaboration Insights during Sprint](#5347-team-collaboration-insights-during-sprint)
       - [5.3.4.8. Kanban Board](#5348-kanban-board)
+  - [5.4. Microservices Deployment](#54-microservices-deployment)
+    - [5.4.1. Cloud Architecture Diagrams](#541-cloud-architecture-diagrams)
+    - [5.4.2. Cloud Architecture Deployment](#542-cloud-architecture-deployment)
 
 
 ## **Student Outcome**
@@ -13146,3 +13149,189 @@ El conteo no incluye los commits de esta sección. Hasta esta fecha, todos los c
 De los 20 work-items, 15 están en *Done* y 5 en *To-do*. La tabla refleja el estado del código y debe trasladarse al tablero del equipo.
 
 > **Pendiente:** captura y URL pública del tablero del Sprint 4.
+
+## 5.4. Microservices Deployment
+
+### 5.4.1. Cloud Architecture Diagrams
+
+Esta sección diseña la arquitectura de GigMap en Amazon Web Services (AWS). Es una propuesta: los recursos descritos no se han creado. El despliegue realizado es local y se presenta en la sección 5.4.2.
+
+**Diagrama de arquitectura en la nube**
+
+<p align="center">
+  <img src="assets/images/architecture/cloud-architecture-diagram.svg" alt="Arquitectura propuesta de GigMap en AWS" width="1000">
+</p>
+
+El mismo diseño se resume como vista de despliegue C4:
+
+```mermaid
+flowchart TB
+  App[Aplicación Android]
+  Web[Navegador]
+  subgraph AWS[AWS us-east-1]
+    R53[Route 53]
+    CF[CloudFront]
+    S3[(S3: landing page)]
+    subgraph VPC[VPC en dos zonas de disponibilidad]
+      subgraph Pub[Subredes públicas]
+        ALB[ALB + AWS WAF]
+        NAT[NAT Gateway]
+      end
+      subgraph Priv[Subredes privadas: ECS en Fargate]
+        GW[gateway]
+        SVC[Siete microservicios]
+      end
+      subgraph Data[Subredes privadas de datos]
+        RDS[(RDS PostgreSQL 16 Multi-AZ: siete bases)]
+      end
+    end
+    ECR[ECR]
+    SM[Secrets Manager]
+    CW[CloudWatch]
+    SNS[SNS]
+  end
+  FCM[Firebase Cloud Messaging]
+  GH[GitHub Actions]
+
+  App --> R53
+  Web --> R53
+  Web --> CF
+  CF --> S3
+  App -->|HTTPS| ALB
+  ALB --> GW
+  GW -->|Service Connect| SVC
+  SVC -->|REST directo| SVC
+  SVC -->|JDBC con TLS| RDS
+  SVC --> NAT
+  NAT --> FCM
+  Priv -.->|Secretos| SM
+  Priv -.->|Logs y métricas| CW
+  CW --> SNS
+  GH -->|Imágenes| ECR
+  ECR --> Priv
+```
+
+**Servicios de AWS identificados**
+
+| Servicio | Uso en GigMap | Driver o restricción |
+| --- | --- | --- |
+| Route 53 | Nombres de la API y de la landing page. | Punto de acceso estable |
+| AWS Certificate Manager | Certificados TLS del ALB y de CloudFront. | Seguridad |
+| CloudFront y S3 | Publicar la landing page estática. | Rendimiento |
+| Application Load Balancer | Recibir HTTPS y enviar el tráfico solo al `gateway`. | Disponibilidad |
+| AWS WAF | Filtrar ataques comunes y limitar solicitudes por IP. | Seguridad |
+| Amazon VPC y NAT Gateway | Aislar los servicios y permitir la salida hacia Firebase. | Seguridad |
+| Amazon ECS en AWS Fargate | Ejecutar el `gateway` y los siete microservicios en contenedores. | Escalabilidad independiente |
+| ECS Service Connect | Nombres internos para la comunicación REST directa. | ADR 0001 |
+| Amazon ECR | Almacenar las imágenes de cada servicio. | Despliegue |
+| Amazon RDS para PostgreSQL 16 Multi-AZ | Alojar una base lógica por servicio. | Database per Service |
+| AWS Secrets Manager | Credenciales de base, `JWT_SECRET` y cuenta de Firebase. | Seguridad |
+| IAM y KMS | Permisos mínimos por tarea y cifrado en reposo. | Seguridad y privacidad |
+| CloudWatch y SNS | Logs, métricas, alarmas y avisos. | Observabilidad |
+| AWS Backup | Retención de respaldos de RDS. | Recuperación |
+
+Firebase Cloud Messaging, Google Maps y Cloudinary se mantienen como servicios externos. Solo `notifications-service` se comunica con Firebase; los otros dos son utilizados por la aplicación móvil.
+
+**Correspondencia con el entorno local**
+
+| Elemento local | Elemento en AWS | Cambio requerido |
+| --- | --- | --- |
+| `gigmap-gateway`, puerto 8080 publicado | Servicio ECS detrás del ALB | Ninguno en el código |
+| Contenedores de los microservicios | Un servicio ECS por microservicio | Los puertos 8082 a 8088 no se publican |
+| Nombres de la red de Compose | Service Connect con los mismos nombres | Se conservan las variables `*_SERVICE_URL` |
+| `gigmap-postgres` con siete bases | RDS con siete bases | Crear un usuario por servicio; en local se comparte uno |
+| Archivo `.env` | Secrets Manager | Las tareas reciben los valores como variables |
+| `secrets/firebase-service-account.json` | Secrets Manager | `notifications-service` debe recibir el JSON como archivo |
+| `docker logs` | CloudWatch Logs | Configurar el controlador `awslogs` |
+
+**Red y seguridad**
+
+| Grupo de seguridad | Entrada permitida |
+| --- | --- |
+| `sg-alb` | 443 desde Internet |
+| `sg-gateway` | 8080 desde `sg-alb` |
+| `sg-services` | 8082 a 8088 desde `sg-gateway` y `sg-services` |
+| `sg-rds` | 5432 desde `sg-services` |
+
+Con esta configuración, `/api/v1/internal/**` solo se alcanza desde la red privada. El JWT se continúa validando en cada servicio.
+
+**Escalamiento inicial propuesto**
+
+| Componente | Tareas mínimas y máximas | CPU y memoria por tarea | Criterio |
+| --- | --- | --- | --- |
+| `gateway` | 2 – 4 | 0.5 vCPU, 1 GB | CPU de 60 % |
+| `iam-service`, `concerts-service` y `communities-service` | 2 – 4 | 0.5 vCPU, 1 GB | CPU de 60 % |
+| Los demás servicios | 2 – 3 | 0.5 vCPU, 1 GB | CPU de 60 % |
+
+Las cantidades son un punto de partida y deben ajustarse con pruebas de carga, que aún no se han realizado.
+
+**Relación con los escenarios de calidad**
+
+| Escenario (4.2.3) | Respuesta de la arquitectura | Estado |
+| --- | --- | --- |
+| Rendimiento | Escalamiento automático por servicio. | Falta una prueba de carga. |
+| Disponibilidad | Dos zonas, RDS Multi-AZ y degradación implementada en los servicios. | Faltan reintentos de notificaciones. |
+| Escalabilidad | Un servicio ECS por microservicio. | Diseñado. |
+| Seguridad | WAF, redes privadas, secretos y JWT. | Falta la autorización por propietario. |
+| Privacidad | Cifrado en tránsito y en reposo. | Diseñado. |
+
+**Decisiones de diseño**
+
+| ID | Decisión | Justificación | Alternativa descartada |
+| --- | --- | --- | --- |
+| ADR-35 | Usar ECS en Fargate. | Ejecuta las imágenes actuales sin administrar servidores. | EKS, por su mayor operación; EC2, por el mantenimiento de servidores. |
+| ADR-36 | Conservar el `gateway` detrás de un ALB. | Mantiene las rutas y sus pruebas. | Amazon API Gateway, que duplicaría el enrutamiento. |
+| ADR-37 | Usar una instancia RDS con una base y un usuario por servicio. | Conserva la propiedad de los datos con menor costo. | Una instancia por servicio, que se reconsidera según la carga. |
+| ADR-38 | Mantener REST síncrono con Service Connect. | No cambia el código ni los contratos. | Amazon SQS, previsto para reintentar notificaciones. |
+| ADR-39 | Publicar en ECR y ECS desde GitHub Actions con OIDC. | Evita guardar claves de AWS en el repositorio. | Claves de acceso permanentes. |
+
+**Condiciones previas al despliegue en AWS**
+
+- **Comprobaciones de estado.** Solo el `gateway` publica `/actuator/health`; los demás servicios deben incorporarlo.
+- **Recordatorios.** `ConcertReminderScheduler` se ejecuta en cada instancia. Con más de una tarea debe ejecutarse en una sola, por ejemplo mediante EventBridge Scheduler.
+- **Esquema.** `ddl-auto=update` debe reemplazarse por migraciones versionadas.
+- **Autorización.** Debe validarse el propietario y el rol en cada operación.
+- **Trazabilidad.** Falta propagar un identificador de solicitud entre servicios.
+
+> **Pendiente:** versión del diagrama en LucidChart o Structurizr con los íconos oficiales y estimación de costos con AWS Pricing Calculator.
+
+### 5.4.2. Cloud Architecture Deployment
+
+El despliegue de este entregable se realiza en Docker local, conforme a la restricción registrada en la sección 4.2.4. No se crearon recursos en AWS ni se realizó un despliegue en la nube.
+
+**Despliegue realizado**
+
+El 02/12/2026 se levantaron nueve contenedores: el gateway, los siete microservicios y PostgreSQL. La evidencia de contenedores, puertos, bases y pruebas está en las secciones 5.3.4.4 y 5.3.4.6.
+
+```bash
+cp .env.example .env
+docker compose -p gigmap-s4 up -d --build
+docker ps
+```
+
+| Comprobación | Resultado |
+| --- | --- |
+| Contenedores en ejecución | 9 |
+| Estado del gateway en `/actuator/health` | UP |
+| Especificaciones OpenAPI disponibles | 7 |
+| Colección de Postman del Sprint 3 reproducida localmente | 45 de 45 comprobaciones |
+| Colección de Postman del Sprint 4 reproducida localmente | 31 de 31 comprobaciones |
+
+**Procedimiento previsto para AWS**
+
+Los siguientes pasos no se han ejecutado:
+
+1. Crear la VPC, las subredes, los grupos de seguridad y los roles de IAM.
+2. Crear la instancia RDS, las siete bases y un usuario por servicio.
+3. Registrar los secretos en Secrets Manager.
+4. Crear un repositorio de ECR por servicio y publicar las imágenes.
+5. Crear el clúster de ECS, las definiciones de tarea y Service Connect.
+6. Desplegar primero los microservicios y después el `gateway`.
+7. Crear el ALB, asociar WAF y el certificado, y registrar el nombre en Route 53.
+8. Configurar logs, alarmas y respaldos.
+9. Ejecutar las colecciones de Postman con `baseUrl` igual a la URL pública.
+10. Actualizar la URL base de la aplicación móvil.
+
+Para revertir una versión, cada servicio de ECS vuelve a su definición de tarea anterior. Los cambios de base deben ser compatibles con la versión previa.
+
+> **Pendiente:** capturas de Docker Desktop, de `docker ps` y de la aplicación móvil conectada al gateway.
