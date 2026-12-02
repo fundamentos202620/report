@@ -212,6 +212,14 @@ URL de repositorio del reporte del proyecto: `https://github.com/fundamentos2026
       - [4.3.3.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces](#4335-instantiate-architectural-elements-allocate-responsibilities-and-define-interfaces)
       - [4.3.3.6. Sketch Views (C4 & UML) and Record Design Decisions](#4336-sketch-views-c4--uml-and-record-design-decisions)
       - [4.3.3.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)](#4337-analysis-of-current-design-and-review-iteration-goal-kanban-board)
+    - [4.3.4. Iteration 3: Communities and Connections Extraction](#434-iteration-3-communities-and-connections-extraction)
+      - [4.3.4.1. Architectural Design Backlog 4](#4341-architectural-design-backlog-4)
+      - [4.3.4.2. Establish Iteration Goal by Selecting Drivers](#4342-establish-iteration-goal-by-selecting-drivers)
+      - [4.3.4.3. Choose One or More Elements of the System to Refine](#4343-choose-one-or-more-elements-of-the-system-to-refine)
+      - [4.3.4.4. Choose One or More Design Concepts That Satisfy the Selected Drivers](#4344-choose-one-or-more-design-concepts-that-satisfy-the-selected-drivers)
+      - [4.3.4.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces](#4345-instantiate-architectural-elements-allocate-responsibilities-and-define-interfaces)
+      - [4.3.4.6. Sketch Views (C4 & UML) and Record Design Decisions](#4346-sketch-views-c4--uml-and-record-design-decisions)
+      - [4.3.4.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)](#4347-analysis-of-current-design-and-review-iteration-goal-kanban-board)
 - [Capítulo V: Product Implementation, Validation & Deployment](#capítulo-v-product-implementation-validation--deployment)
   - [5.1. Testing Suites & General Patterns](#51-testing-suites--general-patterns)
     - [5.1.1. Backend Application Core Testing Suite](#511-backend-application-core-testing-suite)
@@ -5027,7 +5035,47 @@ El detalle está en `docs/adr/0004-communities-and-connections-extraction.md` de
 
 #### 4.3.4.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)
 
-El diseño está definido y su implementación está en curso. El análisis se completará con los resultados de la compilación y de la ejecución.
+La extracción de comunidades y conexiones está implementada, y el monolito solo conserva los eventos relacionados. La compilación completa finaliza con 188 pruebas sin fallos: 19 del monolito, 23 de `iam-service`, 45 de `concerts-service`, 56 de `communities-service`, 39 de `connections-service` y 6 de notifications. Entre ellas se ejecutan 25 escenarios BDD en los dos servicios nuevos.
+
+La solución se ejecutó con Docker Compose y se verificaron a través del gateway las 28 operaciones de `communities-service` y las 7 de `connections-service`:
+
+| Verificación | Resultado |
+| --- | --- |
+| Operaciones de comunidades, foros, publicaciones y conexiones | Respuestas con el formato previo |
+| Solicitar y aceptar una conexión con el formato de la aplicación móvil | 201 y 200 |
+| Reportar un hilo y un comentario con el formato de la aplicación móvil | 201 |
+| Consultar las solicitudes enviadas | Solo las del emisor |
+| Aceptar una solicitud propia | 400 |
+| Omitir un parámetro obligatorio o usar un usuario inexistente | 400 |
+| Publicar y dar like con `notifications-service` detenido | 201 y 200, con el fallo registrado |
+| Ver un hilo y las conexiones con `iam-service` detenido | 200 sin los nombres de usuario |
+| Publicar y solicitar una conexión con `iam-service` detenido | 503 |
+| Consultar comunidades y conexiones con el monolito detenido | 200 |
+
+Las capturas de la ejecución están pendientes.
+
+| Driver | Resultado | Evidencia o pendiente |
+| --- | --- | --- |
+| ADB-22 | Cumplido | `communities-service`, commit `e405ef7`. |
+| ADB-23 | Cumplido | `connections-service`, commit `33ae386`. |
+| ADB-24 | Parcial | Rutas y formato conservados; falta probar la aplicación móvil contra el gateway. |
+| ADB-25 | Cumplido | Manejadores de eventos tolerantes, commit `e405ef7`. |
+| ADB-26 | Cumplido | Verificado con las mismas solicitudes que envía la aplicación, commits `e405ef7` y `33ae386`. |
+| ADB-27 | Cumplido | `getPendingRequestsFromUser`, commit `33ae386`. |
+| ADB-28 | Parcial | Parámetros y referencias inexistentes resueltos, commit `2e2c627`; relatedevents no se revisó. |
+| ADB-29 | Cumplido | Commits `6137036` y `081417a`. |
+
+| Pendiente | Estado | Próximo paso |
+| --- | --- | --- |
+| Extraer relatedevents y retirar el monolito | Por hacer | Iteración 4. |
+| Reintentar avisos y recordatorios | Por hacer | Incorporar mensajería o registrar los envíos. |
+| Avisos síncronos | Por hacer | Pueden demorar la respuesta; evaluar su ejecución asíncrona. |
+| Autorización por rol y propietario | Por hacer | Validar las operaciones sensibles de cada servicio. |
+| Proteger los endpoints internos | Por hacer | Definir autenticación entre servicios. |
+| Verificar datos nulos en la aplicación móvil | Por hacer | Probar conciertos, comentarios y conexiones con IAM detenido. |
+| Pruebas de analytics y gateway | Por hacer | Agregar pruebas unitarias y de integración. |
+
+La Iteración 4 extraerá `relatedevents-service` y eliminará el monolito.
 
 # Capítulo V: Product Implementation, Validation & Deployment
 
