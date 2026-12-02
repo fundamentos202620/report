@@ -19,7 +19,7 @@ NRC: 9199
 <br><br>
 Docente: Daniel Enrique Mori Yzaguirre
 <br><br>
-<strong>Informe de TP1</strong>
+<strong>Informe de Trabajo Final</strong>
 <br><br>
 Startup: StayBits
 <br><br>
@@ -35,7 +35,7 @@ Lizarbe Alvarez, Ariana Nickole (u202311704)
 <br><br>
 <br>
 
-**Octubre, 2026**
+**Diciembre, 2026**
 
 </h3>
 </div>
