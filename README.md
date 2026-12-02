@@ -233,6 +233,15 @@ URL de repositorio del reporte del proyecto: `https://github.com/fundamentos2026
       - [5.3.1.6. Software Deployment Evidence for Sprint Review](#5316-software-deployment-evidence-for-sprint-review)
       - [5.3.1.7. Team Collaboration Insights during Sprint](#5317-team-collaboration-insights-during-sprint)
       - [5.3.1.8. Kanban Board](#5318-kanban-board)
+    - [5.3.2. Sprint 2](#532-sprint-2)
+      - [5.3.2.1. Sprint Backlog 2](#5321-sprint-backlog-2)
+      - [5.3.2.2. Development Evidence for Sprint Review](#5322-development-evidence-for-sprint-review)
+      - [5.3.2.3. Testing Suite Evidence for Sprint Review](#5323-testing-suite-evidence-for-sprint-review)
+      - [5.3.2.4. Execution Evidence for Sprint Review](#5324-execution-evidence-for-sprint-review)
+      - [5.3.2.5. Microservices Documentation Evidence for Sprint Review](#5325-microservices-documentation-evidence-for-sprint-review)
+      - [5.3.2.6. Software Deployment Evidence for Sprint Review](#5326-software-deployment-evidence-for-sprint-review)
+      - [5.3.2.7. Team Collaboration Insights during Sprint](#5327-team-collaboration-insights-during-sprint)
+      - [5.3.2.8. Kanban Board](#5328-kanban-board)
 
 
 ## **Student Outcome**
@@ -9322,3 +9331,1145 @@ El desglose por responsable muestra cómo se repartió la carga según la especi
     </tr>
   </tbody>
 </table>
+
+### 5.3.2 Sprint 2
+
+#### 5.3.2.1 Sprint Backlog 2
+
+El objetivo del Sprint 2 es extraer del monolito la identidad y los conciertos como microservicios independientes, manteniendo el contrato que utiliza la aplicación móvil. El Sprint implementa la Iteración 2 de ADD, descrita en la sección 4.3.3.
+
+Las User Stories relacionadas ya formaban parte del producto; en este Sprint se trasladan a los nuevos servicios sin cambiar su comportamiento esperado. Las tareas técnicas se vinculan con los drivers de esa iteración.
+
+| Id (User Story / driver) | Title | Task Id | Task | Description | Estimation (Hours) | Assigned To | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ADB-14 | Romper el ciclo con `User` | T2-01 | Sustituir las asociaciones JPA con `User` por ids | Reemplazar relaciones y claves foráneas en concerts, communities, connections y relatedevents. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-17 | Conservar el contrato público | T2-02 | Definir `UsersContextFacade` y su adaptador REST | Aislar los demás contextos del contrato de IAM y conservar el formato JSON. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-18 | Acotar los fallos remotos | T2-03 | Agregar tiempos de espera y respuesta 503 | Crear `ServiceRestClientFactory` y el manejo de indisponibilidad en `common`. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-15 / US08, US09, US10 | Iniciar sesión y registrarse | T2-04 | Extraer `iam-service` | Mover registro, inicio de sesión, usuarios y artistas a su módulo y base. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-19 | Evitar consultas repetidas | T2-05 | Agregar la consulta de usuarios por lote | Implementar `GET /api/v1/users?ids=`. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-16 / US01, US02, US06, US13, US17 | Explorar, publicar y asistir a conciertos | T2-06 | Extraer `concerts-service` | Mover conciertos, lugares, plataformas y asistentes a su módulo y base. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-16 / US24, US30, US34 | Eventos asociados | T2-07 | Desacoplar relatedevents de concerts | Guardar `concertId`, separar `Venue` y validar el concierto por REST. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-21 | Frecuencia de recordatorios | T2-08 | Corregir el planificador | Ejecutarlo cada hora sobre ventanas consecutivas y tolerar fallos de envío. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-20 | Pruebas de comportamiento | T2-09 | Ejecutar escenarios con Cucumber | Automatizar registro, inicio de sesión, creación de conciertos y asistencia. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-17 | Conservar el contrato público | T2-10 | Enrutar y desplegar en Docker Compose | Agregar rutas, contenedores y bases de ambos servicios. | Pendiente del equipo | Pendiente del equipo | Done |
+| Criterio de documentación | OpenAPI por servicio | T2-11 | Documentar con ejemplos en Swagger | Agregar ejemplos de parámetros y cuerpos en ambos servicios. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-14 a ADB-21 | Iteración 2 de ADD | T2-12 | Documentar la Iteración 2 y los ADR | Redactar 4.3.3, ADR 0002 y ADR 0003. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-17 | Conservar el contrato público | T2-13 | Probar la aplicación móvil contra el gateway | Configurar la URL local y verificar los flujos, incluidos los datos nulos. | Pendiente del equipo | Pendiente del equipo | To-do |
+| GitFlow | Integración | T2-14 | Revisar e integrar las ramas en `develop` | Abrir y revisar los pull requests de las ramas del Sprint. | Pendiente del equipo | Pendiente del equipo | To-do |
+| Evidencia | Sprint Review | T2-15 | Reunir capturas, video e insights | Completar las evidencias pendientes de esta sección. | Pendiente del equipo | Pendiente del equipo | To-do |
+
+El estado *Done* indica que la tarea está implementada y verificada localmente; su integración en `develop` corresponde a T2-14.
+
+> **Pendiente:** estimaciones, responsables y fechas del Sprint 2; captura y URL pública del tablero.
+
+#### 5.3.2.2 Development Evidence for Sprint Review
+
+Los principales avances fueron los siguientes:
+
+- **`iam-service`.** Atiende `/api/v1/auth`, `/api/v1/users` y `/api/v1/artists` con la base `gigmap_iam`.
+- **`concerts-service`.** Atiende `/api/v1/concerts` con la base `gigmap_concerts` y ejecuta los recordatorios.
+- **Monolito.** Conserva communities, connections y relatedevents, que guardan ids y consultan los nuevos servicios mediante puertos y adaptadores REST.
+- **`common`.** Incorpora el cliente REST con tiempos de espera y la respuesta 503 ante un servicio no disponible.
+
+Las estrategias de descomposición aplicadas fueron Strangler Fig, descomposición por subdominio, Database per Service y Anti-Corruption Layer. El detalle está en los ADR 0002 y 0003 del repositorio `gigmap-backend`.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/iam-service` | `8754dcc` | feat(common): add REST client factory and unavailable service handling | Bound service-to-service calls with timeouts, forward the Authorization header and map unavailable services to 503 and invalid requests to 400. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/iam-service` | `e03a8f4` | refactor(iam): extract iam-service from the monolith | Move authentication, users and artists to their own module and database. Remaining contexts store user ids and read users through UsersContextFacade, keeping the public JSON contract. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/iam-service` | `208d6c8` | test(iam): run registration and login scenarios with Cucumber | Move the feature files to iam-service, use valid roles and add step definitions over the REST API. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/iam-service` | `5b3b7eb` | feat(gateway): route iam requests and run iam-service in compose | Add the gateway route, the container and the gigmap_iam database. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/iam-service` | `cb62fb6` | docs(adr): record iam-service extraction | Document the decision, configuration and local volume migration. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/concerts-service` | `f4802f5` | refactor(concerts): extract concerts-service from the monolith | Move concerts to their own module and database. Related events keep the concert id, own their venue and status, and check concerts through ConcertsContextFacade. Reminders run hourly over consecutive windows and tolerate failed deliveries. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/concerts-service` | `d153211` | test(concerts): run creation and attendance scenarios with Cucumber | Cover rejected users, missing authentication and IAM unavailability. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/concerts-service` | `8be96c3` | feat(gateway): route concerts requests and run concerts-service in compose | Add the gateway route, the container and the gigmap_concerts database. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/concerts-service` | `41cd26b` | docs(adr): record concerts-service extraction | Document the decision, its consequences and the local configuration. | 02/12/2026 |
+| fundamentos202620/report | `feature/add-iteration-2` | `0c84005` | docs(architecture): add iteration 2 with iam-service extraction | Document drivers, design concepts, views, decisions and pending work of the second ADD iteration. | 02/12/2026 |
+| fundamentos202620/report | `feature/add-iteration-2` | `3b1f1c3` | docs(architecture): complete iteration 2 with concerts-service | Update views, decisions, verification results and pending work after extracting concerts. | 02/12/2026 |
+
+> **Pendiente:** los commits están en ramas locales. Tras publicarlos, verificar que los identificadores coincidan y agregar los pull requests.
+
+#### 5.3.2.3 Testing Suite Evidence for Sprint Review
+
+Las pruebas se ejecutan con `./mvnw -B verify` sobre H2 en memoria. El resultado fue de **130 pruebas, sin fallos ni errores**.
+
+| Módulo | Unitarias | Integración | Comportamiento (BDD) | Total |
+| --- | --- | --- | --- | --- |
+| `iam-service` | 5 | 8 | 8 | 21 |
+| `concerts-service` | 28 | 6 | 9 | 43 |
+| `monolith` | 41 | 19 | 0 | 60 |
+| `notifications-service` | 4 | 2 | 0 | 6 |
+| **Total** | **78** | **35** | **17** | **130** |
+
+Las pruebas de los adaptadores REST, que usan un servidor HTTP local, se cuentan como unitarias. `analytics-service`, `common` y `gateway` no tienen pruebas propias.
+
+##### 5.3.2.3.1 Core unit tests y pruebas de integración
+
+| Servicio | Clase | Pruebas | Tipo |
+| --- | --- | --- | --- |
+| iam | UserCommandServiceImplTest | 1 | Unitaria |
+| iam | UserQueryServiceImplTest | 4 | Unitaria |
+| iam | AuthIntegrationTest | 3 | Integración |
+| iam | UserIntegrationTest | 5 | Integración |
+| concerts | ConcertCommandServiceImplTest | 7 | Unitaria |
+| concerts | ConcertQueryServiceImplTest | 5 | Unitaria |
+| concerts | ConcertReminderSchedulerTest | 3 | Unitaria |
+| concerts | VenueTest | 3 | Unitaria |
+| concerts | VenueResourceTest | 5 | Unitaria |
+| concerts | RestUsersContextFacadeAdapterTest | 5 | Unitaria (adaptador) |
+| concerts | ConcertIntegrationTest | 6 | Integración |
+
+##### 5.3.2.3.2 Behavior tests
+
+Los escenarios se ejecutan sobre la API REST con Cucumber. En concerts se simula la respuesta de IAM.
+
+| User Story | Feature file | Escenarios |
+| --- | --- | --- |
+| US08 | `iam-service/src/test/resources/features/login.feature` | Login exitoso con email; login exitoso con username; contraseña incorrecta; usuario inexistente |
+| US09, US10 | `iam-service/src/test/resources/features/register_user.feature` | Registro exitoso; email duplicado; username duplicado; datos inválidos |
+| US02 | `concerts-service/src/test/resources/features/create_concert.feature` | Creación exitosa; usuario no artista; datos inválidos |
+| US17 | `concerts-service/src/test/resources/features/concert_attendance.feature` | Confirmar; cancelar; usuario inexistente; sin el servicio de usuarios |
+| US13 | `concerts-service/src/test/resources/features/concert_attendance.feature` | Consultar sin el servicio de usuarios; consultar sin autenticación |
+
+**`concert_attendance.feature`**
+
+```gherkin
+Feature: Confirmar asistencia a un concierto
+  Como fan
+  Quiero confirmar o cancelar mi asistencia a un concierto
+  Para organizar los eventos a los que iré
+
+  Background:
+    Given existe un concierto publicado
+    And existe un usuario con rol "FAN"
+
+  Scenario: Confirmar asistencia
+    When el usuario confirma su asistencia al concierto
+    Then el sistema debe responder con el código 200
+    And el usuario debe figurar entre los asistentes
+
+  Scenario: Cancelar asistencia
+    Given el usuario confirma su asistencia al concierto
+    When el usuario cancela su asistencia al concierto
+    Then el sistema debe responder con el código 200
+    And el usuario no debe figurar entre los asistentes
+
+  Scenario: Confirmar asistencia con un usuario inexistente
+    When un usuario inexistente confirma su asistencia al concierto
+    Then el sistema debe responder con el código 400
+
+  Scenario: Confirmar asistencia sin el servicio de usuarios
+    Given el servicio de usuarios no está disponible
+    When el usuario confirma su asistencia al concierto
+    Then el sistema debe responder con el código 503
+
+  Scenario: Consultar el concierto sin el servicio de usuarios
+    Given el servicio de usuarios no está disponible
+    When el usuario consulta el concierto
+    Then el sistema debe responder con el código 200
+    And el concierto no debe incluir los datos del artista
+
+  Scenario: Consultar sin autenticación
+    When un visitante sin token consulta el concierto
+    Then el sistema debe responder con el código 403
+```
+
+**`create_concert.feature`**
+
+```gherkin
+Feature: Crear concierto
+  Como artista
+  Quiero registrar un concierto en la plataforma
+  Para que los usuarios puedan visualizarlo y asistir
+
+  Background:
+    Given existe un artista con rol "ARTIST"
+    And existe un venue válido llamado "Estadio San Marcos"
+    And existe una plataforma válida llamada "Ticketmaster"
+
+  Scenario: Crear concierto exitosamente
+    When el artista crea un concierto con:
+      | title         | Concierto Coldplay                     |
+      | description   | Gira mundial                           |
+      | date          | 2030-11-29T20:00:00                    |
+      | imageUrl      | https://image.com/concert.jpg          |
+      | status        | PUBLICADO                              |
+      | genre         | ROCK                                   |
+    Then el sistema debe crear el concierto correctamente
+    And el concierto debe tener título "Concierto Coldplay"
+    And el concierto debe tener género "ROCK"
+    And el concierto debe tener estado "PUBLICADO"
+
+  Scenario: Intentar crear concierto con usuario no artista
+    Given existe un usuario con rol "FAN"
+    When intenta crear un concierto
+    Then el sistema debe rechazar la operación
+    And se debe indicar que el usuario no es un artista válido
+
+  Scenario: Intentar crear concierto con datos inválidos
+    When el artista intenta crear un concierto con campos vacíos
+    Then el sistema debe rechazar el concierto
+    And debe mostrar un mensaje indicando datos inválidos
+```
+
+**`login.feature`**
+
+```gherkin
+Feature: Inicio de sesión de usuario
+  Como usuario registrado
+  Quiero iniciar sesión con mis credenciales
+  Para poder acceder a mi cuenta y obtener un token válido
+
+  Background:
+    Given existe un usuario registrado con email "test@example.com" y contraseña "password123"
+
+  Scenario: Login exitoso con email
+    When el usuario envía las credenciales:
+      | emailOrUsername | test@example.com |
+      | password        | password123      |
+    Then el sistema debe autenticar al usuario correctamente
+    And debe devolver un token JWT válido
+    And debe responder con el mensaje "Login successful"
+
+  Scenario: Login exitoso con username
+    When el usuario envía las credenciales:
+      | emailOrUsername | testuser         |
+      | password        | password123      |
+    Then el sistema debe autenticar al usuario correctamente
+    And debe devolver un token JWT válido
+    And debe responder con el mensaje "Login successful"
+
+  Scenario: Login fallido con contraseña incorrecta
+    When el usuario envía las credenciales:
+      | emailOrUsername | test@example.com |
+      | password        | wrongPassword    |
+    Then el sistema debe rechazar el inicio de sesión
+    And debe responder con el error "Invalid credentials"
+
+  Scenario: Login fallido con usuario inexistente
+    When el usuario envía las credenciales:
+      | emailOrUsername | unknown@example.com |
+      | password        | password123         |
+    Then el sistema debe rechazar el inicio de sesión
+    And debe responder con el error "Invalid credentials"
+```
+
+**`register_user.feature`**
+
+```gherkin
+Feature: Registro de usuario
+  Como visitante de la plataforma
+  Quiero crear una cuenta nueva
+  Para poder iniciar sesión y acceder a las funcionalidades de la aplicación
+
+  Scenario: Registro exitoso
+    When el visitante envía los datos de registro:
+      | email    | newuser@example.com |
+      | username | newuser             |
+      | password | password123         |
+      | role     | FAN                 |
+    Then el sistema debe crear el usuario correctamente
+    And debe devolver un token JWT válido
+    And debe responder con el mensaje "User registered successfully"
+
+  Scenario: Registro fallido por email duplicado
+    Given ya existe un usuario con email "existing@example.com"
+    When el visitante intenta registrarse con:
+      | email    | existing@example.com |
+      | username | newusername          |
+      | password | password123          |
+      | role     | FAN                  |
+    Then el sistema debe rechazar el registro
+    And debe responder con el error "Email already registered"
+
+  Scenario: Registro fallido por username duplicado
+    Given ya existe un usuario con username "takenuser"
+    When el visitante intenta registrarse con:
+      | email    | newperson@example.com |
+      | username | takenuser             |
+      | password | password123           |
+      | role     | FAN                   |
+    Then el sistema debe rechazar el registro
+    And debe responder con un mensaje indicando que el username ya está en uso
+
+  Scenario: Registro fallido por datos inválidos
+    When el visitante envía datos inválidos para registrarse:
+      | email    | not-an-email |
+      | username | us           |
+      | password | 123          |
+      | role     |              |
+    Then el sistema debe rechazar el registro
+    And debe mostrar un mensaje indicando datos inválidos
+```
+
+##### 5.3.2.3.3 Commits relacionados con Testing
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/iam-service` | `208d6c8` | test(iam): run registration and login scenarios with Cucumber | Move the feature files to iam-service, use valid roles and add step definitions over the REST API. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/concerts-service` | `d153211` | test(concerts): run creation and attendance scenarios with Cucumber | Cover rejected users, missing authentication and IAM unavailability. | 02/12/2026 |
+
+Los commits de extracción también trasladan y adaptan las pruebas unitarias y de integración existentes.
+
+> **Pendiente:** captura de la ejecución de las pruebas y del pipeline de GitHub Actions, que aún no se ha ejecutado sobre estas ramas. Los escenarios de US01, US06, US24, US30 y US34 no están automatizados en el backend. En `gigmap-acceptance-tests` faltan `US10.feature`, `US13.feature` y `US17.feature`.
+
+#### 5.3.2.4 Execution Evidence for Sprint Review
+
+La solución se ejecutó con Docker Compose el 02/12/2026 y las solicitudes se enviaron al gateway en `http://localhost:8080`, con datos de demostración. Las 22 operaciones de ambos servicios respondieron con el código esperado; el detalle está en la sección 5.3.2.5. Además, se verificaron los casos de error:
+
+| Caso | Solicitud | Código | Mensaje |
+| --- | --- | --- | --- |
+| Crear un concierto con un usuario FAN | `POST /api/v1/concerts` | 400 | User must have ARTIST role to create a concert |
+| Registrar un email existente | `POST /api/v1/auth/register` | 400 | Email already registered |
+| Iniciar sesión con contraseña incorrecta | `POST /api/v1/auth/login` | 401 | Invalid credentials |
+| Iniciar sesión sin datos | `POST /api/v1/auth/login` | 400 | Invalid request data |
+| Consultar conciertos sin token | `GET /api/v1/concerts` | 403 | – |
+| Consultar un usuario inexistente | `GET /api/v1/users/{userId}` | 404 | – |
+| Confirmar asistencia de un usuario inexistente | `POST /api/v1/concerts/attendees` | 400 | User with id 999999 not found |
+
+También se detuvo un servicio para comprobar el comportamiento de los que dependen de él:
+
+| Servicio detenido | Operación | Resultado |
+| --- | --- | --- |
+| `concerts-service` | Crear un evento relacionado | 503 |
+| `concerts-service` | Consultar eventos relacionados | 200 |
+| `iam-service` | Unirse a una comunidad | 503 |
+| `iam-service` | Consultar conciertos (antes de separar `concerts-service`) | 200 con `artist` nulo |
+
+La última operación se verifica actualmente con un escenario BDD de `concerts-service`.
+
+> **Pendiente:** capturas de Postman, capturas de la aplicación móvil y URL del video de ejecución.
+
+#### 5.3.2.5 Microservices Documentation Evidence for Sprint Review
+
+Cada servicio publica su propia especificación OpenAPI 3 mediante springdoc. En ambos se agregaron ejemplos a los parámetros y a los cuerpos.
+
+| Servicio | Swagger UI | OpenAPI JSON | Operaciones |
+| --- | --- | --- | --- |
+| `iam-service` | `http://localhost:8084/swagger-ui.html` | `http://localhost:8084/v3/api-docs` | 11 |
+| `concerts-service` | `http://localhost:8085/swagger-ui.html` | `http://localhost:8085/v3/api-docs` | 11 |
+
+Las URL corresponden al entorno local. Excepto el registro y el inicio de sesión, las operaciones requieren la cabecera `Authorization: Bearer <token>`. Los ejemplos provienen de la ejecución del 02/12/2026; el token se omite y las listas se muestran con un elemento.
+
+##### 5.3.2.5.1 iam-service
+
+| Verbo | Sintaxis | Acción | Códigos documentados |
+| --- | --- | --- | --- |
+| `POST` | `/api/v1/auth/register` | Registrar un usuario | 201, 400 |
+| `POST` | `/api/v1/auth/login` | Iniciar sesión con email o username | 200, 401 |
+| `GET` | `/api/v1/users?ids=` | Obtener usuarios; `ids` filtra por identificador y `communityId`, aún no implementado, devuelve una lista vacía | 200, 401 |
+| `GET` | `/api/v1/users/{userId}` | Obtener un usuario | 200, 401, 404 |
+| `GET` | `/api/v1/users/{userId}/details` | Obtener el detalle de un usuario | 200, 401, 404 |
+| `PUT` | `/api/v1/users/{userId}` | Actualizar un usuario | 200, 404 |
+| `PUT` | `/api/v1/users/{userId}/follow/{artistId}` | Seguir a un artista | 200, 400 |
+| `GET` | `/api/v1/users/{userId}/following/{artistId}` | Saber si el usuario sigue al artista | 200, 404 |
+| `GET` | `/api/v1/users/{userId}/following` | Obtener los artistas seguidos | 200, 401 |
+| `PUT` | `/api/v1/users/{userId}/unfollow/{artistId}` | Dejar de seguir a un artista | 200, 400 |
+| `GET` | `/api/v1/artists/{artistId}/stats` | Obtener las métricas semanales del propio artista | 200, 400, 401, 403 |
+
+**Registrar un usuario** — `POST /api/v1/auth/register`
+
+Solicitud:
+
+```json
+{
+  "email": "artista9822@example.com",
+  "username": "artista9822",
+  "password": "password123",
+  "role": "ARTIST"
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 3,
+  "email": "artista9822@example.com",
+  "username": "artista9822",
+  "name": "",
+  "role": "ARTIST",
+  "token": "<jwt>",
+  "message": "User registered successfully"
+}
+```
+
+**Iniciar sesión con email o username** — `POST /api/v1/auth/login`
+
+Solicitud:
+
+```json
+{
+  "emailOrUsername": "artista9822@example.com",
+  "password": "password123"
+}
+```
+
+Respuesta `200`:
+
+```json
+{
+  "id": 3,
+  "email": "artista9822@example.com",
+  "username": "artista9822",
+  "name": "",
+  "role": "ARTIST",
+  "token": "<jwt>",
+  "message": "Login successful"
+}
+```
+
+**Obtener usuarios** — `GET /api/v1/users?ids=3,4`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 3,
+    "email": "artista9822@example.com",
+    "username": "artista9822",
+    "name": null,
+    "role": "ARTIST",
+    "image": null,
+    "bannerUrl": null,
+    "generoMusical": null,
+    "sitioWeb": null,
+    "spotifyUrl": null,
+    "instagramUrl": null,
+    "youtubeUrl": null
+  }
+]
+```
+
+**Obtener un usuario** — `GET /api/v1/users/3`
+
+Respuesta `200`:
+
+```json
+{
+  "id": 3,
+  "email": "artista9822@example.com",
+  "username": "artista9822",
+  "name": null,
+  "role": "ARTIST",
+  "image": null,
+  "bannerUrl": null,
+  "generoMusical": null,
+  "sitioWeb": null,
+  "spotifyUrl": null,
+  "instagramUrl": null,
+  "youtubeUrl": null
+}
+```
+
+**Obtener el detalle de un usuario** — `GET /api/v1/users/3/details`
+
+Respuesta `200`:
+
+```json
+{
+  "id": 3,
+  "email": "artista9822@example.com",
+  "username": "artista9822",
+  "role": "ARTIST",
+  "imagenUrl": null,
+  "descripcion": null,
+  "bannerUrl": null,
+  "generoMusical": null,
+  "sitioWeb": null,
+  "spotifyUrl": null,
+  "instagramUrl": null,
+  "youtubeUrl": null
+}
+```
+
+**Actualizar un usuario** — `PUT /api/v1/users/3`
+
+Solicitud:
+
+```json
+{
+  "email": "artista9822@example.com",
+  "username": "artista9822",
+  "name": "Artista Demo",
+  "role": "ARTIST",
+  "imagenUrl": "https://example.com/photo.png",
+  "descripcion": "Banda de rock de Lima",
+  "bannerUrl": "https://example.com/banner.png",
+  "generoMusical": "ROCK",
+  "sitioWeb": "https://example.com",
+  "spotifyUrl": "https://open.spotify.com/artist/1",
+  "instagramUrl": "https://instagram.com/demo",
+  "youtubeUrl": "https://youtube.com/@demo"
+}
+```
+
+Respuesta `200`:
+
+```json
+{
+  "id": 3,
+  "email": "artista9822@example.com",
+  "username": "artista9822",
+  "name": "Artista Demo",
+  "role": "ARTIST",
+  "image": "https://example.com/photo.png",
+  "bannerUrl": "https://example.com/banner.png",
+  "generoMusical": "ROCK",
+  "sitioWeb": "https://example.com",
+  "spotifyUrl": "https://open.spotify.com/artist/1",
+  "instagramUrl": "https://instagram.com/demo",
+  "youtubeUrl": "https://youtube.com/@demo"
+}
+```
+
+**Seguir a un artista** — `PUT /api/v1/users/4/follow/3`
+
+Respuesta `200` sin cuerpo.
+
+**Saber si el usuario sigue al artista** — `GET /api/v1/users/4/following/3`
+
+Respuesta `200`:
+
+```json
+true
+```
+
+**Obtener los artistas seguidos** — `GET /api/v1/users/4/following`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 3,
+    "email": "artista9822@example.com",
+    "username": "artista9822",
+    "name": "Artista Demo",
+    "role": "ARTIST",
+    "image": "https://example.com/photo.png",
+    "bannerUrl": "https://example.com/banner.png",
+    "generoMusical": "ROCK",
+    "sitioWeb": "https://example.com",
+    "spotifyUrl": "https://open.spotify.com/artist/1",
+    "instagramUrl": "https://instagram.com/demo",
+    "youtubeUrl": "https://youtube.com/@demo"
+  }
+]
+```
+
+**Dejar de seguir a un artista** — `PUT /api/v1/users/4/unfollow/3`
+
+Respuesta `200` sin cuerpo.
+
+**Obtener las métricas semanales del propio artista** — `GET /api/v1/artists/3/stats`
+
+Respuesta `200`:
+
+```json
+{
+  "artistId": 3,
+  "weeks": [
+    {
+      "weekStart": "09 nov",
+      "weekEnd": "15 nov",
+      "newFollowers": 0,
+      "profileViews": 0,
+      "externalLinkClicks": {
+        "spotify": 0,
+        "instagram": 0,
+        "youtube": 0
+      }
+    }
+  ],
+  "hasHistoricalData": false,
+  "message": "sin datos historicos"
+}
+```
+
+##### 5.3.2.5.2 concerts-service
+
+| Verbo | Sintaxis | Acción | Códigos documentados |
+| --- | --- | --- | --- |
+| `POST` | `/api/v1/concerts` | Crear un concierto | 201, 400 |
+| `POST` | `/api/v1/concerts/attendees` | Confirmar asistencia | 200, 400, 404 |
+| `GET` | `/api/v1/concerts` | Obtener los conciertos | 200, 404 |
+| `GET` | `/api/v1/concerts/{concertId}` | Obtener un concierto | 200, 404 |
+| `GET` | `/api/v1/concerts/genre/{genre}` | Filtrar por género | 200, 404 |
+| `GET` | `/api/v1/concerts/artist/{artistId}` | Obtener los conciertos de un artista | 200, 404 |
+| `GET` | `/api/v1/concerts/{id}/attendees` | Obtener los asistentes | 200, 404 |
+| `GET` | `/api/v1/concerts/attended/{userId}` | Obtener los conciertos a los que asiste un usuario | 200, 404 |
+| `PUT` | `/api/v1/concerts/{concertId}` | Actualizar un concierto | 200, 404 |
+| `DELETE` | `/api/v1/concerts/attendees` | Cancelar asistencia | 200, 400, 404 |
+| `DELETE` | `/api/v1/concerts/{concertId}` | Eliminar un concierto | 200, 404 |
+
+**Crear un concierto** — `POST /api/v1/concerts`
+
+Solicitud:
+
+```json
+{
+  "title": "Rock Night",
+  "description": "Noche de rock en Lima",
+  "imageUrl": "https://example.com/concert.png",
+  "date": "2030-11-29T20:00:00",
+  "venue": {
+    "name": "Estadio Demo 9822",
+    "address": "Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "genre": "ROCK",
+  "status": "PUBLICADO",
+  "platform": {
+    "platformName": "Teleticket",
+    "platformImage": "https://example.com/teleticket.png"
+  },
+  "userId": 3
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 2,
+  "name": "Rock Night",
+  "date": "2030-11-29T20:00:00",
+  "status": "PUBLICADO",
+  "description": "Noche de rock en Lima",
+  "image": "https://example.com/concert.png",
+  "genre": "ROCK",
+  "platform": {
+    "platformName": "Teleticket",
+    "platformImage": "https://example.com/teleticket.png"
+  },
+  "venue": {
+    "name": "Estadio Demo 9822",
+    "address": "Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "attendees": [],
+  "artist": {
+    "id": 3,
+    "email": "artista9822@example.com",
+    "username": "artista9822",
+    "name": "Artista Demo",
+    "role": "ARTIST",
+    "image": "https://example.com/photo.png",
+    "bannerUrl": "https://example.com/banner.png",
+    "generoMusical": "ROCK",
+    "sitioWeb": "https://example.com",
+    "spotifyUrl": "https://open.spotify.com/artist/1",
+    "instagramUrl": "https://instagram.com/demo",
+    "youtubeUrl": "https://youtube.com/@demo"
+  }
+}
+```
+
+**Confirmar asistencia** — `POST /api/v1/concerts/attendees`
+
+Solicitud:
+
+```json
+{
+  "concertId": 2,
+  "userId": 4
+}
+```
+
+Respuesta `200`:
+
+```json
+{
+  "id": 2,
+  "name": "Rock Night",
+  "date": "2030-11-29T20:00:00",
+  "status": "PUBLICADO",
+  "description": "Noche de rock en Lima",
+  "image": "https://example.com/concert.png",
+  "genre": "ROCK",
+  "platform": {
+    "platformName": "Teleticket",
+    "platformImage": "https://example.com/teleticket.png"
+  },
+  "venue": {
+    "name": "Estadio Demo 9822",
+    "address": "Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "attendees": [
+    4
+  ],
+  "artist": {
+    "id": 3,
+    "email": "artista9822@example.com",
+    "username": "artista9822",
+    "name": "Artista Demo",
+    "role": "ARTIST",
+    "image": "https://example.com/photo.png",
+    "bannerUrl": "https://example.com/banner.png",
+    "generoMusical": "ROCK",
+    "sitioWeb": "https://example.com",
+    "spotifyUrl": "https://open.spotify.com/artist/1",
+    "instagramUrl": "https://instagram.com/demo",
+    "youtubeUrl": "https://youtube.com/@demo"
+  }
+}
+```
+
+**Obtener los conciertos** — `GET /api/v1/concerts`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Show2",
+    "date": "2027-01-01T20:00:00",
+    "status": "PUBLICADO",
+    "description": "d",
+    "image": "x",
+    "genre": "ROCK",
+    "platform": {
+      "platformName": "Tele",
+      "platformImage": "x"
+    },
+    "venue": {
+      "name": "V24896",
+      "address": "A",
+      "latitude": -12.0,
+      "longitude": -77.0,
+      "capacity": 6000
+    },
+    "attendees": [],
+    "artist": {
+      "id": 1,
+      "email": "art24896@test.com",
+      "username": "art24896",
+      "name": null,
+      "role": "ARTIST",
+      "image": null,
+      "bannerUrl": null,
+      "generoMusical": null,
+      "sitioWeb": null,
+      "spotifyUrl": null,
+      "instagramUrl": null,
+      "youtubeUrl": null
+    }
+  }
+]
+```
+
+**Obtener un concierto** — `GET /api/v1/concerts/2`
+
+Respuesta `200`:
+
+```json
+{
+  "id": 2,
+  "name": "Rock Night",
+  "date": "2030-11-29T20:00:00",
+  "status": "PUBLICADO",
+  "description": "Noche de rock en Lima",
+  "image": "https://example.com/concert.png",
+  "genre": "ROCK",
+  "platform": {
+    "platformName": "Teleticket",
+    "platformImage": "https://example.com/teleticket.png"
+  },
+  "venue": {
+    "name": "Estadio Demo 9822",
+    "address": "Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "attendees": [
+    4
+  ],
+  "artist": {
+    "id": 3,
+    "email": "artista9822@example.com",
+    "username": "artista9822",
+    "name": "Artista Demo",
+    "role": "ARTIST",
+    "image": "https://example.com/photo.png",
+    "bannerUrl": "https://example.com/banner.png",
+    "generoMusical": "ROCK",
+    "sitioWeb": "https://example.com",
+    "spotifyUrl": "https://open.spotify.com/artist/1",
+    "instagramUrl": "https://instagram.com/demo",
+    "youtubeUrl": "https://youtube.com/@demo"
+  }
+}
+```
+
+**Filtrar por género** — `GET /api/v1/concerts/genre/ROCK`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Show2",
+    "date": "2027-01-01T20:00:00",
+    "status": "PUBLICADO",
+    "description": "d",
+    "image": "x",
+    "genre": "ROCK",
+    "platform": {
+      "platformName": "Tele",
+      "platformImage": "x"
+    },
+    "venue": {
+      "name": "V24896",
+      "address": "A",
+      "latitude": -12.0,
+      "longitude": -77.0,
+      "capacity": 6000
+    },
+    "attendees": [],
+    "artist": {
+      "id": 1,
+      "email": "art24896@test.com",
+      "username": "art24896",
+      "name": null,
+      "role": "ARTIST",
+      "image": null,
+      "bannerUrl": null,
+      "generoMusical": null,
+      "sitioWeb": null,
+      "spotifyUrl": null,
+      "instagramUrl": null,
+      "youtubeUrl": null
+    }
+  }
+]
+```
+
+**Obtener los conciertos de un artista** — `GET /api/v1/concerts/artist/3`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 2,
+    "name": "Rock Night",
+    "date": "2030-11-29T20:00:00",
+    "status": "PUBLICADO",
+    "description": "Noche de rock en Lima",
+    "image": "https://example.com/concert.png",
+    "genre": "ROCK",
+    "platform": {
+      "platformName": "Teleticket",
+      "platformImage": "https://example.com/teleticket.png"
+    },
+    "venue": {
+      "name": "Estadio Demo 9822",
+      "address": "Lima",
+      "latitude": -12.0564,
+      "longitude": -77.0844,
+      "capacity": 32000
+    },
+    "attendees": [
+      4
+    ],
+    "artist": {
+      "id": 3,
+      "email": "artista9822@example.com",
+      "username": "artista9822",
+      "name": "Artista Demo",
+      "role": "ARTIST",
+      "image": "https://example.com/photo.png",
+      "bannerUrl": "https://example.com/banner.png",
+      "generoMusical": "ROCK",
+      "sitioWeb": "https://example.com",
+      "spotifyUrl": "https://open.spotify.com/artist/1",
+      "instagramUrl": "https://instagram.com/demo",
+      "youtubeUrl": "https://youtube.com/@demo"
+    }
+  }
+]
+```
+
+**Obtener los asistentes** — `GET /api/v1/concerts/2/attendees`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 4,
+    "email": "fan9822@example.com",
+    "username": "fan9822",
+    "name": null,
+    "role": "FAN",
+    "image": null,
+    "bannerUrl": null,
+    "generoMusical": null,
+    "sitioWeb": null,
+    "spotifyUrl": null,
+    "instagramUrl": null,
+    "youtubeUrl": null
+  }
+]
+```
+
+**Obtener los conciertos a los que asiste un usuario** — `GET /api/v1/concerts/attended/4`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 2,
+    "name": "Rock Night",
+    "date": "2030-11-29T20:00:00",
+    "status": "PUBLICADO",
+    "description": "Noche de rock en Lima",
+    "image": "https://example.com/concert.png",
+    "genre": "ROCK",
+    "platform": {
+      "platformName": "Teleticket",
+      "platformImage": "https://example.com/teleticket.png"
+    },
+    "venue": {
+      "name": "Estadio Demo 9822",
+      "address": "Lima",
+      "latitude": -12.0564,
+      "longitude": -77.0844,
+      "capacity": 32000
+    },
+    "attendees": [
+      4
+    ],
+    "artist": {
+      "id": 3,
+      "email": "artista9822@example.com",
+      "username": "artista9822",
+      "name": "Artista Demo",
+      "role": "ARTIST",
+      "image": "https://example.com/photo.png",
+      "bannerUrl": "https://example.com/banner.png",
+      "generoMusical": "ROCK",
+      "sitioWeb": "https://example.com",
+      "spotifyUrl": "https://open.spotify.com/artist/1",
+      "instagramUrl": "https://instagram.com/demo",
+      "youtubeUrl": "https://youtube.com/@demo"
+    }
+  }
+]
+```
+
+**Actualizar un concierto** — `PUT /api/v1/concerts/2`
+
+Solicitud:
+
+```json
+{
+  "title": "Rock Night 2",
+  "description": "Noche de rock en Lima",
+  "imageUrl": "https://example.com/concert.png",
+  "date": "2030-11-29T20:00:00",
+  "venue": {
+    "name": "Estadio Demo 9822",
+    "address": "Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "status": "PUBLICADO",
+  "id": 2
+}
+```
+
+Respuesta `200`:
+
+```json
+{
+  "id": 2,
+  "name": "Rock Night 2",
+  "date": "2030-11-29T20:00:00",
+  "status": "PUBLICADO",
+  "description": "Noche de rock en Lima",
+  "image": "https://example.com/concert.png",
+  "genre": "ROCK",
+  "platform": {
+    "platformName": "Teleticket",
+    "platformImage": "https://example.com/teleticket.png"
+  },
+  "venue": {
+    "name": "Estadio Demo 9822",
+    "address": "Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "attendees": [
+    4
+  ],
+  "artist": {
+    "id": 3,
+    "email": "artista9822@example.com",
+    "username": "artista9822",
+    "name": "Artista Demo",
+    "role": "ARTIST",
+    "image": "https://example.com/photo.png",
+    "bannerUrl": "https://example.com/banner.png",
+    "generoMusical": "ROCK",
+    "sitioWeb": "https://example.com",
+    "spotifyUrl": "https://open.spotify.com/artist/1",
+    "instagramUrl": "https://instagram.com/demo",
+    "youtubeUrl": "https://youtube.com/@demo"
+  }
+}
+```
+
+**Cancelar asistencia** — `DELETE /api/v1/concerts/attendees`
+
+Solicitud:
+
+```json
+{
+  "concertId": 2,
+  "userId": 4
+}
+```
+
+Respuesta `200`:
+
+```json
+{
+  "id": 2,
+  "name": "Rock Night 2",
+  "date": "2030-11-29T20:00:00",
+  "status": "PUBLICADO",
+  "description": "Noche de rock en Lima",
+  "image": "https://example.com/concert.png",
+  "genre": "ROCK",
+  "platform": {
+    "platformName": "Teleticket",
+    "platformImage": "https://example.com/teleticket.png"
+  },
+  "venue": {
+    "name": "Estadio Demo 9822",
+    "address": "Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "attendees": [],
+  "artist": {
+    "id": 3,
+    "email": "artista9822@example.com",
+    "username": "artista9822",
+    "name": "Artista Demo",
+    "role": "ARTIST",
+    "image": "https://example.com/photo.png",
+    "bannerUrl": "https://example.com/banner.png",
+    "generoMusical": "ROCK",
+    "sitioWeb": "https://example.com",
+    "spotifyUrl": "https://open.spotify.com/artist/1",
+    "instagramUrl": "https://instagram.com/demo",
+    "youtubeUrl": "https://youtube.com/@demo"
+  }
+}
+```
+
+**Eliminar un concierto** — `DELETE /api/v1/concerts/2`
+
+Respuesta `200`:
+
+```json
+Concert with given id successfully deleted
+```
+
+##### 5.3.2.5.3 Observaciones y commits
+
+- Sin token, los servicios responden 403, mientras que la especificación de IAM documenta 401; se unificará en el siguiente Sprint.
+- Las respuestas 403 y 503 deben agregarse a las operaciones que pueden devolverlas.
+- Las consultas de listas de conciertos responden 404 si no hay resultados, igual que en el Sprint 1.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/iam-service` | `e03a8f4` | refactor(iam): extract iam-service from the monolith | Move authentication, users and artists to their own module and database. Remaining contexts store user ids and read users through UsersContextFacade, keeping the public JSON contract. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/concerts-service` | `f4802f5` | refactor(concerts): extract concerts-service from the monolith | Move concerts to their own module and database. Related events keep the concert id, own their venue and status, and check concerts through ConcertsContextFacade. Reminders run hourly over consecutive windows and tolerate failed deliveries. | 02/12/2026 |
+
+> **Pendiente:** capturas de Swagger UI de ambos servicios.
+
+#### 5.3.2.6 Software Deployment Evidence for Sprint Review
+
+El despliegue se realiza en Docker local con un contenedor por servicio. Ambos servicios nuevos tienen su propio Dockerfile y base de datos.
+
+| Contenedor | Puerto | Base de datos |
+| --- | --- | --- |
+| `gigmap-gateway` | 8080 | – |
+| `gigmap-monolith` | 8081 | `gigmap_monolith` |
+| `gigmap-analytics` | 8082 | `gigmap_analytics` |
+| `gigmap-notifications` | 8083 | `gigmap_notifications` |
+| `gigmap-iam` | 8084 | `gigmap_iam` |
+| `gigmap-concerts` | 8085 | `gigmap_concerts` |
+| `gigmap-postgres` | 5432 | PostgreSQL 16 con las cinco bases |
+
+Pasos realizados:
+
+1. Crear `.env` con las variables de `.env.example` y credenciales locales.
+2. Construir las imágenes y levantar los contenedores en un volumen nuevo:
+
+   ```bash
+   docker compose -p gigmap-s2b up -d --build
+   ```
+
+3. Comprobar los contenedores con `docker ps`.
+4. Comprobar que cada servicio publique su especificación en `/v3/api-docs` (200 en los puertos 8081 a 8085).
+5. Enviar las solicitudes al gateway en el puerto 8080.
+
+El volumen debe ser nuevo porque el anterior conserva claves foráneas hacia `users` y `concerts`. La separación de datos se comprobó consultando las tablas:
+
+| Base | Tablas |
+| --- | --- |
+| `gigmap_iam` | `users`, `user_following_artists` |
+| `gigmap_concerts` | `concerts`, `concert_attendees`, `platforms`, `venues` |
+| `gigmap_monolith` | `communities`, `community_members`, `posts`, `user_likes`, `threads`, `comments`, `reactions`, `reports`, `connections`, `connection_requests`, `related_events`, `related_event_participants`, `venues` |
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/iam-service` | `5b3b7eb` | feat(gateway): route iam requests and run iam-service in compose | Add the gateway route, the container and the gigmap_iam database. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/concerts-service` | `8be96c3` | feat(gateway): route concerts requests and run concerts-service in compose | Add the gateway route, the container and the gigmap_concerts database. | 02/12/2026 |
+
+> **Pendiente:** capturas de la construcción, de `docker ps` y de Docker Desktop.
+
+#### 5.3.2.7 Team Collaboration Insights during Sprint
+
+Con corte al 02/12/2026, el trabajo del Sprint está en ramas locales y aún no aparece en los Insights de GitHub.
+
+| Repositorio | Ramas | Commits |
+| --- | --- | --- |
+| `gigmap-backend` | `feature/iam-service`, `feature/concerts-service` | 9 |
+| `report` | `feature/add-iteration-2` | 2 |
+| `gigmap-mobile` | – | 0 |
+| `gigmap-acceptance-tests` | – | 0 |
+
+Hasta esta fecha, todos los commits pertenecen a una sola cuenta (`ariaalizz`). La rama `feature/concerts-service` parte de `feature/iam-service`, por lo que deben integrarse en ese orden.
+
+> **Pendiente:** participación de los demás integrantes en la implementación, pull requests con su revisión y capturas de Insights (Contributors, Commits y Network).
+
+#### 5.3.2.8 Kanban Board
+
+| To-do | In-Process | To-Review | Done |
+| --- | --- | --- | --- |
+| T2-13, T2-14, T2-15 | – | – | T2-01, T2-02, T2-03, T2-04, T2-05, T2-06, T2-07, T2-08, T2-09, T2-10, T2-11, T2-12 |
+
+De los 15 work-items, 12 están en *Done* y 3 en *To-do*. La tabla refleja el estado del código y debe trasladarse al tablero del equipo.
+
+> **Pendiente:** captura y URL pública del tablero del Sprint 2.
