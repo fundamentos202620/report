@@ -212,6 +212,14 @@ URL de repositorio del reporte del proyecto: `https://github.com/fundamentos2026
       - [4.3.3.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces](#4335-instantiate-architectural-elements-allocate-responsibilities-and-define-interfaces)
       - [4.3.3.6. Sketch Views (C4 & UML) and Record Design Decisions](#4336-sketch-views-c4--uml-and-record-design-decisions)
       - [4.3.3.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)](#4337-analysis-of-current-design-and-review-iteration-goal-kanban-board)
+    - [4.3.4. Iteration 3: Communities and Connections Extraction](#434-iteration-3-communities-and-connections-extraction)
+      - [4.3.4.1. Architectural Design Backlog 4](#4341-architectural-design-backlog-4)
+      - [4.3.4.2. Establish Iteration Goal by Selecting Drivers](#4342-establish-iteration-goal-by-selecting-drivers)
+      - [4.3.4.3. Choose One or More Elements of the System to Refine](#4343-choose-one-or-more-elements-of-the-system-to-refine)
+      - [4.3.4.4. Choose One or More Design Concepts That Satisfy the Selected Drivers](#4344-choose-one-or-more-design-concepts-that-satisfy-the-selected-drivers)
+      - [4.3.4.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces](#4345-instantiate-architectural-elements-allocate-responsibilities-and-define-interfaces)
+      - [4.3.4.6. Sketch Views (C4 & UML) and Record Design Decisions](#4346-sketch-views-c4--uml-and-record-design-decisions)
+      - [4.3.4.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)](#4347-analysis-of-current-design-and-review-iteration-goal-kanban-board)
 - [Capítulo V: Product Implementation, Validation & Deployment](#capítulo-v-product-implementation-validation--deployment)
   - [5.1. Testing Suites & General Patterns](#51-testing-suites--general-patterns)
     - [5.1.1. Backend Application Core Testing Suite](#511-backend-application-core-testing-suite)
@@ -4841,6 +4849,233 @@ Las capturas de la ejecución están pendientes.
 | Pruebas de analytics y gateway | Por hacer | Agregar pruebas unitarias y de integración. |
 
 La Iteración 3 extraerá `communities-service` y `connections-service`.
+
+### 4.3.4. Iteration 3: Communities and Connections Extraction
+
+#### 4.3.4.1. Architectural Design Backlog 4
+
+Este backlog reúne los drivers de la tercera etapa de extracción, los pendientes de la Iteración 2 que afectan a comunidades y conexiones, y las diferencias detectadas entre la API y la aplicación móvil.
+
+| ID | Driver o preocupación | Origen | Prioridad | Resultado esperado |
+| --- | --- | --- | --- | --- |
+| ADB-22 | Extraer comunidades | ADB-07 | Alta | Desplegar `communities-service` con proceso y base propios. |
+| ADB-23 | Extraer conexiones | ADB-07 | Alta | Desplegar `connections-service` con proceso y base propios. |
+| ADB-24 | Conservar el contrato público | ADB-17 | Alta | Mantener rutas y formato JSON de `/api/v1/**`. |
+| ADB-25 | Aislar los fallos de notifications | 4.3.3.7 | Alta | Completar publicaciones y likes aunque falle el envío. |
+| ADB-26 | Alinear la API con las solicitudes de la aplicación móvil | Revisión de contratos | Alta | Aceptar las solicitudes de conexión y los reportes que envía la aplicación. |
+| ADB-27 | Corregir las solicitudes de conexión enviadas | 4.3.3.7 | Media | Devolver las solicitudes del emisor. |
+| ADB-28 | Responder errores del cliente de forma coherente | Revisión de código | Media | Responder 400 o 404 en lugar de 500. |
+| ADB-29 | Ampliar las pruebas de comportamiento | ADB-20 | Media | Ejecutar escenarios BDD en ambos servicios. |
+
+#### 4.3.4.2. Establish Iteration Goal by Selecting Drivers
+
+El objetivo de la Iteración 3 es separar las comunidades y las conexiones del monolito, de modo que la interacción entre fans no dependa del proceso restante ni de la disponibilidad del servicio de notificaciones.
+
+Los drivers seleccionados son:
+
+- **Descomposición:** extraer ambos contextos (ADB-22 y ADB-23).
+- **Evolución de contratos:** mantener rutas y respuestas, y aceptar las solicitudes de la aplicación móvil (ADB-24 y ADB-26).
+- **Disponibilidad:** impedir que un fallo de notifications afecte a las publicaciones (ADB-25).
+- **Corrección funcional:** resolver las solicitudes enviadas y los códigos de error (ADB-27 y ADB-28).
+- **Capacidad de prueba:** verificar los escenarios de negocio de forma automática (ADB-29).
+
+#### 4.3.4.3. Choose One or More Elements of the System to Refine
+
+Los elementos a refinar son el **monolito**, el **gateway** y la librería **common**.
+
+| Elemento | Situación inicial | Resultado de la iteración |
+| --- | --- | --- |
+| Communities | Contexto interno con comunidades, foros y publicaciones. | `communities-service` con base `gigmap_communities`. |
+| Connections | Contexto interno con un único servicio de dominio para lecturas y escrituras. | `connections-service` con base `gigmap_connections` y servicios de comando y consulta separados. |
+| `monolith` | Communities, connections y relatedevents. | Solo relatedevents. |
+| `gateway` | Dirige ambos contextos al monolito. | Dirige `communities`, `forums` y `posts` a `communities-service`, y `connections` a `connections-service`. |
+| `common` | Los parámetros ausentes o inválidos producen 500. | Producen 400 en todos los servicios. |
+
+#### 4.3.4.4. Choose One or More Design Concepts That Satisfy the Selected Drivers
+
+| Driver | Concepto de diseño | Justificación | Alternativa descartada |
+| --- | --- | --- | --- |
+| ADB-22 | Descomposición por subdominio, con comunidades, foros y publicaciones juntos | Comparten el agregado `Community` y sus claves foráneas. | Un servicio por recurso, que exigiría transacciones distribuidas. |
+| ADB-23 | Descomposición por subdominio, con conexiones aparte | Tiene otro modelo y solo depende de usuarios. | Unirlo a comunidades o a IAM, que mezcla responsabilidades. |
+| ADB-24 | Strangler Fig con ruta en el gateway | Traslada el tráfico sin cambiar el cliente. | Versionar la API. |
+| ADB-24 | Anti-Corruption Layer propia de cada consumidor | Permite evolucionar por separado. | Adaptadores compartidos en `common`. |
+| ADB-25 | Evento de dominio atendido después de confirmar la transacción, con fallo tolerado | La publicación queda guardada antes de notificar. | Broker de mensajería, diferido por su costo operativo. |
+| ADB-26 | Usuario autenticado como valor por defecto y lector tolerante | Acepta los clientes existentes sin romper a los demás. | Modificar primero la aplicación móvil. |
+| ADB-27 | Separación de comandos y consultas | Elimina métodos no admitidos y aclara cada consulta. | Corregir solo el controlador. |
+| ADB-28 | Manejo central de excepciones | Aplica la misma respuesta en todos los servicios. | Validar en cada controlador. |
+| ADB-29 | BDD con Cucumber | Ejecuta los mismos archivos que documentan el comportamiento. | Validación manual. |
+
+#### 4.3.4.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces
+
+| Elemento | Puerto | Responsabilidad | Interfaces |
+| --- | --- | --- | --- |
+| `communities-service` | 8086 | Comunidades, membresías, foros, hilos, comentarios, reacciones, reportes y publicaciones. | `/api/v1/communities`, `/api/v1/forums`, `/api/v1/posts` |
+| `connections-service` | 8087 | Solicitudes y conexiones entre fans. | `/api/v1/connections` |
+| `UsersContextFacade` | – | Puerto de cada servicio hacia identidad. | `findById`, `findByIds` |
+| `NotificationsContextFacade` | – | Puerto de communities hacia notifications; se retira del monolito. | `notifyAllUsersOfNewPost`, `notifyUserOfPostLike` |
+| `PostCreatedEventHandler` y `PostLikedEventHandler` | – | Solicitar los avisos después de guardar y registrar los fallos. | Eventos `PostCreatedEvent` y `PostLikedEvent` |
+| `ConnectionCommandService` | – | Crear, aceptar y rechazar solicitudes. | Comandos de connections |
+| `ConnectionQueryService` | – | Consultar solicitudes recibidas y enviadas, y conexiones. | Consultas de connections |
+| `GlobalExceptionHandler` | – | Responder 400 ante parámetros ausentes o inválidos. | Librería `common` |
+
+Las tablas `communities`, `community_members`, `posts`, `user_likes`, `threads`, `comments`, `reactions` y `reports` pasan a `gigmap_communities`; `connections` y `connection_requests`, a `gigmap_connections`. No se migran datos: cada base arranca vacía en el entorno local.
+
+#### 4.3.4.6. Sketch Views (C4 & UML) and Record Design Decisions
+
+**C4 - Container View (Iteración 3)**
+
+```mermaid
+flowchart TB
+  Client[Aplicación cliente]
+  Gateway[gateway :8080]
+  Monolith[monolith :8081]
+  Iam[iam-service :8084]
+  Concerts[concerts-service :8085]
+  Communities[communities-service :8086]
+  Connections[connections-service :8087]
+  Analytics[analytics-service :8082]
+  Notifications[notifications-service :8083]
+  DbM[(gigmap_monolith)]
+  DbI[(gigmap_iam)]
+  DbC[(gigmap_concerts)]
+  DbCo[(gigmap_communities)]
+  DbCn[(gigmap_connections)]
+  DbA[(gigmap_analytics)]
+  DbN[(gigmap_notifications)]
+
+  Client --> Gateway
+  Gateway --> Iam
+  Gateway --> Concerts
+  Gateway --> Communities
+  Gateway --> Connections
+  Gateway --> Monolith
+  Gateway --> Analytics
+  Gateway --> Notifications
+  Communities -->|REST directo| Iam
+  Communities -->|REST directo| Notifications
+  Connections -->|REST directo| Iam
+  Monolith -->|REST directo| Iam
+  Monolith -->|REST directo| Concerts
+  Concerts -->|REST directo| Iam
+  Concerts -->|REST directo| Notifications
+  Iam -->|REST directo| Analytics
+  Monolith --> DbM
+  Iam --> DbI
+  Concerts --> DbC
+  Communities --> DbCo
+  Connections --> DbCn
+  Analytics --> DbA
+  Notifications --> DbN
+```
+
+**UML - Servicios de comando y consulta de connections**
+
+```mermaid
+classDiagram
+  class ConnectionCommandService {
+    <<interface>>
+    +createRequest(command) ConnectionRequest
+    +acceptRequest(command) Connection
+    +rejectRequest(command)
+  }
+  class ConnectionQueryService {
+    <<interface>>
+    +getPendingRequestsForUser(userId) List
+    +getPendingRequestsFromUser(userId) List
+    +getUserConnections(userId) List
+    +areConnected(userId1, userId2) boolean
+  }
+  ConnectionCommandService <|.. ConnectionCommandServiceImpl
+  ConnectionQueryService <|.. ConnectionQueryServiceImpl
+  ConnectionsController ..> ConnectionCommandService
+  ConnectionsController ..> ConnectionQueryService
+  ConnectionsController ..> UsersContextFacade
+  ConnectionCommandServiceImpl ..> UsersContextFacade
+  UsersContextFacade <|.. RestUsersContextFacadeAdapter
+```
+
+**UML - Publicar cuando notifications no está disponible**
+
+```mermaid
+sequenceDiagram
+  participant App as Aplicación cliente
+  participant Gateway as gateway
+  participant Communities as communities-service
+  participant Iam as iam-service
+  participant Notifications as notifications-service
+
+  App->>Gateway: POST /api/v1/posts
+  Gateway->>Communities: Enruta y reenvía Authorization
+  Communities->>Iam: GET /api/v1/users/{userId}
+  Iam-->>Communities: Usuario
+  Communities->>Communities: Guarda la publicación
+  Communities->>Notifications: POST /api/v1/internal/notifications/new-post
+  alt notifications responde
+    Notifications-->>Communities: Respuesta correcta
+  else notifications no disponible
+    Communities->>Communities: Registra el fallo
+  end
+  Communities-->>Gateway: 201 Created
+  Gateway-->>App: 201 Created
+```
+
+**Design Decisions**
+
+El detalle está en `docs/adr/0004-communities-and-connections-extraction.md` del repositorio `gigmap-backend`.
+
+| ID | Decisión | Driver | Consecuencia |
+| --- | --- | --- | --- |
+| ADR-21 | Mantener comunidades, foros y publicaciones en un servicio. | ADB-22 | Conservan transacciones y claves foráneas locales. |
+| ADR-22 | Separar conexiones en su propio servicio. | ADB-23 | Se agregan un proceso y una base. |
+| ADR-23 | Notificar después de confirmar la transacción y tolerar el fallo. | ADB-25 | Un aviso fallido se registra y no se reintenta; la llamada sigue siendo síncrona. |
+| ADR-24 | Usar al usuario autenticado cuando la solicitud no indica quién la realiza. | ADB-26 | Los clientes anteriores siguen funcionando; la autorización por propietario queda pendiente. |
+| ADR-25 | Tomar de la ruta los ids de foro, hilo y comentario. | ADB-26 | El id repetido en el cuerpo deja de ser obligatorio y se ignora. |
+| ADR-26 | Separar los servicios de comando y consulta de connections. | ADB-27 | Se elimina la interfaz con métodos no admitidos. |
+| ADR-27 | Responder 400 ante parámetros ausentes o inválidos desde `common`. | ADB-28 | Afecta a todos los servicios. |
+
+#### 4.3.4.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)
+
+La extracción de comunidades y conexiones está implementada, y el monolito solo conserva los eventos relacionados. La compilación completa finaliza con 188 pruebas sin fallos: 19 del monolito, 23 de `iam-service`, 45 de `concerts-service`, 56 de `communities-service`, 39 de `connections-service` y 6 de notifications. Entre ellas se ejecutan 25 escenarios BDD en los dos servicios nuevos.
+
+La solución se ejecutó con Docker Compose y se verificaron a través del gateway las 28 operaciones de `communities-service` y las 7 de `connections-service`:
+
+| Verificación | Resultado |
+| --- | --- |
+| Operaciones de comunidades, foros, publicaciones y conexiones | Respuestas con el formato previo |
+| Solicitar y aceptar una conexión con el formato de la aplicación móvil | 201 y 200 |
+| Reportar un hilo y un comentario con el formato de la aplicación móvil | 201 |
+| Consultar las solicitudes enviadas | Solo las del emisor |
+| Aceptar una solicitud propia | 400 |
+| Omitir un parámetro obligatorio o usar un usuario inexistente | 400 |
+| Publicar y dar like con `notifications-service` detenido | 201 y 200, con el fallo registrado |
+| Ver un hilo y las conexiones con `iam-service` detenido | 200 sin los nombres de usuario |
+| Publicar y solicitar una conexión con `iam-service` detenido | 503 |
+| Consultar comunidades y conexiones con el monolito detenido | 200 |
+
+Las capturas de la ejecución están pendientes.
+
+| Driver | Resultado | Evidencia o pendiente |
+| --- | --- | --- |
+| ADB-22 | Cumplido | `communities-service`, commit `e405ef7`. |
+| ADB-23 | Cumplido | `connections-service`, commit `33ae386`. |
+| ADB-24 | Parcial | Rutas y formato conservados; falta probar la aplicación móvil contra el gateway. |
+| ADB-25 | Cumplido | Manejadores de eventos tolerantes, commit `e405ef7`. |
+| ADB-26 | Cumplido | Verificado con las mismas solicitudes que envía la aplicación, commits `e405ef7` y `33ae386`. |
+| ADB-27 | Cumplido | `getPendingRequestsFromUser`, commit `33ae386`. |
+| ADB-28 | Parcial | Parámetros y referencias inexistentes resueltos, commit `2e2c627`; relatedevents no se revisó. |
+| ADB-29 | Cumplido | Commits `6137036` y `081417a`. |
+
+| Pendiente | Estado | Próximo paso |
+| --- | --- | --- |
+| Extraer relatedevents y retirar el monolito | Por hacer | Iteración 4. |
+| Reintentar avisos y recordatorios | Por hacer | Incorporar mensajería o registrar los envíos. |
+| Avisos síncronos | Por hacer | Pueden demorar la respuesta; evaluar su ejecución asíncrona. |
+| Autorización por rol y propietario | Por hacer | Validar las operaciones sensibles de cada servicio. |
+| Proteger los endpoints internos | Por hacer | Definir autenticación entre servicios. |
+| Verificar datos nulos en la aplicación móvil | Por hacer | Probar conciertos, comentarios y conexiones con IAM detenido. |
+| Pruebas de analytics y gateway | Por hacer | Agregar pruebas unitarias y de integración. |
+
+La Iteración 4 extraerá `relatedevents-service` y eliminará el monolito.
 
 # Capítulo V: Product Implementation, Validation & Deployment
 
