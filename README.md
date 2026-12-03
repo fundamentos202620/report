@@ -250,6 +250,15 @@ URL de repositorio del reporte del proyecto: `https://github.com/fundamentos2026
       - [5.3.2.6. Software Deployment Evidence for Sprint Review](#5326-software-deployment-evidence-for-sprint-review)
       - [5.3.2.7. Team Collaboration Insights during Sprint](#5327-team-collaboration-insights-during-sprint)
       - [5.3.2.8. Kanban Board](#5328-kanban-board)
+    - [5.3.3. Sprint 3](#533-sprint-3)
+      - [5.3.3.1. Sprint Backlog 3](#5331-sprint-backlog-3)
+      - [5.3.3.2. Development Evidence for Sprint Review](#5332-development-evidence-for-sprint-review)
+      - [5.3.3.3. Testing Suite Evidence for Sprint Review](#5333-testing-suite-evidence-for-sprint-review)
+      - [5.3.3.4. Execution Evidence for Sprint Review](#5334-execution-evidence-for-sprint-review)
+      - [5.3.3.5. Microservices Documentation Evidence for Sprint Review](#5335-microservices-documentation-evidence-for-sprint-review)
+      - [5.3.3.6. Software Deployment Evidence for Sprint Review](#5336-software-deployment-evidence-for-sprint-review)
+      - [5.3.3.7. Team Collaboration Insights during Sprint](#5337-team-collaboration-insights-during-sprint)
+      - [5.3.3.8. Kanban Board](#5338-kanban-board)
 
 
 ## **Student Outcome**
@@ -10717,3 +10726,1170 @@ Hasta esta fecha, todos los commits pertenecen a una sola cuenta (`ariaalizz`). 
 De los 15 work-items, 12 están en *Done* y 3 en *To-do*. La tabla refleja el estado del código y debe trasladarse al tablero del equipo.
 
 > **Pendiente:** captura y URL pública del tablero del Sprint 2.
+
+### 5.3.3 Sprint 3
+
+#### 5.3.3.1 Sprint Backlog 3
+
+El objetivo del Sprint 3 es extraer del monolito las comunidades y las conexiones como microservicios independientes, manteniendo el contrato que utiliza la aplicación móvil. El Sprint implementa la Iteración 3 de ADD, descrita en la sección 4.3.4.
+
+Las User Stories relacionadas ya formaban parte del producto. El Product Backlog no contiene User Stories específicas de conexiones ni de foros, por lo que esas tareas se vinculan únicamente con los drivers de la iteración.
+
+| Id (User Story / driver) | Title | Task Id | Task | Description | Estimation (Hours) | Assigned To | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ADB-22 / US04, US07, US18 | Crear, buscar y ver comunidades | T3-01 | Extraer comunidades | Mover comunidades y membresías a `communities-service` con base propia. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-22 / US19, US21 | Reaccionar a publicaciones y ver likes | T3-02 | Extraer publicaciones | Mover publicaciones y likes a `communities-service`. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-22 | Extraer comunidades | T3-03 | Extraer foros | Mover hilos, comentarios, reacciones y reportes a `communities-service`. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-23 | Extraer conexiones | T3-04 | Extraer `connections-service` | Mover solicitudes y conexiones a su módulo y base. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-25 | Aislar los fallos de notifications | T3-05 | Tolerar fallos de los avisos | Notificar después de guardar y registrar los fallos. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-26 | Alinear la API con la aplicación móvil | T3-06 | Aceptar solicitudes de conexión y reportes | Usar al usuario autenticado, los ids de la ruta y el alias `userId`. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-27 | Solicitudes enviadas | T3-07 | Separar comandos y consultas | Corregir la consulta y dividir `ConnectionService`. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-28 | Errores coherentes | T3-08 | Responder 400 o 404 | Manejar parámetros ausentes y referencias inexistentes. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-29 | Pruebas de comportamiento | T3-09 | Ejecutar escenarios con Cucumber | Automatizar comunidades, publicaciones, foros y conexiones. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-24 | Conservar el contrato público | T3-10 | Enrutar y desplegar en Docker Compose | Agregar rutas, contenedores y bases de ambos servicios. | Pendiente del equipo | Pendiente del equipo | Done |
+| Criterio de documentación | OpenAPI por servicio | T3-11 | Documentar con ejemplos en Swagger | Agregar ejemplos y respuestas de error en ambos servicios. | Pendiente del equipo | Pendiente del equipo | Done |
+| Evidencia | Ejecución | T3-12 | Preparar la colección de Postman | Reunir las 35 operaciones y los casos de error. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-22 a ADB-29 | Iteración 3 de ADD | T3-13 | Documentar la Iteración 3 y el ADR | Redactar 4.3.4 y ADR 0004. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-24 | Conservar el contrato público | T3-14 | Probar la aplicación móvil contra el gateway | Verificar los flujos de comunidades y conexiones. | Pendiente del equipo | Pendiente del equipo | To-do |
+| GitFlow | Integración | T3-15 | Revisar e integrar las ramas en `develop` | Abrir y revisar los pull requests de las ramas del Sprint. | Pendiente del equipo | Pendiente del equipo | To-do |
+| Evidencia | Sprint Review | T3-16 | Reunir capturas, video e insights | Completar las evidencias pendientes de esta sección. | Pendiente del equipo | Pendiente del equipo | To-do |
+
+El estado *Done* indica que la tarea está implementada y verificada localmente; su integración en `develop` corresponde a T3-15.
+
+> **Pendiente:** estimaciones, responsables y fechas del Sprint 3; captura y URL pública del tablero.
+
+#### 5.3.3.2 Development Evidence for Sprint Review
+
+Los principales avances fueron los siguientes:
+
+- **`communities-service`.** Atiende `/api/v1/communities`, `/api/v1/forums` y `/api/v1/posts` con la base `gigmap_communities`.
+- **`connections-service`.** Atiende `/api/v1/connections` con la base `gigmap_connections` y separa los servicios de comando y consulta.
+- **Monolito.** Conserva únicamente relatedevents.
+- **`common`.** Responde 400 ante parámetros ausentes o inválidos en todos los servicios.
+
+Las estrategias de descomposición aplicadas fueron Strangler Fig, descomposición por subdominio, Database per Service y Anti-Corruption Layer. El detalle está en el ADR 0004 del repositorio `gigmap-backend`.
+
+La extracción también corrigió los siguientes problemas:
+
+| Problema | Corrección |
+| --- | --- |
+| La aplicación móvil no indica quién solicita o acepta una conexión | Se utiliza al usuario autenticado. |
+| La aplicación móvil reporta con `userId` y el id en la ruta | Se aceptan ambos. |
+| Las solicitudes enviadas devolvían las recibidas | Consulta propia por emisor. |
+| Un fallo de notifications impedía publicar y dar like | El fallo se registra y la operación continúa. |
+| El aviso de publicación nueva no incluía su id | El evento se emite después de guardar. |
+| No se podía eliminar una comunidad con hilos | Se eliminan sus hilos, comentarios y reacciones. |
+| Varios errores del cliente respondían 500 | Responden 400 o 404. |
+
+Además, solo el destinatario puede aceptar una solicitud, no se admite una solicitud si existe otra pendiente en sentido contrario y el nombre de la comunidad es obligatorio.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/communities-service` | `3cf0b6f` | docs(adr): record communities and connections extraction | Define the service boundaries, tolerant notifications and the request compatibility rules before moving the code. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/communities-service` | `2e2c627` | fix(common): answer 400 to missing or invalid parameters | Missing request parameters and type mismatches answered 500 in every service. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/communities-service` | `e405ef7` | refactor(communities): extract communities-service from the monolith | Move communities, forums and posts to their own module, database and gateway route. Notify after the post is stored and tolerate failures, take forum ids from the path, accept the report sent by the mobile app and answer 4xx to client errors. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/communities-service` | `6137036` | test(communities): run community, post and forum scenarios with Cucumber | Cover membership, publishing, likes, threads and reports, including unavailable users and notifications services. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/connections-service` | `33ae386` | refactor(connections): extract connections-service from the monolith | Move connections to its own module, database and gateway route. Split commands and queries, fix the outgoing requests query, default to the authenticated user and let only the target accept a request. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/connections-service` | `081417a` | test(connections): run connection scenarios with Cucumber | Cover sending, accepting and rejecting requests as the mobile app sends them, and an unavailable users service. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/connections-service` | `8ae7cbe` | docs(readme): describe communities and connections services | Update modules, routes, databases and variables after Sprint 3. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/connections-service` | `028738f` | docs(openapi): match the date format of comments and reports | Both resources serialize the date as text. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/connections-service` | `564dfca` | test(postman): add sprint 3 collection | Cover every communities and connections operation through the gateway and store tokens and ids between requests. | 02/12/2026 |
+| fundamentos202620/report | `feature/add-iteration-3` | `f60fd85` | docs(architecture): add iteration 3 design | Define the drivers, design concepts, interfaces, views and decisions to extract communities and connections from the monolith. | 02/12/2026 |
+| fundamentos202620/report | `feature/add-iteration-3` | `c9ba2df` | docs(architecture): add iteration 3 analysis | Record the verified results of communities and connections, the pending work and the table of contents entries. | 02/12/2026 |
+
+> **Pendiente:** los commits están en ramas locales. Tras publicarlos, verificar que los identificadores coincidan y agregar los pull requests.
+
+#### 5.3.3.3 Testing Suite Evidence for Sprint Review
+
+Las pruebas se ejecutan con `./mvnw -B clean verify` sobre H2 en memoria. El resultado fue de **188 pruebas, sin fallos ni errores**.
+
+| Módulo | Unitarias | Integración | Comportamiento (BDD) | Total |
+| --- | --- | --- | --- | --- |
+| `communities-service` | 28 | 13 | 15 | 56 |
+| `connections-service` | 19 | 10 | 10 | 39 |
+| `iam-service` | 5 | 10 | 8 | 23 |
+| `concerts-service` | 28 | 8 | 9 | 45 |
+| `monolith` | 16 | 3 | 0 | 19 |
+| `notifications-service` | 4 | 2 | 0 | 6 |
+| **Total** | **100** | **46** | **42** | **188** |
+
+Las pruebas de los adaptadores REST, que usan un servidor HTTP local, se cuentan como unitarias. `analytics-service`, `common` y `gateway` no tienen pruebas propias.
+
+##### 5.3.3.3.1 Core unit tests y pruebas de integración
+
+| Servicio | Clase | Pruebas | Tipo |
+| --- | --- | --- | --- |
+| communities | CommunityCommandServiceImplTest | 7 | Unitaria |
+| communities | CommunityQueryServiceImplTest | 3 | Unitaria |
+| communities | PostCommandServiceImplTest | 6 | Unitaria |
+| communities | PostEventHandlersTest | 3 | Unitaria |
+| communities | PostQueryServiceImplTest | 4 | Unitaria |
+| communities | RestUsersContextFacadeAdapterTest | 5 | Unitaria (adaptador) |
+| communities | CommunityIntegrationTest | 7 | Integración |
+| communities | OpenApiIntegrationTest | 2 | Integración |
+| communities | PostIntegrationTest | 4 | Integración |
+| connections | ConnectionCommandServiceImplTest | 11 | Unitaria |
+| connections | ConnectionQueryServiceImplTest | 3 | Unitaria |
+| connections | RestUsersContextFacadeAdapterTest | 5 | Unitaria (adaptador) |
+| connections | ConnectionIntegrationTest | 8 | Integración |
+| connections | OpenApiIntegrationTest | 2 | Integración |
+
+##### 5.3.3.3.2 Behavior tests
+
+Los escenarios se ejecutan sobre la API REST con Cucumber. Se simulan las respuestas de IAM y, en communities, las de notifications.
+
+| User Story / driver | Feature file | Escenarios |
+| --- | --- | --- |
+| US04, US18 | `communities-service/src/test/resources/features/create_community.feature` | 4 |
+| US19, ADB-25 | `communities-service/src/test/resources/features/community_posts.feature` | 6 |
+| ADB-22, ADB-26 | `communities-service/src/test/resources/features/forum_threads.feature` | 5 |
+| ADB-23, ADB-26, ADB-27, ADB-28 | `connections-service/src/test/resources/features/connections.feature` | 10 |
+
+**`community_posts.feature`**
+
+```gherkin
+Feature: Publicar en una comunidad
+  Como fan de la música
+  Quiero publicar y reaccionar en una comunidad
+  Para compartir contenido con otros usuarios
+
+  Background:
+    Given existe un usuario registrado en el sistema
+    And existe una comunidad llamada "Rock Fans Perú"
+
+  Scenario: Publicar en una comunidad
+    When el usuario publica "Hola a todos" en la comunidad
+    Then el sistema debe responder con el código 201
+    And se debe solicitar el aviso de la publicación con su id
+
+  Scenario: Publicar cuando las notificaciones no están disponibles
+    Given el servicio de notificaciones no está disponible
+    When el usuario publica "Hola a todos" en la comunidad
+    Then el sistema debe responder con el código 201
+    And la publicación debe quedar guardada
+
+  Scenario: Publicar sin el servicio de usuarios
+    Given el servicio de usuarios no está disponible
+    When el usuario publica "Hola a todos" en la comunidad
+    Then el sistema debe responder con el código 503
+
+  Scenario: Dar like a la publicación de otro usuario
+    Given otro usuario publicó en la comunidad
+    When el usuario da like a la publicación
+    Then el sistema debe responder con el código 200
+    And la publicación debe incluir el like del usuario
+    And se debe solicitar el aviso al autor
+
+  Scenario: Dar like dos veces a una publicación
+    Given otro usuario publicó en la comunidad
+    And el usuario da like a la publicación
+    When el usuario da like a la publicación
+    Then el sistema debe responder con el código 400
+
+  Scenario: Consultar sin autenticación
+    When un visitante sin token consulta las comunidades
+    Then el sistema debe responder con el código 403
+```
+
+**`create_community.feature`**
+
+```gherkin
+Feature: Crear y gestionar comunidades
+  Como fan de la música
+  Quiero crear y gestionar comunidades
+  Para compartir contenido y conectar con otros usuarios
+
+  Background:
+    Given existe un usuario registrado en el sistema
+
+  Scenario: Crear comunidad exitosamente
+    When el usuario crea una comunidad con:
+      | name        | Rock Fans Perú                          |
+      | description | Comunidad para fans del rock en Perú    |
+      | imageUrl    | https://image.com/community-rock.png    |
+    Then el sistema debe crear la comunidad correctamente
+    And la comunidad debe tener nombre "Rock Fans Perú"
+    And la comunidad debe tener descripción "Comunidad para fans del rock en Perú"
+    And la comunidad debe tener una imagen "https://image.com/community-rock.png"
+
+  Scenario: Intentar crear comunidad con datos inválidos
+    When el usuario intenta crear una comunidad con:
+      | name        |                                         |
+      | description |                                        |
+      | imageUrl    | not-a-valid-url                        |
+    Then el sistema debe rechazar la creación de la comunidad
+    And debe mostrarse un mensaje indicando datos inválidos
+
+  Scenario: Unirse a una comunidad existente
+    Given existe una comunidad llamada "Rock Fans Perú"
+    And el usuario aún no es miembro de esta comunidad
+    When el usuario se une a la comunidad
+    Then el usuario debe aparecer en la lista de miembros de la comunidad
+
+  Scenario: Abandonar una comunidad
+    Given existe una comunidad llamada "Rock Fans Perú"
+    And el usuario ya es miembro de esta comunidad
+    When el usuario abandona la comunidad
+    Then el usuario ya no debe aparecer en la lista de miembros de la comunidad
+```
+
+**`forum_threads.feature`**
+
+```gherkin
+Feature: Participar en un foro
+  Como fan de la música
+  Quiero participar en los hilos de un foro
+  Para conversar con otros usuarios
+
+  Background:
+    Given existe un usuario registrado en el sistema
+    And existe una comunidad llamada "Rock Fans Perú"
+    And existe un hilo en el foro
+
+  Scenario: Comentar un hilo
+    When el usuario comenta "Buen tema" en el hilo
+    Then el sistema debe responder con el código 201
+    And el detalle del hilo debe incluir el comentario "Buen tema"
+
+  Scenario: Ver un hilo sin el servicio de usuarios
+    Given el usuario comenta "Buen tema" en el hilo
+    And el servicio de usuarios no está disponible
+    When el usuario consulta el hilo
+    Then el sistema debe responder con el código 200
+    And el comentario no debe incluir el nombre del autor
+
+  Scenario: Reaccionar a un hilo
+    When el usuario reacciona al hilo con "LIKE"
+    Then el sistema debe responder con el código 201
+
+  Scenario: Reaccionar con un emoji desconocido
+    When el usuario reacciona al hilo con "PIZZA"
+    Then el sistema debe responder con el código 400
+
+  Scenario: Reportar un hilo desde la aplicación
+    When el usuario reporta el hilo por "Spam"
+    Then el sistema debe responder con el código 201
+    And el reporte debe identificar el hilo y al usuario
+```
+
+**`connections.feature`**
+
+```gherkin
+Feature: Conectar con otros fans
+  Como fan
+  Quiero enviar y responder solicitudes de conexión
+  Para interactuar con otros fans
+
+  Background:
+    Given existen los fans "Ana" y "Luis"
+
+  Scenario: Enviar una solicitud desde la aplicación
+    When "Ana" solicita conectar con "Luis"
+    Then el sistema debe responder con el código 201
+    And "Ana" debe tener una solicitud enviada a "Luis"
+    And "Luis" debe tener una solicitud recibida de "Ana"
+    And "Luis" no debe tener solicitudes enviadas
+
+  Scenario: Aceptar una solicitud
+    Given "Ana" solicita conectar con "Luis"
+    When "Luis" acepta la solicitud
+    Then el sistema debe responder con el código 200
+    And "Ana" y "Luis" deben estar conectados
+
+  Scenario: Aceptar una solicitud propia
+    Given "Ana" solicita conectar con "Luis"
+    When "Ana" acepta la solicitud
+    Then el sistema debe responder con el código 400
+    And "Ana" y "Luis" no deben estar conectados
+
+  Scenario: Rechazar una solicitud
+    Given "Ana" solicita conectar con "Luis"
+    When "Luis" rechaza la solicitud
+    Then el sistema debe responder con el código 200
+    And "Ana" y "Luis" no deben estar conectados
+
+  Scenario: Aceptar una solicitud ya rechazada
+    Given "Ana" solicita conectar con "Luis"
+    And "Luis" rechaza la solicitud
+    When "Luis" acepta la solicitud
+    Then el sistema debe responder con el código 400
+
+  Scenario: Repetir una solicitud pendiente
+    Given "Ana" solicita conectar con "Luis"
+    When "Ana" solicita conectar con "Luis"
+    Then el sistema debe responder con el código 400
+
+  Scenario: Enviar una solicitud sin el servicio de usuarios
+    Given el servicio de usuarios no está disponible
+    When "Ana" solicita conectar con "Luis"
+    Then el sistema debe responder con el código 503
+
+  Scenario: Ver conexiones sin el servicio de usuarios
+    Given "Ana" solicita conectar con "Luis"
+    And "Luis" acepta la solicitud
+    And el servicio de usuarios no está disponible
+    When "Ana" consulta sus conexiones
+    Then el sistema debe responder con el código 200
+    And la conexión no debe incluir el nombre del usuario
+
+  Scenario: Consultar sin indicar el usuario
+    When "Ana" consulta las solicitudes recibidas sin indicar el usuario
+    Then el sistema debe responder con el código 400
+
+  Scenario: Consultar sin autenticación
+    When un visitante sin token consulta las conexiones
+    Then el sistema debe responder con el código 403
+```
+
+##### 5.3.3.3.3 Commits relacionados con Testing
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/communities-service` | `6137036` | test(communities): run community, post and forum scenarios with Cucumber | Cover membership, publishing, likes, threads and reports, including unavailable users and notifications services. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/connections-service` | `081417a` | test(connections): run connection scenarios with Cucumber | Cover sending, accepting and rejecting requests as the mobile app sends them, and an unavailable users service. | 02/12/2026 |
+
+Los commits de extracción también trasladan y amplían las pruebas unitarias y de integración existentes.
+
+> **Pendiente:** captura de la ejecución de las pruebas y del pipeline de GitHub Actions, que aún no se ha ejecutado sobre estas ramas. Los escenarios de US07 y US21 no están automatizados en el backend.
+
+#### 5.3.3.4 Execution Evidence for Sprint Review
+
+La solución se ejecutó con Docker Compose el 02/12/2026 y las solicitudes se enviaron al gateway en `http://localhost:8080`, con datos de demostración. Las 35 operaciones de ambos servicios respondieron con el código esperado; el detalle está en la sección 5.3.3.5. Además, se verificaron los casos de error:
+
+| Caso | Solicitud | Código | Mensaje |
+| --- | --- | --- | --- |
+| Crear una comunidad sin nombre | `POST /api/v1/communities` | 400 | Community name cannot be null or blank |
+| Actualizar una comunidad inexistente | `PUT /api/v1/communities/999999` | 404 | – |
+| Unirse dos veces | `POST /api/v1/communities/1/join` | 400 | User is already a member of this community |
+| Unirse sin indicar el usuario | `POST /api/v1/communities/1/join` | 400 | Required request parameter 'userId' for method parameter type Long is not present |
+| Unirse con un usuario inexistente | `POST /api/v1/communities/1/join` | 400 | User not found |
+| Dar like dos veces | `POST /api/v1/posts/1/like` | 400 | User has already liked this post |
+| Reaccionar con un emoji desconocido | `POST /api/v1/forums/threads/1/reactions` | 400 | No enum constant com.staybits.gigmapapi.communities.domain.model.valueobjects.ReactionEmoji.PIZZA |
+| Consultar las solicitudes enviadas de quien no envió ninguna | `GET /api/v1/connections/requests/outgoing` | 404 | – |
+| Repetir una solicitud pendiente | `POST /api/v1/connections/requests` | 400 | A pending request already exists between these users |
+| Aceptar una solicitud propia | `PUT /api/v1/connections/requests/1/accept` | 400 | Only the target user can accept the connection request |
+| Consultar las recibidas sin indicar el usuario | `GET /api/v1/connections/requests/incoming` | 400 | Required request parameter 'userId' for method parameter type Long is not present |
+| Consultar comunidades sin token | `GET /api/v1/communities` | 403 | – |
+| Consultar conexiones sin token | `GET /api/v1/connections` | 403 | – |
+
+También se detuvo un servicio para comprobar el comportamiento de los que dependen de él:
+
+| Servicio detenido | Operación | Resultado |
+| --- | --- | --- |
+| `notifications-service` | Publicar y dar like | 201 y 200, con el fallo registrado |
+| `iam-service` | Ver un hilo y las conexiones | 200 sin los nombres de usuario |
+| `iam-service` | Publicar y solicitar una conexión | 503 |
+| `monolith` | Consultar comunidades y conexiones | 200 |
+
+El archivo `docs/postman/gigmap-sprint-3.postman_collection.json` de `gigmap-backend` reúne 44 solicitudes, que incluyen las 35 operaciones y casos de error. Se reprodujo localmente y sus 45 comprobaciones fueron correctas; la ejecución en Postman corresponde al equipo.
+
+Las siguientes capturas muestran solicitudes ejecutadas desde Swagger UI el 02/12/2026, dirigidas al puerto de cada servicio:
+
+*Crear una comunidad (201)*
+
+![Crear una comunidad (201)](assets/images/execution-evidence/sprint-3/01-create-community.png)
+
+*Obtener las comunidades (200)*
+
+![Obtener las comunidades (200)](assets/images/execution-evidence/sprint-3/02-list-communities.png)
+
+*Unirse a una comunidad (200)*
+
+![Unirse a una comunidad (200)](assets/images/execution-evidence/sprint-3/03-join-community.png)
+
+*Publicar en una comunidad (201)*
+
+![Publicar en una comunidad (201)](assets/images/execution-evidence/sprint-3/04-create-post.png)
+
+*Dar like (200)*
+
+![Dar like (200)](assets/images/execution-evidence/sprint-3/05-like-post.png)
+
+*Obtener la publicación con el like (200)*
+
+![Obtener la publicación con el like (200)](assets/images/execution-evidence/sprint-3/06-get-post.png)
+
+*Crear un hilo (201)*
+
+![Crear un hilo (201)](assets/images/execution-evidence/sprint-3/07-create-thread.png)
+
+*Comentar un hilo (201)*
+
+![Comentar un hilo (201)](assets/images/execution-evidence/sprint-3/08-comment-thread.png)
+
+*Reaccionar a un hilo (201)*
+
+![Reaccionar a un hilo (201)](assets/images/execution-evidence/sprint-3/09-react-thread.png)
+
+*Obtener el hilo con el comentario y la reacción (200)*
+
+![Obtener el hilo con el comentario y la reacción (200)](assets/images/execution-evidence/sprint-3/10-get-thread.png)
+
+*Solicitar una conexión sin indicar el emisor (201)*
+
+![Solicitar una conexión sin indicar el emisor (201)](assets/images/execution-evidence/sprint-3/11-create-connection-request.png)
+
+*Obtener las solicitudes enviadas (200)*
+
+![Obtener las solicitudes enviadas (200)](assets/images/execution-evidence/sprint-3/12-outgoing-requests.png)
+
+*Obtener las solicitudes recibidas (200)*
+
+![Obtener las solicitudes recibidas (200)](assets/images/execution-evidence/sprint-3/13-incoming-requests.png)
+
+*Aceptar una solicitud propia (400)*
+
+![Aceptar una solicitud propia (400)](assets/images/execution-evidence/sprint-3/14-accept-own-request-400.png)
+
+*Aceptar una solicitud (200)*
+
+![Aceptar una solicitud (200)](assets/images/execution-evidence/sprint-3/15-accept-request.png)
+
+*Obtener las conexiones (200)*
+
+![Obtener las conexiones (200)](assets/images/execution-evidence/sprint-3/16-list-connections.png)
+
+*Comprobar la conexión (200)*
+
+![Comprobar la conexión (200)](assets/images/execution-evidence/sprint-3/17-check-connection.png)
+
+> **Pendiente:** capturas de Postman, capturas de la aplicación móvil y URL del video de ejecución.
+
+#### 5.3.3.5 Microservices Documentation Evidence for Sprint Review
+
+Cada servicio publica su propia especificación OpenAPI 3 mediante springdoc, con ejemplos en los parámetros y en los cuerpos.
+
+| Servicio | Swagger UI | OpenAPI JSON | Operaciones |
+| --- | --- | --- | --- |
+| `communities-service` | `http://localhost:8086/swagger-ui.html` | `http://localhost:8086/v3/api-docs` | 28 |
+| `connections-service` | `http://localhost:8087/swagger-ui.html` | `http://localhost:8087/v3/api-docs` | 7 |
+
+Las URL corresponden al entorno local. Todas las operaciones requieren la cabecera `Authorization: Bearer <token>`. Los ejemplos provienen de la ejecución del 02/12/2026 a través del gateway; las listas se muestran con un elemento.
+
+##### 5.3.3.5.1 communities-service
+
+*Swagger UI de communities-service*
+
+![Swagger UI de communities-service](assets/images/execution-evidence/sprint-3/00-swagger-communities.png)
+
+| Verbo | Sintaxis | Acción | Códigos documentados |
+| --- | --- | --- | --- |
+| `POST` | `/api/v1/communities` | Crear una comunidad | 201, 400, 403 |
+| `GET` | `/api/v1/communities` | Obtener las comunidades | 200, 403, 404 |
+| `GET` | `/api/v1/communities/{communityId}` | Obtener una comunidad | 200, 403, 404 |
+| `PUT` | `/api/v1/communities/{id}` | Actualizar una comunidad | 200, 400, 403, 404 |
+| `DELETE` | `/api/v1/communities/{id}` | Eliminar una comunidad con sus publicaciones e hilos | 204, 403, 404 |
+| `POST` | `/api/v1/communities/{communityId}/join?userId=` | Unirse a una comunidad | 200, 400, 403, 503 |
+| `DELETE` | `/api/v1/communities/{communityId}/leave?userId=` | Abandonar una comunidad | 200, 400, 403, 503 |
+| `GET` | `/api/v1/communities/joined/{userId}` | Obtener las comunidades de un usuario | 200, 403, 404 |
+| `POST` | `/api/v1/posts` | Publicar en una comunidad | 201, 400, 403, 503 |
+| `GET` | `/api/v1/posts?communityId=` | Obtener las publicaciones; `communityId` es opcional | 200, 403, 404 |
+| `GET` | `/api/v1/posts/{postId}` | Obtener una publicación | 200, 403, 404 |
+| `PUT` | `/api/v1/posts/{id}` | Actualizar una publicación | 200, 400, 403, 404 |
+| `DELETE` | `/api/v1/posts/{id}` | Eliminar una publicación | 200, 403, 404 |
+| `POST` | `/api/v1/posts/{postId}/like?userId=` | Dar like | 200, 400, 403, 503 |
+| `DELETE` | `/api/v1/posts/{postId}/unlike?userId=` | Quitar el like | 200, 400, 403, 503 |
+| `GET` | `/api/v1/posts/liked_by/{userId}` | Obtener las publicaciones con like de un usuario | 200, 403, 404 |
+| `GET` | `/api/v1/forums` | Obtener los foros (comunidades con género) | 200, 403, 404 |
+| `GET` | `/api/v1/forums/{forumId}` | Obtener un foro | 200, 403, 404 |
+| `GET` | `/api/v1/forums/{forumId}/threads` | Obtener los hilos de un foro | 200, 403, 404 |
+| `POST` | `/api/v1/forums/{forumId}/threads` | Crear un hilo | 201, 400, 403, 503 |
+| `GET` | `/api/v1/forums/threads/{threadId}` | Obtener un hilo con comentarios y reacciones | 200, 403, 404 |
+| `POST` | `/api/v1/forums/threads/{threadId}/comments` | Comentar un hilo | 201, 400, 403, 503 |
+| `POST` | `/api/v1/forums/threads/{threadId}/reactions` | Reaccionar a un hilo | 201, 400, 403, 503 |
+| `DELETE` | `/api/v1/forums/threads/{threadId}/reactions/{reactionId}` | Quitar la reacción de un hilo | 200, 400, 403 |
+| `POST` | `/api/v1/forums/threads/{threadId}/reports` | Reportar un hilo | 201, 400, 403 |
+| `POST` | `/api/v1/forums/comments/{commentId}/reactions` | Reaccionar a un comentario | 201, 400, 403, 503 |
+| `DELETE` | `/api/v1/forums/comments/{commentId}/reactions/{reactionId}` | Quitar la reacción de un comentario | 200, 400, 403 |
+| `POST` | `/api/v1/forums/comments/{commentId}/reports` | Reportar un comentario | 201, 400, 403 |
+
+**Crear una comunidad** — `POST /api/v1/communities`
+
+Solicitud:
+
+```json
+{
+  "id": 0,
+  "name": "Rock Fans 48595",
+  "image": "https://example.com/c.png",
+  "description": "Fans del rock",
+  "posts": [],
+  "members": []
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 1,
+  "name": "Rock Fans 48595",
+  "description": "Fans del rock",
+  "image": "https://example.com/c.png",
+  "genre": null,
+  "posts": [],
+  "members": []
+}
+```
+
+**Obtener las comunidades** — `GET /api/v1/communities`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Rock Fans Peru 48595",
+    "description": "Fans del rock en Peru",
+    "image": "https://example.com/c2.png",
+    "genre": "ROCK",
+    "posts": [],
+    "members": []
+  }
+]
+```
+
+**Obtener una comunidad** — `GET /api/v1/communities/1`
+
+Respuesta `200`:
+
+```json
+{
+  "id": 1,
+  "name": "Rock Fans Peru 48595",
+  "description": "Fans del rock en Peru",
+  "image": "https://example.com/c2.png",
+  "genre": "ROCK",
+  "posts": [],
+  "members": []
+}
+```
+
+**Actualizar una comunidad** — `PUT /api/v1/communities/1`
+
+Solicitud:
+
+```json
+{
+  "name": "Rock Fans Peru 48595",
+  "image": "https://example.com/c2.png",
+  "description": "Fans del rock en Peru",
+  "genre": "ROCK"
+}
+```
+
+Respuesta `200`:
+
+```json
+{
+  "id": 1,
+  "name": "Rock Fans Peru 48595",
+  "description": "Fans del rock en Peru",
+  "image": "https://example.com/c2.png",
+  "genre": "ROCK",
+  "posts": [],
+  "members": []
+}
+```
+
+**Eliminar una comunidad con sus publicaciones e hilos** — `DELETE /api/v1/communities/1`
+
+Respuesta `204` sin contenido.
+
+**Unirse a una comunidad** — `POST /api/v1/communities/1/join?userId=1`
+
+Respuesta `200` sin contenido.
+
+**Abandonar una comunidad** — `DELETE /api/v1/communities/1/leave?userId=1`
+
+Respuesta `200` sin contenido.
+
+**Obtener las comunidades de un usuario** — `GET /api/v1/communities/joined/1`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Rock Fans Peru 48595",
+    "description": "Fans del rock en Peru",
+    "image": "https://example.com/c2.png",
+    "genre": "ROCK",
+    "posts": [],
+    "members": [
+      1
+    ]
+  }
+]
+```
+
+**Publicar en una comunidad** — `POST /api/v1/posts`
+
+Solicitud:
+
+```json
+{
+  "content": "Hola a todos",
+  "imageUrl": "https://example.com/p.png",
+  "communityId": 1,
+  "userId": 1
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 1,
+  "communityId": 1,
+  "userId": 1,
+  "content": "Hola a todos",
+  "image": "https://example.com/p.png",
+  "likes": [],
+  "commentCount": 0
+}
+```
+
+**Obtener las publicaciones** — `GET /api/v1/posts`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "communityId": 1,
+    "userId": 1,
+    "content": "Hola a todos",
+    "image": "https://example.com/p.png",
+    "likes": [],
+    "commentCount": 0
+  }
+]
+```
+
+**Obtener una publicación** — `GET /api/v1/posts/1`
+
+Respuesta `200`:
+
+```json
+{
+  "id": 1,
+  "communityId": 1,
+  "userId": 1,
+  "content": "Hola a todos",
+  "image": "https://example.com/p.png",
+  "likes": [],
+  "commentCount": 0
+}
+```
+
+**Actualizar una publicación** — `PUT /api/v1/posts/1`
+
+Solicitud:
+
+```json
+{
+  "content": "Hola editado",
+  "image": "https://example.com/p2.png"
+}
+```
+
+Respuesta `200`:
+
+```json
+{
+  "id": 1,
+  "communityId": 1,
+  "userId": 1,
+  "content": "Hola editado",
+  "image": "https://example.com/p2.png",
+  "likes": [],
+  "commentCount": 0
+}
+```
+
+**Eliminar una publicación** — `DELETE /api/v1/posts/1`
+
+Respuesta `200` sin contenido.
+
+**Dar like** — `POST /api/v1/posts/1/like?userId=2`
+
+Respuesta `200` sin contenido.
+
+**Quitar el like** — `DELETE /api/v1/posts/1/unlike?userId=2`
+
+Respuesta `200` sin contenido.
+
+**Obtener las publicaciones con like de un usuario** — `GET /api/v1/posts/liked_by/2`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "communityId": 1,
+    "userId": 1,
+    "content": "Hola editado",
+    "image": "https://example.com/p2.png",
+    "likes": [
+      2
+    ],
+    "commentCount": 0
+  }
+]
+```
+
+**Obtener los foros (comunidades con género)** — `GET /api/v1/forums`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Rock Fans Peru 48595",
+    "description": "Fans del rock en Peru",
+    "image": "https://example.com/c2.png",
+    "genre": "ROCK",
+    "posts": [
+      1
+    ],
+    "members": []
+  }
+]
+```
+
+**Obtener un foro** — `GET /api/v1/forums/1`
+
+Respuesta `200`:
+
+```json
+{
+  "id": 1,
+  "name": "Rock Fans Peru 48595",
+  "description": "Fans del rock en Peru",
+  "image": "https://example.com/c2.png",
+  "genre": "ROCK",
+  "posts": [
+    1
+  ],
+  "members": []
+}
+```
+
+**Obtener los hilos de un foro** — `GET /api/v1/forums/1/threads`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "communityId": 1,
+    "userId": 1,
+    "title": "Mejor concierto",
+    "content": "Cual fue?",
+    "image": "",
+    "likes": [],
+    "commentCount": 0
+  }
+]
+```
+
+**Crear un hilo** — `POST /api/v1/forums/1/threads`
+
+Solicitud:
+
+```json
+{
+  "title": "Mejor concierto",
+  "content": "Cual fue?",
+  "imageUrl": "",
+  "communityId": 1,
+  "userId": 1
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 1,
+  "communityId": 1,
+  "userId": 1,
+  "title": "Mejor concierto",
+  "content": "Cual fue?",
+  "image": "",
+  "likes": [],
+  "commentCount": 0
+}
+```
+
+**Obtener un hilo con comentarios y reacciones** — `GET /api/v1/forums/threads/1`
+
+Respuesta `200`:
+
+```json
+{
+  "thread": {
+    "id": 1,
+    "communityId": 1,
+    "userId": 1,
+    "title": "Mejor concierto",
+    "content": "Cual fue?",
+    "image": "",
+    "likes": [],
+    "commentCount": 0
+  },
+  "reactions": [
+    {
+      "id": 1,
+      "emoji": "LIKE",
+      "userId": 2,
+      "threadId": 1,
+      "commentId": null
+    }
+  ],
+  "comments": [
+    {
+      "id": 1,
+      "threadId": 1,
+      "userId": 2,
+      "userName": "luis48595",
+      "content": "Lima 2025",
+      "createdAt": "2026-12-02 18:48:05.329"
+    }
+  ]
+}
+```
+
+**Comentar un hilo** — `POST /api/v1/forums/threads/1/comments`
+
+Solicitud:
+
+```json
+{
+  "threadId": 1,
+  "userId": 2,
+  "content": "Lima 2025"
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 1,
+  "threadId": 1,
+  "userId": 2,
+  "userName": "luis48595",
+  "content": "Lima 2025",
+  "createdAt": "Wed Dec 02 18:48:05 GMT 2026"
+}
+```
+
+**Reaccionar a un hilo** — `POST /api/v1/forums/threads/1/reactions`
+
+Solicitud:
+
+```json
+{
+  "threadId": 1,
+  "commentId": null,
+  "userId": 2,
+  "emoji": "LIKE"
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 1,
+  "emoji": "LIKE",
+  "userId": 2,
+  "threadId": 1,
+  "commentId": null
+}
+```
+
+**Quitar la reacción de un hilo** — `DELETE /api/v1/forums/threads/1/reactions/1`
+
+Respuesta `200` sin contenido.
+
+**Reportar un hilo** — `POST /api/v1/forums/threads/1/reports`
+
+Solicitud:
+
+```json
+{
+  "reason": "Spam",
+  "userId": 2
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 1,
+  "reason": "Spam",
+  "threadId": 1,
+  "commentId": null,
+  "reporterId": 2,
+  "status": "PENDING",
+  "createdAt": "Wed Dec 02 18:48:05 GMT 2026"
+}
+```
+
+**Reaccionar a un comentario** — `POST /api/v1/forums/comments/1/reactions`
+
+Solicitud:
+
+```json
+{
+  "commentId": 1,
+  "userId": 1,
+  "emoji": "LOVE"
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 2,
+  "emoji": "LOVE",
+  "userId": 1,
+  "threadId": null,
+  "commentId": 1
+}
+```
+
+**Quitar la reacción de un comentario** — `DELETE /api/v1/forums/comments/1/reactions/2`
+
+Respuesta `200` sin contenido.
+
+**Reportar un comentario** — `POST /api/v1/forums/comments/1/reports`
+
+Solicitud:
+
+```json
+{
+  "reason": "Spam",
+  "userId": 1
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 2,
+  "reason": "Spam",
+  "threadId": null,
+  "commentId": 1,
+  "reporterId": 1,
+  "status": "PENDING",
+  "createdAt": "Wed Dec 02 18:48:05 GMT 2026"
+}
+```
+
+##### 5.3.3.5.2 connections-service
+
+*Swagger UI de connections-service*
+
+![Swagger UI de connections-service](assets/images/execution-evidence/sprint-3/00-swagger-connections.png)
+
+| Verbo | Sintaxis | Acción | Códigos documentados |
+| --- | --- | --- | --- |
+| `POST` | `/api/v1/connections/requests?requesterId=` | Solicitar una conexión | 201, 400, 403, 503 |
+| `GET` | `/api/v1/connections/requests/outgoing?userId=` | Obtener las solicitudes enviadas pendientes | 200, 403, 404 |
+| `GET` | `/api/v1/connections/requests/incoming?userId=` | Obtener las solicitudes recibidas pendientes | 200, 403, 404 |
+| `PUT` | `/api/v1/connections/requests/{requestId}/accept?userId=` | Aceptar una solicitud | 200, 400, 403 |
+| `DELETE` | `/api/v1/connections/requests/{requestId}/reject` | Rechazar una solicitud | 200, 400, 403 |
+| `GET` | `/api/v1/connections?userId=` | Obtener las conexiones de un usuario | 200, 403, 404 |
+| `GET` | `/api/v1/connections/check?userId1=&userId2=` | Comprobar si dos usuarios están conectados | 200, 403 |
+
+**Solicitar una conexión** — `POST /api/v1/connections/requests`
+
+Solicitud:
+
+```json
+{
+  "targetId": 2
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 1,
+  "requesterId": 1,
+  "targetId": 2,
+  "status": "PENDING",
+  "createdAt": "2026-12-02T18:48:06.103710711"
+}
+```
+
+**Obtener las solicitudes enviadas pendientes** — `GET /api/v1/connections/requests/outgoing?userId=1`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "requesterId": 1,
+    "targetId": 2,
+    "status": "PENDING",
+    "createdAt": "2026-12-02T18:48:06.103711"
+  }
+]
+```
+
+**Obtener las solicitudes recibidas pendientes** — `GET /api/v1/connections/requests/incoming?userId=2`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "requesterId": 1,
+    "targetId": 2,
+    "status": "PENDING",
+    "createdAt": "2026-12-02T18:48:06.103711"
+  }
+]
+```
+
+**Aceptar una solicitud** — `PUT /api/v1/connections/requests/1/accept`
+
+Respuesta `200`:
+
+```json
+{
+  "id": 1,
+  "connectedUserId": 1,
+  "connectedUsername": "ana48595",
+  "connectedUserImage": null,
+  "createdAt": "2026-12-02T18:48:06.402388349"
+}
+```
+
+**Rechazar una solicitud** — `DELETE /api/v1/connections/requests/2/reject`
+
+Respuesta `200` sin contenido.
+
+**Obtener las conexiones de un usuario** — `GET /api/v1/connections?userId=1`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "connectedUserId": 2,
+    "connectedUsername": "luis48595",
+    "connectedUserImage": null,
+    "createdAt": "2026-12-02T18:48:06.402388"
+  }
+]
+```
+
+**Comprobar si dos usuarios están conectados** — `GET /api/v1/connections/check?userId1=1&userId2=2`
+
+Respuesta `200`:
+
+```json
+true
+```
+
+##### 5.3.3.5.3 Observaciones y commits
+
+- Los ids de foro, hilo y comentario se toman de la ruta; los del cuerpo se ignoran.
+- `requesterId` y `userId` son opcionales al solicitar y aceptar una conexión. Los ids recibidos no se contrastan con el token.
+- Las consultas de listas responden 404 si no hay resultados, igual que en los Sprints anteriores.
+- `OpenApiIntegrationTest` verifica que todas las operaciones tengan descripción y la respuesta 403.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/communities-service` | `e405ef7` | refactor(communities): extract communities-service from the monolith | Move communities, forums and posts to their own module, database and gateway route. Notify after the post is stored and tolerate failures, take forum ids from the path, accept the report sent by the mobile app and answer 4xx to client errors. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/connections-service` | `33ae386` | refactor(connections): extract connections-service from the monolith | Move connections to its own module, database and gateway route. Split commands and queries, fix the outgoing requests query, default to the authenticated user and let only the target accept a request. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/connections-service` | `028738f` | docs(openapi): match the date format of comments and reports | Both resources serialize the date as text. | 02/12/2026 |
+
+#### 5.3.3.6 Software Deployment Evidence for Sprint Review
+
+El despliegue se realiza en Docker local con un contenedor por servicio. Ambos servicios nuevos tienen su propio Dockerfile y base de datos.
+
+| Contenedor | Puerto | Base de datos |
+| --- | --- | --- |
+| `gigmap-gateway` | 8080 | – |
+| `gigmap-monolith` | 8081 | `gigmap_monolith` |
+| `gigmap-analytics` | 8082 | `gigmap_analytics` |
+| `gigmap-notifications` | 8083 | `gigmap_notifications` |
+| `gigmap-iam` | 8084 | `gigmap_iam` |
+| `gigmap-concerts` | 8085 | `gigmap_concerts` |
+| `gigmap-communities` | 8086 | `gigmap_communities` |
+| `gigmap-connections` | 8087 | `gigmap_connections` |
+| `gigmap-postgres` | 5432 | PostgreSQL 16 con las siete bases |
+
+Pasos realizados:
+
+1. Construir las imágenes y levantar los contenedores en un volumen nuevo:
+
+   ```bash
+   docker compose -p gigmap-s3 up -d --build
+   ```
+
+2. Comprobar los nueve contenedores con `docker ps`.
+3. Comprobar que cada servicio publique su especificación en `/v3/api-docs` (200 en los puertos 8081 a 8087).
+4. Enviar las solicitudes al gateway en el puerto 8080.
+
+El volumen debe ser nuevo porque las bases se crean solo en la primera inicialización. La separación de datos se comprobó consultando las tablas:
+
+| Base | Tablas |
+| --- | --- |
+| `gigmap_communities` | `communities`, `community_members`, `posts`, `user_likes`, `threads`, `comments`, `reactions`, `reports` |
+| `gigmap_connections` | `connections`, `connection_requests` |
+| `gigmap_monolith` | `related_events`, `related_event_participants`, `venues` |
+
+Las rutas, los contenedores y las bases se agregaron en los commits de extracción:
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/communities-service` | `e405ef7` | refactor(communities): extract communities-service from the monolith | Move communities, forums and posts to their own module, database and gateway route. Notify after the post is stored and tolerate failures, take forum ids from the path, accept the report sent by the mobile app and answer 4xx to client errors. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/connections-service` | `33ae386` | refactor(connections): extract connections-service from the monolith | Move connections to its own module, database and gateway route. Split commands and queries, fix the outgoing requests query, default to the authenticated user and let only the target accept a request. | 02/12/2026 |
+
+> **Pendiente:** capturas de la construcción, de `docker ps` y de Docker Desktop.
+
+#### 5.3.3.7 Team Collaboration Insights during Sprint
+
+Con corte al 02/12/2026, el trabajo del Sprint está en ramas locales y aún no aparece en los Insights de GitHub.
+
+| Repositorio | Ramas | Commits |
+| --- | --- | --- |
+| `gigmap-backend` | `feature/communities-service`, `feature/connections-service` | 9 |
+| `report` | `feature/add-iteration-3` | 2 |
+| `gigmap-mobile` | – | 0 |
+| `gigmap-acceptance-tests` | – | 0 |
+
+El conteo no incluye los commits de esta sección. Hasta esta fecha, todos los commits pertenecen a una sola cuenta (`ariaalizz`). En `gigmap-backend`, `feature/communities-service` parte de `feature/openapi-error-responses` y `feature/connections-service` parte de `feature/communities-service`, por lo que deben integrarse en ese orden.
+
+> **Pendiente:** participación de los demás integrantes en la implementación, pull requests con su revisión y capturas de Insights (Contributors, Commits y Network).
+
+#### 5.3.3.8 Kanban Board
+
+| To-do | In-Process | To-Review | Done |
+| --- | --- | --- | --- |
+| T3-14, T3-15, T3-16 | – | – | T3-01, T3-02, T3-03, T3-04, T3-05, T3-06, T3-07, T3-08, T3-09, T3-10, T3-11, T3-12, T3-13 |
+
+De los 16 work-items, 13 están en *Done* y 3 en *To-do*. La tabla refleja el estado del código y debe trasladarse al tablero del equipo.
+
+> **Pendiente:** captura y URL pública del tablero del Sprint 3.
