@@ -204,6 +204,14 @@ URL de repositorio del reporte del proyecto: `https://github.com/fundamentos2026
       - [4.3.2.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces](#4325-instantiate-architectural-elements-allocate-responsibilities-and-define-interfaces)
       - [4.3.2.6. Sketch Views (C4 & UML) and Record Design Decisions](#4326-sketch-views-c4--uml-and-record-design-decisions)
       - [4.3.2.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)](#4327-analysis-of-current-design-and-review-iteration-goal-kanban-board)
+    - [4.3.3. Iteration 2: Identity and Concerts Extraction](#433-iteration-2-identity-and-concerts-extraction)
+      - [4.3.3.1. Architectural Design Backlog 3](#4331-architectural-design-backlog-3)
+      - [4.3.3.2. Establish Iteration Goal by Selecting Drivers](#4332-establish-iteration-goal-by-selecting-drivers)
+      - [4.3.3.3. Choose One or More Elements of the System to Refine](#4333-choose-one-or-more-elements-of-the-system-to-refine)
+      - [4.3.3.4. Choose One or More Design Concepts That Satisfy the Selected Drivers](#4334-choose-one-or-more-design-concepts-that-satisfy-the-selected-drivers)
+      - [4.3.3.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces](#4335-instantiate-architectural-elements-allocate-responsibilities-and-define-interfaces)
+      - [4.3.3.6. Sketch Views (C4 & UML) and Record Design Decisions](#4336-sketch-views-c4--uml-and-record-design-decisions)
+      - [4.3.3.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)](#4337-analysis-of-current-design-and-review-iteration-goal-kanban-board)
 - [Capítulo V: Product Implementation, Validation & Deployment](#capítulo-v-product-implementation-validation--deployment)
   - [5.1. Testing Suites & General Patterns](#51-testing-suites--general-patterns)
     - [5.1.1. Backend Application Core Testing Suite](#511-backend-application-core-testing-suite)
@@ -4602,6 +4610,228 @@ La iteración alcanza el objetivo de extracción: ambos contextos tienen módulo
 | Conectar la aplicación móvil al gateway | Por hacer | Configurar la URL del entorno local. |
 
 La Iteración 2 extraerá `iam-service` y `concerts-service`, y abordará primero la ruptura de las relaciones entre `User` y los demás contextos.
+
+### 4.3.3. Iteration 2: Identity and Concerts Extraction
+
+#### 4.3.3.1. Architectural Design Backlog 3
+
+Este backlog reúne los drivers de la segunda etapa de extracción y los pendientes de la Iteración 1 que afectan a identidad y conciertos.
+
+| ID | Driver o preocupación | Origen | Prioridad | Resultado esperado |
+| --- | --- | --- | --- | --- |
+| ADB-14 | Romper el ciclo entre `User` y los demás contextos | ADB-07 | Alta | Eliminar las relaciones JPA y las claves foráneas hacia usuarios. |
+| ADB-15 | Extraer identidad | ADB-01 | Alta | Desplegar `iam-service` con proceso y base propios. |
+| ADB-16 | Extraer conciertos | ADB-07 | Alta | Desplegar `concerts-service` con proceso y base propios. |
+| ADB-17 | Conservar el contrato público | ADB-09 | Alta | Mantener rutas y formato JSON de `/api/v1/**`. |
+| ADB-18 | Acotar los fallos remotos | 4.3.2.7 | Alta | Definir tiempos de espera y respuestas ante indisponibilidad. |
+| ADB-19 | Evitar consultas remotas repetidas | ADB-12 | Media | Componer listas con una sola consulta de usuarios. |
+| ADB-20 | Pruebas de comportamiento ejecutables | 4.3.2.7 | Media | Ejecutar los archivos `.feature` en la compilación. |
+| ADB-21 | Corregir la frecuencia de los recordatorios | 4.3.2.7 | Media | Evitar recordatorios repetidos al extraer conciertos. |
+
+#### 4.3.3.2. Establish Iteration Goal by Selecting Drivers
+
+El objetivo de la Iteración 2 es separar la identidad y los conciertos del monolito y eliminar la dependencia de datos hacia `User`, sin modificar el contrato que utiliza la aplicación móvil.
+
+Los drivers seleccionados son:
+
+- **Descomposición:** romper el ciclo y extraer ambos contextos (ADB-14, ADB-15 y ADB-16).
+- **Evolución de contratos:** mantener rutas y respuestas (ADB-17).
+- **Disponibilidad:** limitar el efecto de un servicio caído (ADB-18).
+- **Rendimiento:** limitar el número de llamadas entre servicios (ADB-19).
+- **Capacidad de prueba:** verificar los escenarios de negocio de forma automática (ADB-20).
+
+ADB-21 se atiende junto con la extracción de conciertos.
+
+#### 4.3.3.3. Choose One or More Elements of the System to Refine
+
+Los elementos a refinar son el **monolito**, el **gateway** y la librería **common**.
+
+| Elemento | Situación inicial | Resultado de la iteración |
+| --- | --- | --- |
+| Authentication | Contexto interno con relaciones JPA hacia communities y concerts. | `iam-service` con base `gigmap_iam`. |
+| Concerts | Contexto interno con clave foránea a `User`. | `concerts-service` con base `gigmap_concerts`. |
+| Communities, connections y relatedevents | Entidades asociadas a `User`; relatedevents también a `Concert` y `Venue`. | Entidades con ids y acceso mediante puertos; relatedevents tiene su propio `Venue`. |
+| `gateway` | Dirige identidad y conciertos al monolito. | Dirige `auth`, `users` y `artists` a `iam-service`, y `concerts` a `concerts-service`. |
+| `common` | Sin política de llamadas remotas. | Cliente REST con tiempos de espera y manejo de indisponibilidad. |
+
+#### 4.3.3.4. Choose One or More Design Concepts That Satisfy the Selected Drivers
+
+| Driver | Concepto de diseño | Justificación | Alternativa descartada |
+| --- | --- | --- | --- |
+| ADB-14 | Referencia por identidad entre agregados | Elimina las claves foráneas entre contextos. | Base compartida, que conserva el acoplamiento. |
+| ADB-15 | Strangler Fig con ruta en el gateway | Traslada el tráfico sin cambiar el cliente. | Versionar la API, que obliga a modificar la aplicación móvil. |
+| ADB-17 | Anti-Corruption Layer con `UsersContextFacade` | Conserva el formato de las respuestas y aísla el contrato remoto. | Réplica local de usuarios mediante eventos, que exige un broker. |
+| ADB-17 | Rol consultado en IAM | Los tokens emitidos siguen siendo válidos. | Rol dentro del JWT, desactualizado hasta que expire. |
+| ADB-18 | Timeout y degradación controlada | Las lecturas continúan sin datos de usuario y los comandos fallan de forma explícita. | Esperar indefinidamente o propagar un error 500. |
+| ADB-19 | Consulta por lote | Evita una llamada por cada elemento de una lista. | Consultar cada usuario por separado. |
+| ADB-20 | BDD con Cucumber | Ejecuta los mismos archivos que documentan el comportamiento. | Validación manual. |
+
+#### 4.3.3.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces
+
+| Elemento | Puerto | Responsabilidad | Interfaces |
+| --- | --- | --- | --- |
+| `iam-service` | 8084 | Registro, inicio de sesión, perfiles, seguimiento y estadísticas de artistas. | `/api/v1/auth`, `/api/v1/users`, `/api/v1/artists` |
+| Consulta por lote | 8084 | Entregar varios usuarios en una llamada. | `GET /api/v1/users?ids=1,2` |
+| `UsersContextFacade` | – | Puerto del monolito hacia identidad. | `findById`, `findByIds` |
+| `RestUsersContextFacadeAdapter` | – | Traducir el contrato REST de IAM. | Implementa `UsersContextFacade` |
+| `UserReference` | – | Representar un usuario sin compartir la entidad. | Mismos campos que `UserResource` |
+| `AnalyticsPort` y `RestAnalyticsAdapter` | – | Consultar analítica; pasan del monolito a `iam-service`. | `countEvents`, `findExternalLinkMetadata` |
+| `ServiceRestClientFactory` | – | Crear clientes con 2 s de conexión, 5 s de lectura y reenvío de `Authorization`. | Librería `common` |
+| `concerts-service` | 8085 | Conciertos, asistentes y recordatorios. | `/api/v1/concerts` |
+| `ConcertsContextFacade` y `RestConcertsContextFacadeAdapter` | – | Comprobar desde relatedevents que el concierto existe. | `existsById` |
+| `ConcertReminderScheduler` | – | Recordar los conciertos del día siguiente. | Ejecución por hora |
+
+Las tablas `community_members`, `user_likes` y `related_event_participants` permanecen en la base del monolito como colecciones de ids. La tabla `user_following_artists` pasa a `gigmap_iam`, y `concerts`, `platforms` y `concert_attendees` pasan a `gigmap_concerts`. Cada contexto conserva su propia tabla `venues`.
+
+#### 4.3.3.6. Sketch Views (C4 & UML) and Record Design Decisions
+
+**C4 - Container View (Iteración 2)**
+
+```mermaid
+flowchart TB
+  Client[Aplicación cliente]
+  Gateway[gateway :8080]
+  Monolith[monolith :8081]
+  Iam[iam-service :8084]
+  Concerts[concerts-service :8085]
+  Analytics[analytics-service :8082]
+  Notifications[notifications-service :8083]
+  DbM[(gigmap_monolith)]
+  DbI[(gigmap_iam)]
+  DbC[(gigmap_concerts)]
+  DbA[(gigmap_analytics)]
+  DbN[(gigmap_notifications)]
+
+  Client --> Gateway
+  Gateway --> Iam
+  Gateway --> Concerts
+  Gateway --> Monolith
+  Gateway --> Analytics
+  Gateway --> Notifications
+  Monolith -->|REST directo| Iam
+  Monolith -->|REST directo| Concerts
+  Concerts -->|REST directo| Iam
+  Concerts -->|REST directo| Notifications
+  Monolith -->|REST directo| Notifications
+  Iam -->|REST directo| Analytics
+  Monolith --> DbM
+  Iam --> DbI
+  Concerts --> DbC
+  Analytics --> DbA
+  Notifications --> DbN
+```
+
+**UML - Acceso a usuarios desde los demás contextos**
+
+```mermaid
+classDiagram
+  class UsersContextFacade {
+    <<interface>>
+    +findById(userId) Optional
+    +findByIds(userIds) Map
+  }
+  class UserReference {
+    <<record>>
+    +id
+    +username
+    +role
+    +hasArtistRole() boolean
+  }
+  UsersContextFacade <|.. RestUsersContextFacadeAdapter
+  UsersContextFacade ..> UserReference
+  RestUsersContextFacadeAdapter ..> ServiceRestClientFactory
+  ConcertCommandServiceImpl ..> UsersContextFacade
+  ConcertsController ..> UsersContextFacade
+  CommunityCommandServiceImpl ..> UsersContextFacade
+  ConnectionCommandServiceImpl ..> UsersContextFacade
+  RelatedEventCommandServiceImpl ..> UsersContextFacade
+  class ConcertsContextFacade {
+    <<interface>>
+    +existsById(concertId) boolean
+  }
+  ConcertsContextFacade <|.. RestConcertsContextFacadeAdapter
+  RelatedEventCommandServiceImpl ..> ConcertsContextFacade
+```
+
+**UML - Listar conciertos con los datos del artista**
+
+```mermaid
+sequenceDiagram
+  participant App as Aplicación cliente
+  participant Gateway as gateway
+  participant Concerts as concerts-service
+  participant Iam as iam-service
+
+  App->>Gateway: GET /api/v1/concerts
+  Gateway->>Concerts: Enruta y reenvía Authorization
+  Concerts->>Concerts: Valida JWT y obtiene conciertos
+  Concerts->>Iam: GET /api/v1/users con los ids de los artistas
+  alt IAM responde
+    Iam-->>Concerts: Usuarios
+    Concerts-->>Gateway: 200 OK con artistas
+  else IAM no disponible
+    Concerts-->>Gateway: 200 OK con artist nulo
+  end
+  Gateway-->>App: Respuesta
+```
+
+**Design Decisions**
+
+El detalle está en `docs/adr/0002-iam-service-extraction.md` y `docs/adr/0003-concerts-service-extraction.md` del repositorio `gigmap-backend`.
+
+| ID | Decisión | Driver | Consecuencia |
+| --- | --- | --- | --- |
+| ADR-12 | Sustituir las asociaciones con `User` por ids. | ADB-14 | Sin integridad referencial entre bases; pueden quedar ids huérfanos. |
+| ADR-13 | Acceder a usuarios mediante `UsersContextFacade`. | ADB-17 | El contrato público se conserva y se agrega una dependencia de red. |
+| ADR-14 | Degradar las lecturas y responder 503 en los comandos. | ADB-18 | El cliente debe admitir datos de usuario nulos. |
+| ADR-15 | Agregar la consulta por lote. | ADB-19 | Una llamada por lista. |
+| ADR-16 | No incluir el rol en el JWT. | ADB-17 | Validar el rol requiere consultar IAM. |
+| ADR-17 | Ejecutar los `.feature` con Cucumber. | ADB-20 | Los escenarios forman parte de la compilación. |
+| ADR-18 | Definir en cada consumidor sus propios puertos hacia otros servicios. | ADB-16 | Se repite código a cambio de evolucionar por separado. |
+| ADR-19 | Dar a relatedevents su propio `Venue` y validar el concierto por REST. | ADB-16 | Los datos de lugares se duplican y pueden divergir. |
+| ADR-20 | Enviar recordatorios cada hora sobre ventanas consecutivas. | ADB-21 | Sin repeticiones con una instancia; los envíos fallidos no se reintentan. |
+
+#### 4.3.3.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)
+
+La extracción de identidad y conciertos está implementada. La compilación completa finaliza con 130 pruebas sin fallos: 60 del monolito, 21 de `iam-service`, 43 de `concerts-service` y 6 de notifications. Entre ellas se ejecutan escenarios BDD de registro, inicio de sesión, creación de conciertos y asistencia.
+
+La solución se ejecutó con Docker Compose y se verificó a través del gateway:
+
+| Verificación | Resultado |
+| --- | --- |
+| Crear, consultar y actualizar conciertos, y confirmar o cancelar asistencia | Respuestas con el formato previo |
+| Crear un evento relacionado con un concierto existente | 201 |
+| Crear un evento relacionado con un concierto inexistente | 400 |
+| Crear un evento relacionado con `concerts-service` detenido | 503 |
+| Consultar eventos relacionados con `concerts-service` detenido | 200 |
+| Consultar conciertos con `iam-service` detenido | 200 con `artist` nulo (verificado antes de separar concerts y cubierto después con BDD) |
+| Unirse a una comunidad con `iam-service` detenido | 503 |
+
+Las capturas de la ejecución están pendientes.
+
+| Driver | Resultado | Evidencia o pendiente |
+| --- | --- | --- |
+| ADB-14 | Cumplido | Entidades con ids de usuario, commit `e03a8f4`. |
+| ADB-15 | Cumplido | `iam-service`, commits `e03a8f4` y `5b3b7eb`. |
+| ADB-16 | Cumplido | `concerts-service`, commits `f4802f5` y `8be96c3`. |
+| ADB-17 | Parcial | Rutas y formato conservados; falta probar la aplicación móvil contra el gateway. |
+| ADB-18 | Parcial | Resuelto hacia IAM, analytics y concerts, y en los recordatorios; los eventos de communities aún propagan el error de notifications. |
+| ADB-19 | Cumplido | `GET /api/v1/users?ids=`. |
+| ADB-20 | Parcial | Ejecutables en IAM y concerts, commits `208d6c8` y `d153211`; faltan los demás servicios. |
+| ADB-21 | Cumplido | Ejecución por hora sobre ventanas consecutivas, commit `f4802f5`. |
+
+| Pendiente | Estado | Próximo paso |
+| --- | --- | --- |
+| Aislar los fallos de notifications en communities | Por hacer | Resolver al extraer `communities-service`. |
+| Reintentar recordatorios y evitar duplicados con varias instancias | Por hacer | Registrar los envíos o incorporar mensajería. |
+| Eventos relacionados huérfanos al eliminar un concierto | Por hacer | Definir la política al extraer `relatedevents-service`. |
+| Proteger los endpoints internos | Por hacer | Definir autenticación entre servicios. |
+| Verificar datos nulos en la aplicación móvil | Por hacer | Probar conciertos, comentarios y conexiones con IAM detenido. |
+| Autorización por rol y propietario | Por hacer | Validar las operaciones sensibles de cada servicio. |
+| Solicitudes de conexión enviadas | Por hacer | `GET /api/v1/connections/requests/outgoing` usa la consulta de recibidas; corregir al extraer connections. |
+| Pruebas de analytics y gateway | Por hacer | Agregar pruebas unitarias y de integración. |
+
+La Iteración 3 extraerá `communities-service` y `connections-service`.
 
 # Capítulo V: Product Implementation, Validation & Deployment
 
