@@ -120,6 +120,44 @@ Lizarbe Alvarez, Ariana Nickole (u202311704)
   - 4.3.1.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces<br>
   - 4.3.1.6. Sketch Views (C4 & UML) and Record Design Decisions<br>
   - 4.3.1.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)<br><br>
+      </td>
+    </tr>
+    <tr>
+      <td>TP1</td>
+      <td>10/10/2026</td>
+      <td>
+        - Acosta Elera, Abraam Bernabe <br>
+        - Collantes Carrillo, Diego Mateo <br>
+        - Lizarbe Alvarez, Ariana Nickole <br>
+      </td>
+      <td>
+  <b>Secciones agregadas</b><br>
+  - 4.2. Architectural Drivers e Iteración 0 de ADD (4.3.1)<br>
+  - 5.1. Testing Suites & General Patterns<br>
+  - 5.2. Software Configuration Management<br>
+  - 5.3.1. Sprint 1<br>
+      </td>
+    </tr>
+    <tr>
+      <td>TF1</td>
+      <td>03/12/2026</td>
+      <td>
+        - Lizarbe Alvarez, Ariana Nickole <br>
+      </td>
+      <td>
+  <b>Secciones agregadas</b><br>
+  - 4.3.2 a 4.3.5. Iteraciones 1 a 4 de ADD<br>
+  - 5.1.4. Framework Pattern Driven Refactoring Report<br>
+  - 5.3.2 a 5.3.4. Sprints 2, 3 y 4<br>
+  - 5.4. Microservices Deployment<br>
+  - Conclusiones, Referencias Bibliográficas, Anexos y Links<br><br>
+  <b>Secciones corregidas por autocrítica</b><br>
+  - 4.1, 4.2 y 4.3.1: alineación con los siete microservicios y nuevos diagramas de clases, actividad y estado<br>
+  - 5.1.1 y 5.1.2: pruebas por microservicio y nombres de clases reales<br>
+  - 5.2: repositorios vigentes, ramas release y hotfix, versionado y despliegue con Docker Compose<br>
+  - 5.3.1: aclaración del alcance al 10/10/2026<br>
+  - Student Outcome: cambio de ABET 4 a ABET 7, conforme al enunciado<br>
+      </td>
     </tr>
   </tbody>
 </table>
@@ -279,54 +317,78 @@ URL de repositorio del reporte del proyecto: `https://github.com/fundamentos2026
   - [5.4. Microservices Deployment](#54-microservices-deployment)
     - [5.4.1. Cloud Architecture Diagrams](#541-cloud-architecture-diagrams)
     - [5.4.2. Cloud Architecture Deployment](#542-cloud-architecture-deployment)
+- [Conclusiones](#conclusiones)
+  - [Conclusiones y recomendaciones](#conclusiones-y-recomendaciones)
+  - [Video About-The-Team](#video-about-the-team)
+- [Referencias Bibliográficas](#referencias-bibliográficas)
+- [Anexos](#anexos)
+  - [Anexo A: Términos y Condiciones de Servicio](#anexo-a-términos-y-condiciones-de-servicio)
+  - [Anexo B: Informe de participación](#anexo-b-informe-de-participación)
+- [Links](#links)
 
 
 ## **Student Outcome**
 
-ABET – EAC - Student Outcome 4: <br>
-La capacidad de reconocer responsabilidades éticas y profesionales en situaciones de ingeniería y hacer juicios informados, considerando el impacto social, económico, cultural y tecnológico de GigMap.
+ABET – EAC - Student Outcome 7: Aprendizaje Continuo y Autónomo <br>
+Criterio: la capacidad de adquirir y aplicar nuevos conocimientos según sea necesario, utilizando estrategias de aprendizaje apropiadas.
+
+Las acciones se basan en el historial de los repositorios y en lo declarado en entregas anteriores.
 
 <table border="1">
   <thead>
     <tr>
       <th>Criterio específico</th>
-      <th>Acciones realizadas hasta la entrega parcial</th>
+      <th>Acciones realizadas</th>
       <th>Conclusiones</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>4.c.1 Reconoce responsabilidad ética y profesional en situaciones de ingeniería de software</td>
+      <td>Actualiza conceptos y conocimientos necesarios para su desarrollo profesional y en especial para su proyecto en soluciones de software.</td>
       <td>
         <strong>Acosta Elera, Abraam Bernabe</strong><br>
-        TB1: Participó en la consolidación del análisis de requisitos, la revisión de historias de usuario y la organización del informe.<br>
-        TP1: Colaboró en la revisión de criterios de aceptación y en la integración de evidencias de verificación del producto, procurando que los requisitos fueran trazables y comprensibles.<br><br>
+        TB1: Participó en la consolidación del análisis de requisitos y en la organización del informe.<br>
+        TP1: Redactó los drivers arquitectónicos (4.2) y una iteración de ADD con sus diagramas.<br>
+        TF1: Pendiente: lo completa el integrante.<br>
+        <br>
         <strong>Collantes Carrillo, Diego Mateo</strong><br>
-        TB1: Participó en el desarrollo del Capítulo IV y en la revisión de las historias de usuario, buscando que las decisiones arquitectónicas fueran claras y coherentes con las necesidades del producto.<br>
-        TP1: Colaboró en la revisión de la documentación técnica y en la consistencia entre requisitos, arquitectura y diseño.<br><br>
+        TB1: Participó en el desarrollo del Capítulo IV y en la revisión de las historias de usuario.<br>
+        TP1: Implementó la API con Spring Boot, la autenticación con JWT y la aplicación móvil con Jetpack Compose y MVVM.<br>
+        TF1: Extrajo analytics y notifications a microservicios e incorporó el gateway y Docker Compose.<br>
+        <br>
         <strong>Lizarbe Alvarez, Ariana Nickole</strong><br>
-        TB1: Participó en la mejora de las historias de usuario y en la revisión de la experiencia de los usuarios finales.<br>
-        TP1: Desarrolló escenarios BDD en Gherkin para apoyar la verificación de historias de usuario y promover criterios de aceptación claros.
+        TB1: Participó en la mejora de las historias de usuario y en la revisión de la experiencia de los usuarios.<br>
+        TP1: Incorporó al informe las secciones de implementación y pruebas.<br>
+        TF1: Aplicó Strangler Fig, Database per Service y Anti-Corruption Layer en la extracción de los cinco contextos restantes, y ejecutó escenarios con Cucumber.<br>
+        <br>
       </td>
       <td>
-        Hasta la entrega parcial, el equipo demostró responsabilidad profesional al organizar el trabajo, revisar los requisitos y relacionar las necesidades de fans y artistas con decisiones de diseño y verificación. La colaboración permitió mantener una base trazable para el desarrollo de GigMap.
+        <strong>TB1 y TP1:</strong> el equipo aplicó ADD, C4 y DDD para pasar de los requisitos a una arquitectura y a una primera versión funcional.<br><br>
+        <strong>TF1:</strong> la migración exigió aplicar patrones de descomposición, pruebas de comportamiento y contenedores. Cada decisión se registró con sus alternativas en los ADR y se comprobó con pruebas.
       </td>
     </tr>
     <tr>
-      <td>4.c.2 Emite juicios informados considerando el impacto de las soluciones de ingeniería de software en contextos globales, económicos, ambientales y sociales</td>
+      <td>Reconoce la necesidad del aprendizaje permanente para el desempeño profesional y el desarrollo de proyectos en soluciones de software.</td>
       <td>
         <strong>Acosta Elera, Abraam Bernabe</strong><br>
-        TB1: Analizó cómo GigMap puede mejorar el acceso a conciertos locales y la visibilidad de artistas emergentes.<br>
-        TP1: Participó en la revisión de las funcionalidades priorizadas considerando su valor para fans y artistas.<br><br>
+        TB1: Analizó cómo GigMap puede mejorar el acceso a conciertos locales.<br>
+        TP1: Participó en la revisión de las funcionalidades priorizadas.<br>
+        TF1: Pendiente: lo completa el integrante.<br>
+        <br>
         <strong>Collantes Carrillo, Diego Mateo</strong><br>
-        TB1: Evaluó el impacto social y cultural de centralizar el descubrimiento de música en vivo.<br>
-        TP1: Contribuyó a relacionar atributos como seguridad, rendimiento y disponibilidad con la experiencia de los usuarios.<br><br>
+        TB1: Evaluó el impacto de centralizar el descubrimiento de música en vivo.<br>
+        TP1: Incorporó pruebas unitarias, de integración y de interfaz.<br>
+        TF1: Registró en el ADR 0001 las decisiones de la primera extracción. Pendiente: lo completa el integrante.<br>
+        <br>
         <strong>Lizarbe Alvarez, Ariana Nickole</strong><br>
-        TB1: Aportó una perspectiva empática sobre las dificultades de fans y artistas para encontrar y difundir eventos.<br>
-        TP1: Analizó cómo las pruebas y criterios de aceptación ayudan a reducir errores que afectarían la confianza de los usuarios.
+        TB1: Aportó una perspectiva sobre las dificultades de fans y artistas.<br>
+        TP1: Analizó cómo las pruebas y los criterios de aceptación ayudan a reducir errores.<br>
+        TF1: Documentó las iteraciones de ADD y sus pendientes, y diseñó la arquitectura en AWS.<br>
+        <br>
       </td>
       <td>
-        El equipo emitió juicios informados al considerar que GigMap no solo debe funcionar técnicamente, sino también proteger los datos de ubicación, facilitar el acceso cultural y generar valor para artistas independientes y comunidades locales.
+        <strong>TB1 y TP1:</strong> la revisión de los requisitos y de las pruebas mostró la necesidad de contrastar el diseño con la implementación.<br><br>
+        <strong>TF1:</strong> cada iteración dejó pendientes explícitos, como la observabilidad, la mensajería y la autorización por rol, que orientan lo que el equipo debe seguir aprendiendo.
       </td>
     </tr>
   </tbody>
@@ -11101,7 +11163,7 @@ El volumen debe ser nuevo porque el anterior conserva claves foráneas hacia `us
 
 #### 5.3.2.7 Team Collaboration Insights during Sprint
 
-Con corte al 03/12/2026, el trabajo del Sprint está integrado en `develop` y aún no en `main`, por lo que no aparece en la vista Contributors de GitHub Insights.
+Con corte al 03/12/2026, el trabajo del Sprint está integrado en `develop` y `main`. El release 1.0.0 se publicó con los pull requests [gigmap-backend #8](https://github.com/fundamentos202620/gigmap-backend/pull/8) (merge commit `304dd6c`) y [gigmap-acceptance-tests #3](https://github.com/fundamentos202620/gigmap-acceptance-tests/pull/3) (`cb3e7c1`).
 
 | Repositorio | Ramas | Commits |
 | --- | --- | --- |
@@ -12279,7 +12341,7 @@ Las rutas, los contenedores y las bases se agregaron en los commits de extracci�
 
 #### 5.3.3.7 Team Collaboration Insights during Sprint
 
-Con corte al 03/12/2026, el trabajo del Sprint está integrado en `develop` y aún no en `main`, por lo que no aparece en la vista Contributors de GitHub Insights.
+Con corte al 03/12/2026, el trabajo del Sprint está integrado en `develop` y `main`. El release 1.0.0 se publicó con los pull requests [gigmap-backend #8](https://github.com/fundamentos202620/gigmap-backend/pull/8) (merge commit `304dd6c`) y [gigmap-acceptance-tests #3](https://github.com/fundamentos202620/gigmap-acceptance-tests/pull/3) (`cb3e7c1`).
 
 | Repositorio | Ramas | Commits |
 | --- | --- | --- |
@@ -13283,11 +13345,15 @@ El volumen debe ser nuevo porque las bases se crean solo en la primera inicializ
 | fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `9193938` | refactor(relatedevents): extract related events and retire the monolith | Move the last context to its own service and database, publish only declared gateway routes, add the list used by the mobile app and correct updates and participation. | 02/12/2026 |
 | fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `0b13d0b` | fix(gateway): answer 503 when a service cannot be reached | Replace the generic 500 response and verify it with a stopped service. | 02/12/2026 |
 
+**Release 1.0.0**
+
+El 03/12/2026 se publicó la versión [v1.0.0](https://github.com/fundamentos202620/gigmap-backend/releases/tag/v1.0.0) desde `release/1.0.0`. El commit `63f583d` (`chore(release): set version 1.0.0`) fijó la versión en los módulos y los Dockerfile. GitHub Actions finalizó correctamente y las imágenes se reconstruyeron en Docker local: se levantaron los nueve contenedores, el gateway respondió `UP` y los siete servicios publicaron su especificación OpenAPI.
+
 > **Pendiente:** capturas de la construcción, de `docker ps` y de Docker Desktop.
 
 #### 5.3.4.7 Team Collaboration Insights during Sprint
 
-Con corte al 03/12/2026, el trabajo del Sprint está integrado en `develop` y aún no en `main`, por lo que no aparece en la vista Contributors de GitHub Insights.
+Con corte al 03/12/2026, el trabajo del Sprint está integrado en `develop` y `main`. El release 1.0.0 se publicó con los pull requests [gigmap-backend #8](https://github.com/fundamentos202620/gigmap-backend/pull/8) (merge commit `304dd6c`) y [gigmap-acceptance-tests #3](https://github.com/fundamentos202620/gigmap-acceptance-tests/pull/3) (`cb3e7c1`).
 
 | Repositorio | Ramas | Commits |
 | --- | --- | --- |
@@ -13495,3 +13561,159 @@ Los siguientes pasos no se han ejecutado:
 Para revertir una versión, cada servicio de ECS vuelve a su definición de tarea anterior. Los cambios de base deben ser compatibles con la versión previa.
 
 > **Pendiente:** capturas de Docker Desktop, de `docker ps` y de la aplicación móvil conectada al gateway.
+
+# Conclusiones
+
+## Conclusiones y recomendaciones
+
+### Conclusiones
+
+1. **Migración completa.** El monolito se reemplazó por siete microservicios con proceso y base propios, sin cambiar las rutas públicas `/api/v1/**`. La versión 1.0.0 reúne el resultado.
+2. **Descomposición por etapas.** Comenzar por los contextos hoja y continuar con los más acoplados permitió verificar cada extracción antes de la siguiente.
+3. **Pruebas como condición de cambio.** Las 257 pruebas y los escenarios Cucumber en los siete servicios permitieron detectar diferencias entre el contrato y el comportamiento. La aplicación en contenedores reveló además el error 500 del gateway, corregido a 503.
+4. **Costo de la distribución.** Separar los contextos agrega latencia, fallos parciales y datos que pueden quedar desactualizados. El sistema se degrada en varios de estos casos, pero aún no reintenta ni usa mensajería asíncrona.
+5. **Arquitectura en la nube.** El diseño en AWS es compatible con las imágenes actuales, pero no se ha desplegado ni sometido a pruebas de carga. El despliegue realizado es local.
+
+### Contraste con Lean UX
+
+El proyecto no incluyó mediciones con usuarios sobre la versión implementada. Por ello, las hipótesis no se consideran confirmadas.
+
+| Hipótesis (1.2.3.3) | Resultado obtenido | Estado |
+| --- | --- | --- |
+| Interfaz intuitiva para usuarios con poca experiencia | Existe la aplicación Android; falta medir su facilidad de uso. | Sin validar |
+| Recomendaciones por intereses y proximidad | Hay catálogo, filtros por género y mapa; no se midió la personalización. | Parcial, sin validar |
+| Comunidad activa que fomente la confianza | Comunidades, foros, publicaciones y reportes implementados. | Implementada, sin validar |
+| Publicación de conciertos por artistas emergentes | Creación de conciertos y perfiles de artista implementados. | Implementada, sin validar |
+| Reseñas y comentarios que den retroalimentación | Hay comentarios en foros; no hay reseñas de conciertos. | Parcial |
+| Destacar a artistas emergentes junto a consolidados | No se implementó un mecanismo específico. | No implementada |
+
+El Problem Statement se respalda en las entrevistas del Capítulo II. El producto atiende el descubrimiento y la difusión de conciertos, pero el crecimiento de asistencia, usuarios activos e interacción, definidos como criterios de éxito, requiere datos de uso que aún no existen.
+
+### Recomendaciones
+
+1. Implementar la autorización por propietario y rol, y la autenticación entre servicios.
+2. Incorporar reintentos y mensajería para avisos, recordatorios y eliminación de datos relacionados.
+3. Probar la aplicación móvil contra el gateway y verificar los datos nulos.
+4. Completar US29 (aviso por comentarios) y la imagen del evento en US30.
+5. Reemplazar `ddl-auto=update` por migraciones versionadas y agregar comprobaciones de estado a cada servicio.
+6. Desplegar en AWS con el procedimiento de la sección 5.4.2 y ejecutar pruebas de carga.
+7. Validar las hipótesis con fans y artistas, y medir los criterios de éxito.
+8. Distribuir la implementación entre todos los integrantes y revisar los pull requests antes de integrarlos.
+
+## Video About-The-Team
+
+> **Pendiente:** resumen, pauta de secuencias con sus tiempos, cuadro representativo y URL de YouTube del video.
+
+# Referencias Bibliográficas
+
+Amazon Web Services. (s. f.). *AWS Fargate for Amazon ECS*. https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html
+
+Association for Computing Machinery. (2018). *ACM Code of Ethics and Professional Conduct*. https://www.acm.org/code-of-ethics
+
+Association for Computing Machinery & IEEE Computer Society. (1999). *Software Engineering Code of Ethics and Professional Practice*. https://ethics.acm.org/code-of-ethics/software-engineering-code/
+
+Brown, S. (s. f.). *The C4 model for visualising software architecture*. https://c4model.com/
+
+Cervantes, H., & Kazman, R. (2016). *Designing software architectures: A practical approach*. Addison-Wesley.
+
+Chartmetric. (2024). *2023 year in music report*. https://reports.chartmetric.com/2023/year-in-music/part-1
+
+Colegio de Ingenieros del Perú. (2018). *Código de ética del Colegio de Ingenieros del Perú*. https://ciplima.org.pe/wp-content/uploads/2019/05/C%C3%93DIGO-DE-%C3%89TICA-REVISI%C3%93N-2018.pdf
+
+Conventional Commits. (s. f.). *Conventional Commits 1.0.0*. https://www.conventionalcommits.org/en/v1.0.0/
+
+Cucumber. (s. f.). *Gherkin reference*. https://cucumber.io/docs/gherkin/reference
+
+Driessen, V. (2010, 5 de enero). *A successful Git branching model*. https://nvie.com/posts/a-successful-git-branching-model/
+
+Duche Pérez, A. B., & Andía Gonzales, B. G. (2019). Consumo cultural de estudiantes universitarios en Perú: Un estudio comparativo. *Revista de Ciencias Sociales*. https://www.redalyc.org/journal/280/28065583023/28065583023.pdf
+
+Evans, E. (2003). *Domain-driven design: Tackling complexity in the heart of software*. Addison-Wesley.
+
+Fowler, M. (2004, 29 de junio). *Strangler fig application*. https://martinfowler.com/bliki/StranglerFigApplication.html
+
+Gothelf, J., & Seiden, J. (2021). *Lean UX: Creating great products with agile teams* (3.ª ed.). O'Reilly Media.
+
+Kruchten, P. (1995). The 4+1 view model of architecture. *IEEE Software, 12*(6), 42–50. https://doi.org/10.1109/52.469759
+
+Ley N.° 29733, Ley de Protección de Datos Personales. (2011). Congreso de la República del Perú.
+
+Newman, S. (2019). *Monolith to microservices: Evolutionary patterns to transform your monolith*. O'Reilly Media.
+
+OpenAPI Initiative. (s. f.). *OpenAPI Specification*. https://spec.openapis.org/oas/latest.html
+
+Preston-Werner, T. (s. f.). *Semantic Versioning 2.0.0*. https://semver.org/
+
+Richardson, C. (2018). *Microservices patterns: With examples in Java*. Manning Publications.
+
+Spring. (s. f.). *Spring Cloud Gateway*. https://spring.io/projects/spring-cloud-gateway
+
+UNESCO. (2022). *Re|shaping policies for creativity: Addressing culture as a global public good*. https://unesdoc.unesco.org/ark:/48223/pf0000380474
+
+# Anexos
+
+<div style="page-break-before: always"></div>
+
+## Anexo A: Términos y Condiciones de Servicio
+
+Versión del 03/12/2026, para la versión académica de GigMap. Este texto debe recibir revisión legal antes de un uso comercial.
+
+**1. Objeto.** GigMap permite descubrir conciertos, participar en comunidades y difundir eventos. El producto es desarrollado por StayBits como proyecto académico de la Universidad Peruana de Ciencias Aplicadas y se ofrece sin costo ni garantía de disponibilidad continua. No es un servicio oficial de la universidad.
+
+**2. Aceptación.** Al registrarse, el usuario declara haber leído y aceptado estos términos. Quien no tenga capacidad legal para aceptarlos debe contar con la autorización de su madre, padre o tutor.
+
+**3. Cuenta.** El usuario debe entregar datos veraces, proteger su contraseña y comunicar cualquier uso no autorizado. No debe suplantar a otra persona, artista u organización.
+
+**4. Contenido y conducta.** El usuario conserva los derechos sobre lo que publica y autoriza a GigMap a mostrarlo en el servicio. No se permite contenido ilegal, discriminatorio, engañoso, violento o que vulnere derechos de terceros. Los usuarios pueden reportar contenido en los foros.
+
+**5. Conciertos y eventos.** Los organizadores son responsables de la exactitud de sus publicaciones. GigMap no vende entradas ni garantiza la realización de los eventos. Los usuarios deben verificar la información antes de asistir.
+
+**6. Datos personales.** GigMap trata los datos de la cuenta, del perfil, de la actividad y de los dispositivos registrados para prestar el servicio. La ubicación se usa para mostrar conciertos cercanos, con el permiso otorgado en el dispositivo. El tratamiento se orienta por la Ley N.° 29733. El usuario puede solicitar el acceso, la rectificación, la cancelación o la oposición al tratamiento de sus datos.
+
+**7. Seguridad y límites conocidos.** Las contraseñas se almacenan con hash y las operaciones protegidas exigen autenticación. El equipo declara que la versión académica aún no valida el propietario y el rol en todas las operaciones, por lo que no debe usarse con información sensible.
+
+**8. Servicios de terceros.** La aplicación puede usar mapas, notificaciones y almacenamiento de imágenes de terceros, que tienen sus propios términos.
+
+**9. Suspensión.** StayBits puede retirar contenido o suspender cuentas que incumplan estos términos, e informará el motivo cuando sea posible.
+
+**10. Responsabilidad.** En la medida permitida por la ley, StayBits no responde por interrupciones, por contenido de terceros ni por la cancelación de eventos.
+
+**11. Cambios y ley aplicable.** Los cambios se publicarán con su fecha. Se aplican las leyes del Perú.
+
+**12. Contacto.**
+
+> **Pendiente:** correo de contacto del equipo.
+
+**Compromiso ético y profesional**
+
+| Principio | Referencia | Aplicación en GigMap |
+| --- | --- | --- |
+| Interés público y evitar daños | ACM/IEEE-CS: Public; ACM | Uso de la ubicación limitado al servicio y reporte de contenido. |
+| Honestidad ante clientes y usuarios | ACM/IEEE-CS: Client and Employer; ACM; CIP | Los límites, pendientes y datos no medidos se declaran en el informe. |
+| Calidad del producto | ACM/IEEE-CS: Product | Pruebas por servicio, documentación OpenAPI y decisiones registradas. |
+| Juicio profesional | ACM/IEEE-CS: Judgment | Alternativas y consecuencias explicadas en los ADR. |
+| Privacidad | ACM; Ley N.° 29733 | Datos separados por servicio y secretos fuera de los repositorios. |
+| Trabajo en equipo | ACM/IEEE-CS: Colleagues; CIP | Autoría visible en GitHub y revisión pendiente declarada. |
+
+## Anexo B: Informe de participación
+
+El *Final Individual Member Performance Report* se entrega como documento aparte, elaborado por el coordinador del equipo.
+
+> **Pendiente:** documento de Word y PDF con las responsabilidades y calificaciones de cada integrante.
+
+# Links
+
+| Recurso | Enlace |
+| --- | --- |
+| Organización en GitHub | https://github.com/fundamentos202620 |
+| Web Services | https://github.com/fundamentos202620/gigmap-backend |
+| Release 1.0.0 de Web Services | https://github.com/fundamentos202620/gigmap-backend/releases/tag/v1.0.0 |
+| Aplicación móvil | https://github.com/fundamentos202620/gigmap-mobile |
+| Acceptance Tests | https://github.com/fundamentos202620/gigmap-acceptance-tests |
+| Release 1.0.0 de Acceptance Tests | https://github.com/fundamentos202620/gigmap-acceptance-tests/releases/tag/v1.0.0 |
+| Informe | https://github.com/fundamentos202620/report |
+| Documentación OpenAPI local | `http://localhost:<puerto>/swagger-ui.html`, puertos 8082 a 8088 |
+
+Los videos de las entrevistas están enlazados en la sección 2.2.2 y el tablero del Sprint 1, en la sección 5.3.1.
+
+> **Pendiente:** enlaces de los tableros de los Sprints 2, 3 y 4, de los videos de ejecución y del video About-The-Team.
