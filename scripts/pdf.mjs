@@ -30,7 +30,7 @@ const res = spawnSync(browser, [
   '--no-sandbox',
   '--no-pdf-header-footer',
   '--run-all-compositor-stages-before-draw',
-  '--virtual-time-budget=10000',
+  '--virtual-time-budget=60000',
   `--print-to-pdf=${pdf}`,
   url,
 ], { stdio: 'inherit' });

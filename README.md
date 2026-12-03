@@ -19,7 +19,7 @@ NRC: 9199
 <br><br>
 Docente: Daniel Enrique Mori Yzaguirre
 <br><br>
-<strong>Informe de TP1</strong>
+<strong>Informe de Trabajo Final</strong>
 <br><br>
 Startup: StayBits
 <br><br>
@@ -35,7 +35,7 @@ Lizarbe Alvarez, Ariana Nickole (u202311704)
 <br><br>
 <br>
 
-**Octubre, 2026**
+**Diciembre, 2026**
 
 </h3>
 </div>
@@ -120,6 +120,44 @@ Lizarbe Alvarez, Ariana Nickole (u202311704)
   - 4.3.1.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces<br>
   - 4.3.1.6. Sketch Views (C4 & UML) and Record Design Decisions<br>
   - 4.3.1.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)<br><br>
+      </td>
+    </tr>
+    <tr>
+      <td>TP1</td>
+      <td>10/10/2026</td>
+      <td>
+        - Acosta Elera, Abraam Bernabe <br>
+        - Collantes Carrillo, Diego Mateo <br>
+        - Lizarbe Alvarez, Ariana Nickole <br>
+      </td>
+      <td>
+  <b>Secciones agregadas</b><br>
+  - 4.2. Architectural Drivers e Iteración 0 de ADD (4.3.1)<br>
+  - 5.1. Testing Suites & General Patterns<br>
+  - 5.2. Software Configuration Management<br>
+  - 5.3.1. Sprint 1<br>
+      </td>
+    </tr>
+    <tr>
+      <td>TF1</td>
+      <td>03/12/2026</td>
+      <td>
+        - Lizarbe Alvarez, Ariana Nickole <br>
+      </td>
+      <td>
+  <b>Secciones agregadas</b><br>
+  - 4.3.2 a 4.3.5. Iteraciones 1 a 4 de ADD<br>
+  - 5.1.4. Framework Pattern Driven Refactoring Report<br>
+  - 5.3.2 a 5.3.4. Sprints 2, 3 y 4<br>
+  - 5.4. Microservices Deployment<br>
+  - Conclusiones, Referencias Bibliográficas, Anexos y Links<br><br>
+  <b>Secciones corregidas por autocrítica</b><br>
+  - 4.1, 4.2 y 4.3.1: alineación con los siete microservicios y nuevos diagramas de clases, actividad y estado<br>
+  - 5.1.1 y 5.1.2: pruebas por microservicio y nombres de clases reales<br>
+  - 5.2: repositorios vigentes, ramas release y hotfix, versionado y despliegue con Docker Compose<br>
+  - 5.3.1: aclaración del alcance al 10/10/2026<br>
+  - Student Outcome: cambio de ABET 4 a ABET 7, conforme al enunciado<br>
+      </td>
     </tr>
   </tbody>
 </table>
@@ -196,6 +234,38 @@ URL de repositorio del reporte del proyecto: `https://github.com/fundamentos2026
       - [4.3.1.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces](#4315-instantiate-architectural-elements-allocate-responsibilities-and-define-interfaces)
       - [4.3.1.6. Sketch Views (C4 & UML) and Record Design Decisions](#4316-sketch-views-c4--uml-and-record-design-decisions)
       - [4.3.1.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)](#4317-analysis-of-current-design-and-review-iteration-goal-kanban-board)
+    - [4.3.2. Iteration 1: Leaf Contexts Extraction and API Gateway](#432-iteration-1-leaf-contexts-extraction-and-api-gateway)
+      - [4.3.2.1. Architectural Design Backlog 2](#4321-architectural-design-backlog-2)
+      - [4.3.2.2. Establish Iteration Goal by Selecting Drivers](#4322-establish-iteration-goal-by-selecting-drivers)
+      - [4.3.2.3. Choose One or More Elements of the System to Refine](#4323-choose-one-or-more-elements-of-the-system-to-refine)
+      - [4.3.2.4. Choose One or More Design Concepts That Satisfy the Selected Drivers](#4324-choose-one-or-more-design-concepts-that-satisfy-the-selected-drivers)
+      - [4.3.2.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces](#4325-instantiate-architectural-elements-allocate-responsibilities-and-define-interfaces)
+      - [4.3.2.6. Sketch Views (C4 & UML) and Record Design Decisions](#4326-sketch-views-c4--uml-and-record-design-decisions)
+      - [4.3.2.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)](#4327-analysis-of-current-design-and-review-iteration-goal-kanban-board)
+    - [4.3.3. Iteration 2: Identity and Concerts Extraction](#433-iteration-2-identity-and-concerts-extraction)
+      - [4.3.3.1. Architectural Design Backlog 3](#4331-architectural-design-backlog-3)
+      - [4.3.3.2. Establish Iteration Goal by Selecting Drivers](#4332-establish-iteration-goal-by-selecting-drivers)
+      - [4.3.3.3. Choose One or More Elements of the System to Refine](#4333-choose-one-or-more-elements-of-the-system-to-refine)
+      - [4.3.3.4. Choose One or More Design Concepts That Satisfy the Selected Drivers](#4334-choose-one-or-more-design-concepts-that-satisfy-the-selected-drivers)
+      - [4.3.3.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces](#4335-instantiate-architectural-elements-allocate-responsibilities-and-define-interfaces)
+      - [4.3.3.6. Sketch Views (C4 & UML) and Record Design Decisions](#4336-sketch-views-c4--uml-and-record-design-decisions)
+      - [4.3.3.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)](#4337-analysis-of-current-design-and-review-iteration-goal-kanban-board)
+    - [4.3.4. Iteration 3: Communities and Connections Extraction](#434-iteration-3-communities-and-connections-extraction)
+      - [4.3.4.1. Architectural Design Backlog 4](#4341-architectural-design-backlog-4)
+      - [4.3.4.2. Establish Iteration Goal by Selecting Drivers](#4342-establish-iteration-goal-by-selecting-drivers)
+      - [4.3.4.3. Choose One or More Elements of the System to Refine](#4343-choose-one-or-more-elements-of-the-system-to-refine)
+      - [4.3.4.4. Choose One or More Design Concepts That Satisfy the Selected Drivers](#4344-choose-one-or-more-design-concepts-that-satisfy-the-selected-drivers)
+      - [4.3.4.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces](#4345-instantiate-architectural-elements-allocate-responsibilities-and-define-interfaces)
+      - [4.3.4.6. Sketch Views (C4 & UML) and Record Design Decisions](#4346-sketch-views-c4--uml-and-record-design-decisions)
+      - [4.3.4.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)](#4347-analysis-of-current-design-and-review-iteration-goal-kanban-board)
+    - [4.3.5. Iteration 4: Related Events Extraction and Monolith Retirement](#435-iteration-4-related-events-extraction-and-monolith-retirement)
+      - [4.3.5.1. Architectural Design Backlog 5](#4351-architectural-design-backlog-5)
+      - [4.3.5.2. Establish Iteration Goal by Selecting Drivers](#4352-establish-iteration-goal-by-selecting-drivers)
+      - [4.3.5.3. Choose One or More Elements of the System to Refine](#4353-choose-one-or-more-elements-of-the-system-to-refine)
+      - [4.3.5.4. Choose One or More Design Concepts That Satisfy the Selected Drivers](#4354-choose-one-or-more-design-concepts-that-satisfy-the-selected-drivers)
+      - [4.3.5.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces](#4355-instantiate-architectural-elements-allocate-responsibilities-and-define-interfaces)
+      - [4.3.5.6. Sketch Views (C4 & UML) and Record Design Decisions](#4356-sketch-views-c4--uml-and-record-design-decisions)
+      - [4.3.5.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)](#4357-analysis-of-current-design-and-review-iteration-goal-kanban-board)
 - [Capítulo V: Product Implementation, Validation & Deployment](#capítulo-v-product-implementation-validation--deployment)
   - [5.1. Testing Suites & General Patterns](#51-testing-suites--general-patterns)
     - [5.1.1. Backend Application Core Testing Suite](#511-backend-application-core-testing-suite)
@@ -217,54 +287,108 @@ URL de repositorio del reporte del proyecto: `https://github.com/fundamentos2026
       - [5.3.1.6. Software Deployment Evidence for Sprint Review](#5316-software-deployment-evidence-for-sprint-review)
       - [5.3.1.7. Team Collaboration Insights during Sprint](#5317-team-collaboration-insights-during-sprint)
       - [5.3.1.8. Kanban Board](#5318-kanban-board)
+    - [5.3.2. Sprint 2](#532-sprint-2)
+      - [5.3.2.1. Sprint Backlog 2](#5321-sprint-backlog-2)
+      - [5.3.2.2. Development Evidence for Sprint Review](#5322-development-evidence-for-sprint-review)
+      - [5.3.2.3. Testing Suite Evidence for Sprint Review](#5323-testing-suite-evidence-for-sprint-review)
+      - [5.3.2.4. Execution Evidence for Sprint Review](#5324-execution-evidence-for-sprint-review)
+      - [5.3.2.5. Microservices Documentation Evidence for Sprint Review](#5325-microservices-documentation-evidence-for-sprint-review)
+      - [5.3.2.6. Software Deployment Evidence for Sprint Review](#5326-software-deployment-evidence-for-sprint-review)
+      - [5.3.2.7. Team Collaboration Insights during Sprint](#5327-team-collaboration-insights-during-sprint)
+      - [5.3.2.8. Kanban Board](#5328-kanban-board)
+    - [5.3.3. Sprint 3](#533-sprint-3)
+      - [5.3.3.1. Sprint Backlog 3](#5331-sprint-backlog-3)
+      - [5.3.3.2. Development Evidence for Sprint Review](#5332-development-evidence-for-sprint-review)
+      - [5.3.3.3. Testing Suite Evidence for Sprint Review](#5333-testing-suite-evidence-for-sprint-review)
+      - [5.3.3.4. Execution Evidence for Sprint Review](#5334-execution-evidence-for-sprint-review)
+      - [5.3.3.5. Microservices Documentation Evidence for Sprint Review](#5335-microservices-documentation-evidence-for-sprint-review)
+      - [5.3.3.6. Software Deployment Evidence for Sprint Review](#5336-software-deployment-evidence-for-sprint-review)
+      - [5.3.3.7. Team Collaboration Insights during Sprint](#5337-team-collaboration-insights-during-sprint)
+      - [5.3.3.8. Kanban Board](#5338-kanban-board)
+    - [5.3.4. Sprint 4](#534-sprint-4)
+      - [5.3.4.1. Sprint Backlog 4](#5341-sprint-backlog-4)
+      - [5.3.4.2. Development Evidence for Sprint Review](#5342-development-evidence-for-sprint-review)
+      - [5.3.4.3. Testing Suite Evidence for Sprint Review](#5343-testing-suite-evidence-for-sprint-review)
+      - [5.3.4.4. Execution Evidence for Sprint Review](#5344-execution-evidence-for-sprint-review)
+      - [5.3.4.5. Microservices Documentation Evidence for Sprint Review](#5345-microservices-documentation-evidence-for-sprint-review)
+      - [5.3.4.6. Software Deployment Evidence for Sprint Review](#5346-software-deployment-evidence-for-sprint-review)
+      - [5.3.4.7. Team Collaboration Insights during Sprint](#5347-team-collaboration-insights-during-sprint)
+      - [5.3.4.8. Kanban Board](#5348-kanban-board)
+  - [5.4. Microservices Deployment](#54-microservices-deployment)
+    - [5.4.1. Cloud Architecture Diagrams](#541-cloud-architecture-diagrams)
+    - [5.4.2. Cloud Architecture Deployment](#542-cloud-architecture-deployment)
+- [Conclusiones](#conclusiones)
+  - [Conclusiones y recomendaciones](#conclusiones-y-recomendaciones)
+  - [Video About-The-Team](#video-about-the-team)
+- [Referencias Bibliográficas](#referencias-bibliográficas)
+- [Anexos](#anexos)
+  - [Anexo A: Términos y Condiciones de Servicio](#anexo-a-términos-y-condiciones-de-servicio)
+  - [Anexo B: Informe de participación](#anexo-b-informe-de-participación)
+- [Links](#links)
 
 
 ## **Student Outcome**
 
-ABET – EAC - Student Outcome 4: <br>
-La capacidad de reconocer responsabilidades éticas y profesionales en situaciones de ingeniería y hacer juicios informados, considerando el impacto social, económico, cultural y tecnológico de GigMap.
+ABET – EAC - Student Outcome 7: Aprendizaje Continuo y Autónomo <br>
+Criterio: la capacidad de adquirir y aplicar nuevos conocimientos según sea necesario, utilizando estrategias de aprendizaje apropiadas.
+
+Las acciones se basan en el historial de los repositorios y en lo declarado en entregas anteriores.
 
 <table border="1">
   <thead>
     <tr>
       <th>Criterio específico</th>
-      <th>Acciones realizadas hasta la entrega parcial</th>
+      <th>Acciones realizadas</th>
       <th>Conclusiones</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>4.c.1 Reconoce responsabilidad ética y profesional en situaciones de ingeniería de software</td>
+      <td>Actualiza conceptos y conocimientos necesarios para su desarrollo profesional y en especial para su proyecto en soluciones de software.</td>
       <td>
         <strong>Acosta Elera, Abraam Bernabe</strong><br>
-        TB1: Participó en la consolidación del análisis de requisitos, la revisión de historias de usuario y la organización del informe.<br>
-        TP1: Colaboró en la revisión de criterios de aceptación y en la integración de evidencias de verificación del producto, procurando que los requisitos fueran trazables y comprensibles.<br><br>
+        TB1: Participó en la consolidación del análisis de requisitos y en la organización del informe.<br>
+        TP1: Redactó los drivers arquitectónicos (4.2) y una iteración de ADD con sus diagramas.<br>
+        TF1: Pendiente: lo completa el integrante.<br>
+        <br>
         <strong>Collantes Carrillo, Diego Mateo</strong><br>
-        TB1: Participó en el desarrollo del Capítulo IV y en la revisión de las historias de usuario, buscando que las decisiones arquitectónicas fueran claras y coherentes con las necesidades del producto.<br>
-        TP1: Colaboró en la revisión de la documentación técnica y en la consistencia entre requisitos, arquitectura y diseño.<br><br>
+        TB1: Participó en el desarrollo del Capítulo IV y en la revisión de las historias de usuario.<br>
+        TP1: Implementó la API con Spring Boot, la autenticación con JWT y la aplicación móvil con Jetpack Compose y MVVM.<br>
+        TF1: Extrajo analytics y notifications a microservicios e incorporó el gateway y Docker Compose.<br>
+        <br>
         <strong>Lizarbe Alvarez, Ariana Nickole</strong><br>
-        TB1: Participó en la mejora de las historias de usuario y en la revisión de la experiencia de los usuarios finales.<br>
-        TP1: Desarrolló escenarios BDD en Gherkin para apoyar la verificación de historias de usuario y promover criterios de aceptación claros.
+        TB1: Participó en la mejora de las historias de usuario y en la revisión de la experiencia de los usuarios.<br>
+        TP1: Incorporó al informe las secciones de implementación y pruebas.<br>
+        TF1: Aplicó Strangler Fig, Database per Service y Anti-Corruption Layer en la extracción de los cinco contextos restantes, y ejecutó escenarios con Cucumber.<br>
+        <br>
       </td>
       <td>
-        Hasta la entrega parcial, el equipo demostró responsabilidad profesional al organizar el trabajo, revisar los requisitos y relacionar las necesidades de fans y artistas con decisiones de diseño y verificación. La colaboración permitió mantener una base trazable para el desarrollo de GigMap.
+        <strong>TB1 y TP1:</strong> el equipo aplicó ADD, C4 y DDD para pasar de los requisitos a una arquitectura y a una primera versión funcional.<br><br>
+        <strong>TF1:</strong> la migración exigió aplicar patrones de descomposición, pruebas de comportamiento y contenedores. Cada decisión se registró con sus alternativas en los ADR y se comprobó con pruebas.
       </td>
     </tr>
     <tr>
-      <td>4.c.2 Emite juicios informados considerando el impacto de las soluciones de ingeniería de software en contextos globales, económicos, ambientales y sociales</td>
+      <td>Reconoce la necesidad del aprendizaje permanente para el desempeño profesional y el desarrollo de proyectos en soluciones de software.</td>
       <td>
         <strong>Acosta Elera, Abraam Bernabe</strong><br>
-        TB1: Analizó cómo GigMap puede mejorar el acceso a conciertos locales y la visibilidad de artistas emergentes.<br>
-        TP1: Participó en la revisión de las funcionalidades priorizadas considerando su valor para fans y artistas.<br><br>
+        TB1: Analizó cómo GigMap puede mejorar el acceso a conciertos locales.<br>
+        TP1: Participó en la revisión de las funcionalidades priorizadas.<br>
+        TF1: Pendiente: lo completa el integrante.<br>
+        <br>
         <strong>Collantes Carrillo, Diego Mateo</strong><br>
-        TB1: Evaluó el impacto social y cultural de centralizar el descubrimiento de música en vivo.<br>
-        TP1: Contribuyó a relacionar atributos como seguridad, rendimiento y disponibilidad con la experiencia de los usuarios.<br><br>
+        TB1: Evaluó el impacto de centralizar el descubrimiento de música en vivo.<br>
+        TP1: Incorporó pruebas unitarias, de integración y de interfaz.<br>
+        TF1: Registró en el ADR 0001 las decisiones de la primera extracción. Pendiente: lo completa el integrante.<br>
+        <br>
         <strong>Lizarbe Alvarez, Ariana Nickole</strong><br>
-        TB1: Aportó una perspectiva empática sobre las dificultades de fans y artistas para encontrar y difundir eventos.<br>
-        TP1: Analizó cómo las pruebas y criterios de aceptación ayudan a reducir errores que afectarían la confianza de los usuarios.
+        TB1: Aportó una perspectiva sobre las dificultades de fans y artistas.<br>
+        TP1: Analizó cómo las pruebas y los criterios de aceptación ayudan a reducir errores.<br>
+        TF1: Documentó las iteraciones de ADD y sus pendientes, y diseñó la arquitectura en AWS.<br>
+        <br>
       </td>
       <td>
-        El equipo emitió juicios informados al considerar que GigMap no solo debe funcionar técnicamente, sino también proteger los datos de ubicación, facilitar el acceso cultural y generar valor para artistas independientes y comunidades locales.
+        <strong>TB1 y TP1:</strong> la revisión de los requisitos y de las pruebas mostró la necesidad de contrastar el diseño con la implementación.<br><br>
+        <strong>TF1:</strong> cada iteración dejó pendientes explícitos, como la observabilidad, la mensajería y la autorización por rol, que orientan lo que el equipo debe seguir aprendiendo.
       </td>
     </tr>
   </tbody>
@@ -3542,7 +3666,7 @@ El diseño de GigMap no solo responde a necesidades de negocio, sino que se fund
 
 **Software Design Principles (SOLID & Others)**
 
-- **Single Responsibility Principle (SRP):** Este principio fundamenta la elección de una Arquitectura de Microservicios. Cada servicio (Concerts, Communities, Users, Notifications) tiene una única razón para cambiar, evitando que la complejidad de un dominio afecte a los demás.
+- **Single Responsibility Principle (SRP):** Este principio fundamenta la elección de una Arquitectura de Microservicios. Cada servicio (IAM, Concerts, Communities, Connections, Related Events, Notifications y Analytics) tiene una única razón para cambiar, evitando que la complejidad de un dominio afecte a los demás.
 - **Dependency Inversion Principle (DIP):** Aplicado mediante el Repository Pattern, permitiendo que las capas de alto nivel (Dominio) no dependan de las de bajo nivel (Infraestructura/Base de Datos), facilitando la testabilidad y el mantenimiento.
 - **Separation of Concerns (SoC):** Se refleja en la adopción de la Layered Architecture dentro de cada microservicio, separando estrictamente la lógica de negocio de los contratos de API y el acceso a datos.
 - **Interface Segregation Principle (ISP):** Las APIs de cada microservicio están diseñadas para exponer solo lo necesario para sus consumidores específicos (Fans o Artistas), evitando dependencias innecesarias.
@@ -3558,7 +3682,7 @@ El diseño de GigMap no solo responde a necesidades de negocio, sino que se fund
 | --- | --- |
 | IDE | Visual Studio Code / IntelliJ IDEA |
 | Lenguaje / Framework Backend | Java / Spring Boot |
-| Framework Frontend | Angular |
+| Aplicación móvil | Kotlin / Jetpack Compose |
 | Base de Datos | PostgreSQL |
 | Testing | JUnit / Mockito |
 | CI / CD | GitHub Actions |
@@ -3576,9 +3700,12 @@ Para satisfacer los atributos de calidad definidos en el ADD, se han seleccionad
 
 **Architectural Patterns**
 
-- **API Gateway Pattern:** Punto de entrada único que centraliza la autenticación (JWT) e identificación de usuarios, además del enrutamiento, resolviendo la restricción de seguridad del sistema.
-- **Saga Pattern (Choreography-based):** Utilizado para gestionar la consistencia de datos en transacciones que cruzan múltiples microservicios (como el flujo de registro de asistencia y publicación de eventos) sin utilizar bloqueos de base de datos pesados.
-- **CQRS (Command Query Responsibility Segregation):** Aplicado parcialmente para separar las operaciones de actualización de datos (creación de conciertos o publicaciones) de las consultas de reportes complejos (listados de eventos o estadísticas de comunidad).
+- **API Gateway Pattern:** Punto de entrada único que enruta las solicitudes externas y reenvía la cabecera `Authorization`. La validación del JWT ocurre en cada microservicio.
+- **Strangler Fig Pattern:** Permite reemplazar el monolito por etapas: el gateway redirige cada grupo de rutas al microservicio extraído mientras el resto continúa en el monolito.
+- **Database per Service:** Cada microservicio es propietario de su base de datos y los demás acceden a esa información únicamente mediante su API.
+- **Anti-Corruption Layer:** Los puertos y adaptadores REST traducen los contratos de otros servicios para que sus modelos no ingresen al dominio propio.
+- **CQRS (Command Query Responsibility Segregation):** Aplicado a nivel de código mediante servicios de comandos y servicios de consultas, sobre la base de datos de cada microservicio.
+- **Saga Pattern (alternativa diferida):** No forma parte de la arquitectura inicial. Se reevaluará si un flujo requiere coordinar transacciones entre varios microservicios.
 
 ### 4.1.3. Context Diagram
 
@@ -3604,7 +3731,7 @@ flowchart LR
 
 ### 4.1.4. Approach driven ViewPoints Diagrams
 
-Los viewpoints seleccionados permiten observar la arquitectura desde tres perspectivas complementarias: estructura de contenedores, organización interna de un servicio y comportamiento de un flujo crítico.
+Los viewpoints seleccionados permiten observar la arquitectura desde perspectivas complementarias: estructura de contenedores, organización interna de un servicio, modelo de clases, actividades, estados y comportamiento de un flujo crítico.
 
 <p align="center">
   <img src="assets/images/architecture/viewpoints-diagram.svg" alt="GigMap architecture viewpoints" width="1000">
@@ -3612,34 +3739,56 @@ Los viewpoints seleccionados permiten observar la arquitectura desde tres perspe
 
 **C4 - Container Viewpoint**
 
-Este viewpoint muestra los contenedores principales de GigMap y sus relaciones. Todos los clientes ingresan mediante el API Gateway; los servicios internos administran sus responsabilidades y utilizan PostgreSQL mediante repositorios.
+Este viewpoint muestra los siete microservicios de la arquitectura objetivo de GigMap. Los clientes externos ingresan mediante el API Gateway; las llamadas entre servicios son directas y cada servicio es propietario de su base de datos.
 
 ```mermaid
 flowchart TB
-  Client[Aplicacion movil y landing page]
+  Client[Aplicación móvil Android]
   Gateway[API Gateway]
-  Identity[User and Identity Service]
-  Concert[Concert Service]
-  Attendance[Attendance Service]
-  Community[Community Service]
-  Notification[Notification Service]
-  Database[(PostgreSQL)]
-  Maps[Map Provider Adapter]
-  Push[Push Provider Adapter]
+  Iam[iam-service]
+  Concerts[concerts-service]
+  Communities[communities-service]
+  Connections[connections-service]
+  RelatedEvents[relatedevents-service]
+  Notifications[notifications-service]
+  Analytics[analytics-service]
+  subgraph PG[Servidor PostgreSQL]
+    DbI[(gigmap_iam)]
+    DbC[(gigmap_concerts)]
+    DbM[(gigmap_communities)]
+    DbX[(gigmap_connections)]
+    DbR[(gigmap_relatedevents)]
+    DbN[(gigmap_notifications)]
+    DbA[(gigmap_analytics)]
+  end
+  Maps[Proveedor de mapas]
+  Push[Firebase Cloud Messaging]
 
-  Client --> Gateway
-  Gateway --> Identity
-  Gateway --> Concert
-  Gateway --> Attendance
-  Gateway --> Community
-  Identity --> Database
-  Concert --> Database
-  Attendance --> Database
-  Community --> Database
-  Concert --> Maps
-  Attendance -.->|AttendanceConfirmed| Notification
-  Concert -.->|ConcertCreated| Notification
-  Notification --> Push
+  Client -->|REST| Gateway
+  Client -->|SDK| Maps
+  Gateway --> Iam
+  Gateway --> Concerts
+  Gateway --> Communities
+  Gateway --> Connections
+  Gateway --> RelatedEvents
+  Gateway --> Notifications
+  Gateway --> Analytics
+  Concerts --> Iam
+  Communities --> Iam
+  Connections --> Iam
+  RelatedEvents --> Iam
+  RelatedEvents --> Concerts
+  Concerts --> Notifications
+  Communities --> Notifications
+  Iam --> Analytics
+  Iam --> DbI
+  Concerts --> DbC
+  Communities --> DbM
+  Connections --> DbX
+  RelatedEvents --> DbR
+  Notifications --> DbN
+  Analytics --> DbA
+  Notifications --> Push
 ```
 
 **Layered Viewpoint - Concert Service**
@@ -3667,140 +3816,358 @@ flowchart LR
 ```mermaid
 sequenceDiagram
   actor Artist as Artista
-  participant App as Aplicacion
+  participant App as Aplicación móvil
   participant Gateway as API Gateway
-  participant Concert as Concert Service
-  participant DB as PostgreSQL
-  participant Notification as Notification Service
+  participant Concerts as concerts-service
+  participant Iam as iam-service
+  participant DB as gigmap_concerts
 
   Artist->>App: Completa formulario del concierto
   App->>Gateway: POST /api/v1/concerts
-  Gateway->>Gateway: Valida JWT y rol Artist
-  Gateway->>Concert: Envia CreateConcertDTO
-  Concert->>Concert: Valida reglas de dominio
-  Concert->>DB: Guarda concierto
-  DB-->>Concert: Concert creado
-  Concert-->>Notification: Publica ConcertCreated
-  Concert-->>Gateway: 201 Created
+  Gateway->>Concerts: Enruta y reenvía Authorization
+  Concerts->>Concerts: Valida JWT
+  Concerts->>Iam: Consulta usuario y rol
+  Iam-->>Concerts: Usuario con rol ARTIST
+  Concerts->>Concerts: Valida reglas de dominio
+  Concerts->>DB: Guarda concierto
+  DB-->>Concerts: Concierto creado
+  Concerts-->>Gateway: 201 Created
   Gateway-->>App: Respuesta con el concierto
   App-->>Artist: Muestra evento publicado
 ```
 
+**UML Class Viewpoint - Agregado Concert**
+
+El diagrama muestra el modelo objetivo del agregado en `concerts-service`. El artista y los asistentes se representan mediante identificadores, porque `User` pertenece a `iam-service`.
+
+```mermaid
+classDiagram
+  class Concert {
+    +Long id
+    +String title
+    +LocalDateTime datehour
+    +String description
+    +String imageUrl
+    +Long userId
+    +Set~Long~ attendeeIds
+  }
+  class Venue {
+    +Long id
+    +String name
+    +BigDecimal latitude
+    +BigDecimal longitude
+    +String address
+    +Integer capacity
+  }
+  class Platform {
+    +Long id
+    +String name
+    +String imageUrl
+  }
+  class ConcertStatus {
+    <<enumeration>>
+    BORRADOR
+    PUBLICADO
+    ENCURSO
+    FINALIZADO
+    CANCELADO
+  }
+  class Genre {
+    <<enumeration>>
+  }
+  Concert "0..*" --> "1" Venue
+  Concert "0..*" --> "0..1" Platform
+  Concert --> ConcertStatus
+  Concert --> Genre
+```
+
+**UML Activity Viewpoint - Confirmar asistencia**
+
+```mermaid
+flowchart TB
+  Start((Inicio)) --> Request[Solicitar asistencia]
+  Request --> Token{¿JWT válido?}
+  Token -->|No| Denied[Rechazar la solicitud]
+  Token -->|Sí| Concert{¿Existe el concierto?}
+  Concert -->|No| Error[Responder error]
+  Concert -->|Sí| User{¿Existe el usuario en iam-service?}
+  User -->|No| Error
+  User -->|Sí| Duplicate{¿Asistencia ya registrada?}
+  Duplicate -->|Sí| Conflict[Responder 409 Conflict]
+  Duplicate -->|No| Save[Guardar asistencia]
+  Save --> Response[Devolver concierto actualizado]
+  Denied --> End((Fin))
+  Error --> End
+  Conflict --> End
+  Response --> End
+```
+
+**UML State Viewpoint - ConnectionRequest**
+
+Una solicitud solo puede resolverse mientras está pendiente. Al aceptarla se crea la conexión entre ambos usuarios.
+
+```mermaid
+stateDiagram-v2
+  [*] --> PENDING: crear solicitud
+  PENDING --> ACCEPTED: aceptar y crear conexión
+  PENDING --> REJECTED: rechazar
+  ACCEPTED --> [*]
+  REJECTED --> [*]
+```
+
 ### 4.1.5. Relational/Non Relational Database Diagram
 
-En esta primera versión se selecciona un modelo relacional en PostgreSQL porque GigMap necesita mantener relaciones consistentes entre usuarios, artistas, conciertos, comunidades y asistencias. La base de datos se presenta como un modelo lógico común para documentar el dominio; en una implementación de microservicios, cada servicio deberá ser responsable de sus propias tablas y no acceder directamente a las tablas internas de otro servicio.
+Se selecciona un modelo relacional en PostgreSQL y se aplica el patrón Database per Service: un único servidor aloja siete bases de datos y cada microservicio accede solo a la suya. Los diagramas presentan el modelo objetivo; mientras dure la migración, los contextos aún no extraídos comparten la base `gigmap_monolith`.
 
 <p align="center">
   <img src="assets/images/architecture/database-diagram.svg" alt="GigMap relational database diagram" width="1000">
 </p>
 
+**`iam-service` – base `gigmap_iam`**
+
 ```mermaid
 erDiagram
-  USER ||--o| ARTIST_PROFILE : "has"
-  USER ||--o{ ATTENDANCE : "confirms"
-  CONCERT ||--o{ ATTENDANCE : "receives"
-  ARTIST_PROFILE ||--o{ CONCERT : "publishes"
-  USER ||--o{ COMMUNITY_MEMBERSHIP : "joins"
-  COMMUNITY ||--o{ COMMUNITY_MEMBERSHIP : "contains"
-  COMMUNITY ||--o{ POST : "has"
-  USER ||--o{ POST : "creates"
-  POST ||--o{ POST_REACTION : "receives"
-  USER ||--o{ POST_REACTION : "makes"
-  CONCERT ||--o{ RELATED_EVENT : "groups"
-  USER ||--o{ RELATED_EVENT : "creates"
-
-  USER {
-    uuid user_id PK
-    string email UK
-    string password_hash
-    string role
-    string display_name
-    string location_consent
-    datetime created_at
+  users ||--o{ user_following_artists : "follows"
+  users {
+    bigint id PK
+    varchar email UK
+    varchar username UK
+    varchar name
+    varchar password_hash
+    varchar role
+    varchar image_url
+    text description
+    varchar banner_url
+    varchar music_genre
+    varchar website
+    varchar spotify_url
+    varchar instagram_url
+    varchar youtube_url
+    timestamp created_at
+    timestamp updated_at
   }
-
-  ARTIST_PROFILE {
-    uuid artist_id PK
-    uuid user_id FK
-    string stage_name
-    string biography
-    string photo_url
+  user_following_artists {
+    bigint fan_id PK, FK
+    bigint artist_id PK, FK
   }
+```
 
-  CONCERT {
-    uuid concert_id PK
-    uuid artist_id FK
-    string title
-    string description
-    string genre
-    datetime start_at
-    string venue_name
+**`concerts-service` – base `gigmap_concerts`**
+
+```mermaid
+erDiagram
+  venues ||--o{ concerts : "hosts"
+  platforms |o--o{ concerts : "sells"
+  concerts ||--o{ concert_attendees : "receives"
+  concerts {
+    bigint id PK
+    varchar title
+    timestamp datehour
+    text description
+    varchar image_url
+    bigint venue_id FK
+    bigint platform_id FK
+    bigint user_id
+    varchar status
+    varchar genre
+    timestamp created_at
+    timestamp updated_at
+  }
+  venues {
+    bigint id PK
+    varchar name
     decimal latitude
     decimal longitude
-    string status
-    datetime created_at
+    varchar address
+    int capacity
+    timestamp created_at
+    timestamp updated_at
   }
-
-  ATTENDANCE {
-    uuid attendance_id PK
-    uuid user_id FK
-    uuid concert_id FK
-    string status
-    datetime confirmed_at
-    datetime cancelled_at
+  platforms {
+    bigint id PK
+    varchar name
+    varchar image_url
+    timestamp created_at
+    timestamp updated_at
   }
-
-  COMMUNITY {
-    uuid community_id PK
-    uuid owner_id FK
-    string name
-    string description
-    datetime created_at
+  concert_attendees {
+    bigint concert_id PK, FK
+    bigint user_id PK
   }
+```
 
-  COMMUNITY_MEMBERSHIP {
-    uuid membership_id PK
-    uuid user_id FK
-    uuid community_id FK
-    datetime joined_at
+**`communities-service` – base `gigmap_communities`**
+
+```mermaid
+erDiagram
+  communities ||--o{ community_members : "contains"
+  communities ||--o{ posts : "has"
+  posts ||--o{ post_likes : "receives"
+  communities ||--o{ threads : "has"
+  threads ||--o{ comments : "has"
+  communities {
+    bigint id PK
+    varchar name
+    varchar image_url
+    varchar description
+    varchar genre
+    timestamp created_at
+    timestamp updated_at
   }
-
-  POST {
-    uuid post_id PK
-    uuid community_id FK
-    uuid author_id FK
-    string content
-    string image_url
-    datetime created_at
+  community_members {
+    bigint community_id PK, FK
+    bigint user_id PK
   }
-
-  POST_REACTION {
-    uuid reaction_id PK
-    uuid post_id FK
-    uuid user_id FK
-    string reaction_type
-    datetime created_at
+  posts {
+    bigint id PK
+    varchar content
+    varchar image_url
+    bigint community_id FK
+    bigint user_id
+    timestamp created_at
+    timestamp updated_at
   }
+  post_likes {
+    bigint post_id PK, FK
+    bigint user_id PK
+  }
+  threads {
+    bigint id PK
+    varchar title
+    varchar content
+    varchar image_url
+    bigint community_id FK
+    bigint user_id
+    timestamp created_at
+    timestamp updated_at
+  }
+  comments {
+    bigint id PK
+    text content
+    bigint thread_id FK
+    bigint user_id
+    timestamp created_at
+    timestamp updated_at
+  }
+  reactions {
+    bigint id PK
+    varchar emoji
+    bigint user_id
+    bigint thread_id
+    bigint comment_id
+    timestamp created_at
+    timestamp updated_at
+  }
+  reports {
+    bigint id PK
+    text reason
+    varchar status
+    bigint reporter_id
+    bigint thread_id
+    bigint comment_id
+    timestamp created_at
+    timestamp updated_at
+  }
+```
 
-  RELATED_EVENT {
-    uuid related_event_id PK
-    uuid concert_id FK
-    uuid creator_id FK
-    string title
-    string location
-    datetime start_at
-    string status
+**`connections-service` – base `gigmap_connections`**
+
+```mermaid
+erDiagram
+  connections {
+    bigint id PK
+    bigint fan1_id
+    bigint fan2_id
+    timestamp created_at
+    timestamp updated_at
+  }
+  connection_requests {
+    bigint id PK
+    bigint requester_id
+    bigint target_id
+    varchar status
+    timestamp created_at
+    timestamp updated_at
+  }
+```
+
+**`relatedevents-service` – base `gigmap_relatedevents`**
+
+```mermaid
+erDiagram
+  related_events ||--o{ related_event_participants : "receives"
+  related_events {
+    bigint id PK
+    bigint concert_id
+    bigint venue_id
+    bigint organizer_id
+    varchar title
+    timestamp datehour
+    text description
+    varchar type
+    varchar status
+    timestamp created_at
+    timestamp updated_at
+  }
+  related_event_participants {
+    bigint related_event_id PK, FK
+    bigint user_id PK
+  }
+```
+
+**`notifications-service` – base `gigmap_notifications`**
+
+```mermaid
+erDiagram
+  notifications ||--o{ user_notifications : "delivers"
+  notifications {
+    bigint id PK
+    varchar title
+    varchar body
+    bigint concert_id
+    timestamp created_at
+    timestamp updated_at
+  }
+  user_notifications {
+    bigint id PK
+    bigint user_id
+    bigint notification_id FK
+    timestamp read_at
+    timestamp delivered_at
+    timestamp created_at
+    timestamp updated_at
+  }
+  device_tokens {
+    bigint id PK
+    bigint user_id
+    varchar token
+    timestamp created_at
+    timestamp updated_at
+  }
+```
+
+**`analytics-service` – base `gigmap_analytics`**
+
+```mermaid
+erDiagram
+  analytics_events {
+    bigint id PK
+    varchar event_type
+    bigint user_id
+    text metadata
+    timestamp created_at
+    timestamp updated_at
   }
 ```
 
 **Restricciones principales del modelo:**
 
-- `USER.email` debe ser único.
-- La combinación `ATTENDANCE.user_id` y `ATTENDANCE.concert_id` debe ser única para evitar asistencias duplicadas.
-- La combinación `COMMUNITY_MEMBERSHIP.user_id` y `COMMUNITY_MEMBERSHIP.community_id` debe ser única.
-- La combinación `POST_REACTION.post_id` y `POST_REACTION.user_id` debe ser única.
-- `CONCERT.artist_id`, `ATTENDANCE.user_id`, `ATTENDANCE.concert_id`, `POST.community_id` y `POST.author_id` deben tener claves foráneas válidas.
-- Las coordenadas de `CONCERT` solo deben almacenarse cuando el usuario u organizador haya proporcionado información de ubicación válida.
+- Solo existen claves foráneas entre tablas de una misma base. Las columnas que identifican recursos de otro servicio (por ejemplo, `concerts.user_id` o `related_events.concert_id`) almacenan el identificador sin clave foránea y se validan mediante la API del servicio propietario.
+- `users.email` y `users.username` deben ser únicos.
+- Las claves compuestas de `concert_attendees`, `community_members`, `post_likes`, `related_event_participants` y `user_following_artists` evitan registros duplicados.
+- Las reacciones son únicas por usuario, emoji y destino: (`user_id`, `thread_id`, `emoji`) y (`user_id`, `comment_id`, `emoji`).
+- Los «me gusta» de publicaciones pertenecen a `communities-service` (`post_likes`), no al usuario.
+- Los nombres de tablas y columnas del modelo objetivo están en inglés; el contrato JSON que consume la aplicación móvil se mantiene sin cambios.
 
 ### 4.1.6. Design Patterns
 
@@ -3808,13 +4175,13 @@ En esta sección se describen los patrones de diseño aplicados en el desarrollo
 
 **Repository Pattern:** Se aplica en todos los microservicios para desacoplar la lógica de dominio de la infraestructura de persistencia (PostgreSQL). Esto permite que las reglas de negocio de GigMap no dependan directamente de las consultas SQL, facilitando la realización de pruebas unitarias y permitiendo cambiar el motor de base de datos en el futuro sin afectar el núcleo del sistema.
 
-**Data Transfer Object (DTO):** Utilizado para el intercambio de información entre el API Gateway y los microservicios, así como entre las capas internas de cada servicio. El uso de DTOs asegura que solo se exponga la información necesaria hacia el cliente, protegiendo datos sensibles de los usuarios y optimizando el ancho de banda.
+**Data Transfer Object (DTO):** Utilizado para el intercambio de información entre los clientes y los microservicios, así como entre las capas internas de cada servicio. El uso de DTOs asegura que solo se exponga la información necesaria hacia el cliente, protegiendo datos sensibles de los usuarios y optimizando el ancho de banda.
 
-**Factory Pattern:** Implementado principalmente en el Notification Service y el Report Service. Permite crear diferentes tipos de notificaciones (Push, Email) o formatos de reporte (JSON, PDF) de manera dinámica según los parámetros de la solicitud, sin acoplar la lógica de creación con la de ejecución.
+**Assembler Pattern:** Se aplica en la capa de interfaces de cada microservicio. Los assemblers transforman los recursos REST en comandos y las entidades de dominio en recursos de respuesta, de modo que los controladores no acceden a los detalles de construcción de los objetos.
 
 **Dependency Injection (DI):** Fundamental para la arquitectura de GigMap. Se utiliza para gestionar las dependencias entre servicios, repositorios y controladores. Esto facilita la inversión de control, permitiendo que los componentes sean más modulares y fáciles de testear mediante el uso de mocks.
 
-**Adapter Pattern:** Se aplica en servicios de integración con APIs externas (por ejemplo, mapas o notificaciones). El adaptador traduce la interfaz de la API externa a una interfaz propia del sistema GigMap, actuando como una capa de protección (Anti-Corruption Layer) ante cambios en el servicio de terceros.
+**Adapter Pattern:** Se aplica en la comunicación con otros microservicios y con proveedores externos, como el de notificaciones push. El adaptador traduce la interfaz externa a una interfaz propia del sistema GigMap, actuando como una capa de protección (Anti-Corruption Layer) ante cambios en el otro servicio.
 
 ### 4.1.7. Tactics
 
@@ -3826,7 +4193,7 @@ Escenario: Cuando la cantidad de conciertos publicados, comunidades activas y us
 
 Tácticas:
 
-- Arquitectura basada en microservicios: Cada módulo del sistema (conciertos, comunidades, usuarios, notificaciones) opera de forma independiente, permitiendo escalar únicamente los componentes con mayor demanda sin afectar al resto.
+- Arquitectura basada en microservicios: Cada servicio (IAM, conciertos, comunidades, conexiones, eventos asociados, notificaciones y analítica) opera de forma independiente, permitiendo escalar únicamente los componentes con mayor demanda sin afectar al resto.
 - API Gateway como punto de entrada único: Centraliza el enrutamiento de solicitudes hacia los microservicios correspondientes, distribuyendo la carga de manera ordenada y permitiendo incorporar nuevos servicios sin modificar los existentes.
 - Base de datos relacional con modelo optimizado: El uso de PostgreSQL con relaciones bien definidas entre entidades permite manejar grandes volúmenes de registros sin comprometer la integridad ni el rendimiento de las consultas.
 
@@ -3836,9 +4203,9 @@ Escenario: Cuando un usuario intenta acceder a información o ejecutar operacion
 
 Tácticas:
 
-- Autenticación mediante JWT: Cada solicitud al sistema debe incluir un token válido que identifique al usuario y su rol antes de permitir cualquier operación.
-- Autorización por roles en cada endpoint: El API Gateway y cada microservicio validan que el rol del usuario coincida con los permisos requeridos para ejecutar la operación solicitada.
-- Cifrado de contraseñas y datos sensibles: Las contraseñas se almacenan cifradas y la información personal se protege tanto en tránsito como en reposo.
+- Autenticación mediante JWT: Cada solicitud al sistema protegida debe incluir un token válido que identifique al usuario antes de permitir la operación.
+- Autorización por roles: Cada microservicio valida que el rol del usuario coincida con los permisos requeridos para ejecutar la operación solicitada.
+- Cifrado de contraseñas y datos sensibles: Las contraseñas se almacenan mediante un hash seguro (BCrypt) y los recursos que las exponen se excluyen de las respuestas.
 - Aislamiento del servicio de autenticación: La lógica de registro e inicio de sesión se encapsula en un servicio dedicado que maneja validaciones y errores de forma controlada.
 
 **3. Disponibilidad**
@@ -3849,7 +4216,7 @@ Tácticas:
 
 - Separación de servicios independientes: Al estar cada módulo desacoplado, un fallo en el servicio de notificaciones o en la integración con servicios externos no afecta el funcionamiento de los módulos de conciertos o usuarios.
 - Manejo controlado de fallos externos: Ante la indisponibilidad de servicios de mapas o notificaciones push, el sistema responde con mensajes claros al usuario y permite que el resto de funcionalidades continúe operando con normalidad.
-- Despliegue en infraestructura cloud con contenedores: Los servicios están preparados para ejecutarse en entornos cloud con variables de entorno y configuración externa, facilitando la recuperación ante fallos y el reinicio automático de instancias.
+- Despliegue en contenedores: Los servicios se ejecutan localmente con Docker Compose, con configuración externa mediante variables de entorno y reinicio automático de los contenedores.
 
 **4. Rendimiento**
 
@@ -3857,8 +4224,8 @@ Escenario: Cuando varios usuarios realizan consultas simultáneas sobre conciert
 
 Tácticas:
 
-- Paginación de resultados: Las consultas de conciertos, publicaciones y listas de usuarios se devuelven en páginas para reducir el volumen de datos transferidos en cada solicitud.
-- Distribución de carga mediante API Gateway: Al centralizar el enrutamiento, el API Gateway permite distribuir las solicitudes entre los microservicios disponibles, evitando que un solo servicio concentre toda la carga.
+- Paginación de resultados (planificada): Las consultas de conciertos, publicaciones y listas de usuarios se devolverán en páginas para reducir el volumen de datos transferidos en cada solicitud.
+- Enrutamiento mediante API Gateway: Cada grupo de rutas se dirige al microservicio responsable, por lo que la carga de un contexto no se concentra en el mismo proceso que los demás.
 - Almacenamiento de imágenes en servicio externo: Las fotografías de eventos y perfiles se guardan en un servicio de almacenamiento separado, y la base de datos PostgreSQL solo conserva la URL correspondiente, reduciendo el peso de las consultas.
 
 **5. Usabilidad**
@@ -3877,9 +4244,9 @@ Escenario: Cuando un usuario confirma su asistencia a un concierto o publica un 
 
 Tácticas:
 
-- Estados de asistencia definidos y trazables: Cada confirmación pasa por estados claros (registrada, cancelada), con fecha, usuario responsable y referencia del evento, asegurando trazabilidad completa.
+- Asistencia única por usuario y concierto: La clave compuesta de `concert_attendees` impide registrar dos veces la misma asistencia y la cancelación elimina el registro.
 - Validación antes de confirmar operaciones: El servicio correspondiente verifica la existencia y disponibilidad del recurso antes de actualizar el estado, evitando registros incorrectos ante fallos en la comunicación con otros servicios.
-- Restricciones en base de datos: Se aplican constraints relacionales en PostgreSQL para evitar inconsistencias entre conciertos, asistencias y usuarios, garantizando coherencia en la información almacenada.
+- Restricciones en base de datos: Se aplican constraints relacionales en PostgreSQL dentro de cada base; las referencias a otros servicios se validan mediante su API.
 
 ## 4.2. Architectural Drivers
 
@@ -3887,7 +4254,7 @@ Tácticas:
 
 El propósito del diseño arquitectónico de GigMap es definir una estructura que permita conectar a fans de la música con conciertos y artistas emergentes de forma segura, rápida y confiable. La arquitectura debe soportar el descubrimiento de eventos mediante geolocalización, la publicación de conciertos por parte de artistas, la interacción en comunidades y el envío de notificaciones personalizadas.
 
-El diseño busca equilibrar las necesidades funcionales del producto con sus atributos de calidad. En particular, debe proteger los datos personales y de ubicación, mantener tiempos de respuesta adecuados, permitir el crecimiento progresivo de usuarios y eventos, y conservar la consistencia de operaciones como la confirmación de asistencia. El alcance de esta arquitectura comprende la aplicación cliente, el API Gateway, los servicios de usuarios, conciertos, comunidades y notificaciones, sus integraciones externas y la persistencia de datos.
+El diseño busca equilibrar las necesidades funcionales del producto con sus atributos de calidad. En particular, debe proteger los datos personales y de ubicación, mantener tiempos de respuesta adecuados, permitir el crecimiento progresivo de usuarios y eventos, y conservar la consistencia de operaciones como la confirmación de asistencia. El alcance de esta arquitectura comprende la aplicación cliente, el API Gateway, los servicios de identidad, conciertos, comunidades, conexiones, eventos asociados, notificaciones y analítica, sus integraciones externas y la persistencia de datos.
 
 ### 4.2.2. Primary Functionality (Primary User Stories)
 
@@ -3926,6 +4293,7 @@ El diseño arquitectónico está condicionado por las siguientes restricciones d
 - El backend se desarrollará con Java y Spring Boot.
 - La comunicación entre los clientes y el backend se realizará mediante una API REST versionada.
 - PostgreSQL será el sistema principal de persistencia relacional.
+- La solución se desplegará localmente mediante Docker Compose.
 - La solución debe incluir una aplicación móvil y una landing page como canales de interacción con el producto.
 - La autenticación debe utilizar contraseñas protegidas y tokens JWT para acceder a operaciones privadas.
 - La geolocalización y la visualización de mapas dependen de un proveedor externo y de los permisos del dispositivo.
@@ -3942,7 +4310,7 @@ Las siguientes preocupaciones arquitectónicas representan asuntos que deben res
 
 | Preocupación | Riesgo para GigMap | Aspecto que debe resolverse |
 | --- | --- | --- |
-| Límites de los servicios | Una separación incorrecta puede producir servicios muy acoplados o difíciles de mantener. | Definir responsabilidades y propiedad de datos para usuarios, conciertos, comunidades y notificaciones. |
+| Límites de los servicios | Una separación incorrecta puede producir servicios muy acoplados o difíciles de mantener. | Definir responsabilidades y propiedad de datos para identidad, conciertos, comunidades, conexiones, eventos asociados, notificaciones y analítica. |
 | Consistencia de asistencias | Una falla o reintento puede crear asistencias duplicadas. | Usar validaciones, restricciones únicas y una estrategia clara para operaciones repetidas. |
 | Seguridad por roles | Un fan podría ejecutar operaciones reservadas para artistas u organizadores. | Centralizar autenticación y aplicar autorización también dentro de cada servicio protegido. |
 | Privacidad de ubicación | La ubicación puede revelar información sensible sobre los usuarios. | Solicitar consentimiento, minimizar la retención y evitar exponer coordenadas innecesarias. |
@@ -3956,7 +4324,7 @@ Estas preocupaciones no son todavía soluciones definitivas. Funcionan como entr
 
 ## 4.3. ADD Iterations
 
-Las iteraciones ADD permiten transformar los drivers arquitectónicos en una solución progresivamente más detallada. Para esta entrega se desarrollará una única primera iteración.
+Las iteraciones ADD permiten transformar los drivers arquitectónicos en una solución progresivamente más detallada. La Iteración 0 define la arquitectura inicial y la descomposición objetivo; cada Sprint desarrolla después una iteración que refina una parte de ella (la Iteración N corresponde al Sprint N).
 
 ### 4.3.1. Iteration 0: Initial Architecture
 
@@ -3972,6 +4340,7 @@ El backlog arquitectónico reúne los aspectos que deben resolverse primero porq
 | ADB-04 | Rendimiento y escalabilidad | US01, US05, US06, US28 | Alta | Soportar consultas concurrentes mediante paginación, índices y escalamiento independiente. |
 | ADB-05 | Disponibilidad de integraciones externas | US05, US27, US28 | Media | Aislar fallos de mapas y notificaciones mediante adaptadores, timeouts y reintentos. |
 | ADB-06 | Evolución de contratos REST | TS-01, TS-04, TS-05, TS-22, TS-23 | Media | Mantener contratos versionados para que los clientes puedan evolucionar sin romperse. |
+| ADB-07 | Descomposición del monolito en microservicios | Transversal | Alta | Definir los límites, la propiedad de datos y el orden de extracción de cada bounded context. |
 
 #### 4.3.1.2. Establish Iteration Goal by Selecting Drivers
 
@@ -3984,40 +4353,42 @@ Para alcanzar este objetivo se seleccionan los siguientes drivers:
 - **Integridad:** impedir asistencias duplicadas y validar la existencia de los recursos antes de modificarlos.
 - **Escalabilidad:** permitir que el servicio de conciertos crezca sin escalar innecesariamente los servicios de usuarios o comunidades.
 - **Disponibilidad:** evitar que la caída de mapas o notificaciones inutilice la consulta principal de conciertos.
+- **Descomposición:** convertir cada bounded context en un microservicio con base de datos propia, sin interrumpir el contrato público que consume la aplicación móvil.
 
 El resultado de esta iteración será una vista inicial de componentes, responsabilidades, interfaces y relaciones entre los servicios principales. Las funcionalidades sociales y las notificaciones avanzadas se mantendrán como preocupaciones para iteraciones posteriores, aunque sus puntos de integración quedarán identificados.
 
 #### 4.3.1.3. Choose One or More Elements of the System to Refine
 
-El elemento seleccionado para refinar es la **plataforma GigMap**, representada inicialmente como un sistema único. Este elemento se descompone en los siguientes contenedores lógicos:
+El elemento seleccionado para refinar es la **plataforma GigMap**, cuyo backend parte de un monolito Spring Boot con siete bounded contexts. Se descompone por subdominio: cada bounded context corresponde a un microservicio.
 
-| Elemento a refinar | Responsabilidad inicial | Drivers atendidos |
-| --- | --- | --- |
-| Aplicación móvil/web | Presentar mapas, formularios, listados y detalles de conciertos. | Usabilidad, rendimiento y privacidad. |
-| API Gateway | Recibir solicitudes, validar tokens, aplicar límites y enrutar peticiones. | Seguridad, evolución de contratos y disponibilidad. |
-| User and Identity Service | Registrar usuarios, iniciar sesión y administrar roles y perfiles. | Seguridad e integridad. |
-| Concert Service | Crear, consultar, filtrar y actualizar conciertos. | Rendimiento, escalabilidad e integridad. |
-| Attendance Service | Registrar y cancelar asistencias de fans. | Integridad y consistencia. |
-| Community Service | Gestionar comunidades, membresías y publicaciones. | Evolución y mantenibilidad. |
-| Notification Service | Preparar y enviar recordatorios y alertas cercanas. | Disponibilidad y procesamiento asíncrono. |
-| PostgreSQL | Persistir usuarios, conciertos, asistencias y comunidades. | Integridad y trazabilidad. |
-| Map Provider | Proporcionar mapas y geocodificación. | Integración externa y disponibilidad. |
+| Elemento a refinar | Bounded context | Responsabilidad inicial | Drivers atendidos | Iteración de extracción |
+| --- | --- | --- | --- | --- |
+| Aplicación móvil | – | Presentar mapas, formularios, listados y detalles de conciertos. | Usabilidad, rendimiento y privacidad. | – |
+| `gateway` | – | Recibir y enrutar las solicitudes de clientes externos. | Evolución de contratos. | 1 |
+| `analytics-service` | Analytics | Registrar y consultar eventos de analítica. | Escalabilidad. | 1 |
+| `notifications-service` | Notifications | Gestionar device tokens y enviar notificaciones push. | Disponibilidad. | 1 |
+| `iam-service` | Authentication | Registrar usuarios, iniciar sesión, administrar perfiles, roles y seguimiento de artistas. | Seguridad e integridad. | 2 |
+| `concerts-service` | Concerts | Gestionar conciertos, recintos, plataformas, asistencias y recordatorios. | Rendimiento, escalabilidad e integridad. | 2 |
+| `communities-service` | Communities | Gestionar comunidades, publicaciones, foros y reacciones. | Escalabilidad y mantenibilidad. | 3 |
+| `connections-service` | Connections | Gestionar solicitudes y conexiones entre usuarios. | Mantenibilidad. | 3 |
+| `relatedevents-service` | Related Events | Gestionar eventos asociados a conciertos y sus participantes. | Mantenibilidad. | 4 |
 
-La selección de estos elementos permite refinar primero el flujo de mayor valor para GigMap sin intentar diseñar todos los detalles de la plataforma en una sola iteración.
+El orden responde a las dependencias: primero los contextos hoja, luego los más consultados por los demás (iam y concerts) y al final el más acoplado (related events). Al terminar la Iteración 4 se elimina el monolito. La asistencia no se separa en un servicio propio, porque comparte invariantes y ciclo de vida con el agregado `Concert`.
 
 #### 4.3.1.4. Choose One or More Design Concepts That Satisfy the Selected Drivers
 
 | Driver seleccionado | Concepto de diseño | Justificación |
 | --- | --- | --- |
-| Seguridad | API Gateway, JWT y autorización por roles | Centraliza la validación inicial y evita que las operaciones privadas se expongan sin identidad y permisos válidos. Cada servicio también valida las reglas de autorización que le corresponden. |
+| Seguridad | JWT validado en cada servicio y autorización por roles | El gateway reenvía la cabecera `Authorization` y cada servicio valida el token y sus reglas, de modo que sigue protegido aunque se alcance sin pasar por el gateway. |
 | Rendimiento | API REST versionada, paginación e índices geográficos | Reduce el volumen de datos por consulta y permite que la búsqueda de eventos cercanos utilice índices adecuados. |
 | Integridad | Repository Pattern, constraints únicas y validación de dominio | Mantiene las reglas de negocio separadas de PostgreSQL y evita más de una asistencia para el mismo usuario y concierto. |
-| Escalabilidad | Microservicios con responsabilidades delimitadas | Permite escalar Concert Service o Notification Service según su demanda sin replicar toda la plataforma. |
+| Escalabilidad | Microservicios con responsabilidades delimitadas | Permite escalar `concerts-service` o `notifications-service` según su demanda sin replicar toda la plataforma. |
 | Disponibilidad | Adapter Pattern, timeouts y reintentos controlados | Aísla la dependencia de proveedores externos y permite que las funciones principales continúen cuando una integración falla. |
 | Mantenibilidad | Arquitectura por capas y DTOs | Separa API, aplicación, dominio e infraestructura, y evita exponer directamente las entidades internas. |
-| Comunicación eventual | Eventos internos para notificaciones | La confirmación de asistencia no debe esperar a que termine el envío de una notificación; esta puede procesarse de forma asíncrona. |
+| Comunicación entre servicios | REST directo mediante puertos y adaptadores (Anti-Corruption Layer) | Evita introducir un broker antes de necesitarlo; el dominio depende de un puerto y no de la tecnología de comunicación. |
+| Descomposición | Strangler Fig, descomposición por subdominio y Database per Service | Permite extraer los contextos por etapas detrás del gateway, sin cambiar el contrato público ni compartir tablas. |
 
-En esta primera iteración no se aplicará CQRS ni Saga a todos los flujos. Se mantienen como alternativas para escenarios que realmente requieran separación de lecturas y escrituras o coordinación entre varios servicios. Esto evita agregar complejidad antes de validar la necesidad.
+CQRS se aplica en el código separando servicios de comandos y de consultas, sobre la misma base de datos de cada servicio. Saga y la mensajería asíncrona se mantienen como alternativas para escenarios que realmente requieran coordinación entre varios servicios.
 
 #### 4.3.1.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces
 
@@ -4025,21 +4396,22 @@ La siguiente asignación convierte los conceptos de diseño en elementos concret
 
 | Elemento | Responsabilidades | Interfaces principales |
 | --- | --- | --- |
-| Aplicación móvil/web | Gestionar interacción, permisos de ubicación, navegación y presentación de respuestas. | HTTPS con `/api/v1/auth`, `/api/v1/concerts` y `/api/v1/attendances`. |
-| API Gateway | Validar JWT, aplicar autorización inicial, enrutar solicitudes y uniformizar errores. | API pública REST `/api/v1/*`. |
-| User and Identity Service | Registrar usuarios, autenticar credenciales, emitir JWT y administrar perfiles. | `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `GET/PUT /api/v1/users/{userId}`. |
-| Concert Service | Crear, listar, filtrar, consultar, actualizar y eliminar conciertos autorizados. | `GET/POST /api/v1/concerts`, `GET/PUT/DELETE /api/v1/concerts/{concertId}`. |
-| Attendance Service | Confirmar o cancelar la asistencia y evitar duplicados. | `POST/DELETE /api/v1/concerts/{concertId}/attendees`. |
-| Community Service | Crear comunidades, administrar membresías y gestionar publicaciones. | `/api/v1/communities` y `/api/v1/posts`. |
-| Notification Service | Consumir eventos internos, crear recordatorios y entregar notificaciones. | Consumidor de eventos `ConcertCreated` y `AttendanceConfirmed`; adaptador de proveedor push. |
-| PostgreSQL | Persistir datos con claves foráneas, índices y restricciones únicas. | Repositorios internos de cada servicio; no se expone directamente a los clientes. |
-| Map Provider Adapter | Traducir la API externa de mapas a una interfaz propia de GigMap. | `getNearbyEvents(latitude, longitude, radius)` y `geocode(address)`. |
+| Aplicación móvil | Gestionar interacción, permisos de ubicación, navegación y presentación de respuestas. | REST con el gateway bajo `/api/v1/*`; SDK del proveedor de mapas. |
+| `gateway` | Enrutar las solicitudes externas y reenviar la cabecera `Authorization`. | API pública REST `/api/v1/*`. |
+| `iam-service` | Registrar usuarios, autenticar credenciales, emitir JWT, administrar perfiles y seguimiento de artistas. | `/api/v1/auth`, `/api/v1/users`, `/api/v1/artists`. |
+| `concerts-service` | Crear, listar, filtrar, actualizar y eliminar conciertos; registrar y cancelar asistencias. | `/api/v1/concerts`, `POST/DELETE /api/v1/concerts/attendees`. |
+| `communities-service` | Administrar comunidades, membresías, publicaciones, foros, comentarios y reacciones. | `/api/v1/communities`, `/api/v1/posts`, `/api/v1/forums`. |
+| `connections-service` | Enviar, aceptar y rechazar solicitudes de conexión. | `/api/v1/connections`. |
+| `relatedevents-service` | Crear eventos asociados y administrar sus participantes. | `/api/v1/related-events`. |
+| `notifications-service` | Registrar device tokens y entregar notificaciones push. | `/api/v1/notifications`, `/api/v1/device_tokens`; API interna `/api/v1/internal/notifications`. |
+| `analytics-service` | Registrar y contabilizar eventos de analítica. | `/api/v1/analytics`. |
+| PostgreSQL | Persistir los datos en una base de datos por servicio. | Repositorios internos de cada servicio; no se expone a los clientes. |
 
-Las interfaces REST deben intercambiar DTOs, utilizar códigos HTTP consistentes y transportar el identificador del usuario autenticado a partir del JWT. Las entidades de dominio y las credenciales no se exponen directamente. Para la asistencia, la combinación `userId` y `concertId` deberá ser única en la persistencia.
+Las interfaces REST deben intercambiar DTOs, utilizar códigos HTTP consistentes y transportar el identificador del usuario autenticado a partir del JWT. Las entidades de dominio y las credenciales no se exponen directamente. Entre servicios solo se comparten identificadores: no existen claves foráneas ni tablas compartidas. Para la asistencia, la combinación `userId` y `concertId` deberá ser única en la persistencia.
 
 #### 4.3.1.6. Sketch Views (C4 & UML) and Record Design Decisions
 
-Los siguientes diagramas están escritos en Mermaid para que puedan visualizarse en GitHub y en editores compatibles. Representan las vistas iniciales de contexto, contenedores y un flujo UML de confirmación de asistencia.
+Los siguientes diagramas muestran la arquitectura objetivo y están escritos en Mermaid para que puedan visualizarse en GitHub y en editores compatibles. Representan las vistas iniciales de contexto, contenedores y un flujo UML de confirmación de asistencia.
 
 **C4 - Context View**
 
@@ -4060,30 +4432,52 @@ flowchart LR
 **C4 - Container View**
 
 ```mermaid
-flowchart LR
-  Client[Aplicacion movil/web]
+flowchart TB
+  Client[Aplicación móvil Android]
   Gateway[API Gateway]
-  Identity[User and Identity Service]
-  Concerts[Concert Service]
-  Attendance[Attendance Service]
-  Communities[Community Service]
-  Notifications[Notification Service]
-  Database[(PostgreSQL)]
-  Maps[Map Provider Adapter]
-  Push[Push Provider]
+  Iam[iam-service]
+  Concerts[concerts-service]
+  Communities[communities-service]
+  Connections[connections-service]
+  RelatedEvents[relatedevents-service]
+  Notifications[notifications-service]
+  Analytics[analytics-service]
+  subgraph PG[Servidor PostgreSQL]
+    DbI[(gigmap_iam)]
+    DbC[(gigmap_concerts)]
+    DbM[(gigmap_communities)]
+    DbX[(gigmap_connections)]
+    DbR[(gigmap_relatedevents)]
+    DbN[(gigmap_notifications)]
+    DbA[(gigmap_analytics)]
+  end
+  Maps[Proveedor de mapas]
+  Push[Firebase Cloud Messaging]
 
-  Client --> Gateway
-  Gateway --> Identity
+  Client -->|REST| Gateway
+  Client -->|SDK| Maps
+  Gateway --> Iam
   Gateway --> Concerts
-  Gateway --> Attendance
   Gateway --> Communities
-  Identity --> Database
-  Concerts --> Database
-  Attendance --> Database
-  Communities --> Database
-  Concerts --> Maps
-  Attendance -.->|AttendanceConfirmed| Notifications
-  Concerts -.->|ConcertCreated| Notifications
+  Gateway --> Connections
+  Gateway --> RelatedEvents
+  Gateway --> Notifications
+  Gateway --> Analytics
+  Concerts --> Iam
+  Communities --> Iam
+  Connections --> Iam
+  RelatedEvents --> Iam
+  RelatedEvents --> Concerts
+  Concerts --> Notifications
+  Communities --> Notifications
+  Iam --> Analytics
+  Iam --> DbI
+  Concerts --> DbC
+  Communities --> DbM
+  Connections --> DbX
+  RelatedEvents --> DbR
+  Notifications --> DbN
+  Analytics --> DbA
   Notifications --> Push
 ```
 
@@ -4092,25 +4486,23 @@ flowchart LR
 ```mermaid
 sequenceDiagram
   actor Fan
-  participant App as Aplicacion movil
+  participant App as Aplicación móvil
   participant Gateway as API Gateway
-  participant Attendance as Attendance Service
-  participant Concert as Concert Service
-  participant DB as PostgreSQL
-  participant Notify as Notification Service
+  participant Concerts as concerts-service
+  participant Iam as iam-service
+  participant DB as gigmap_concerts
 
   Fan->>App: Presiona Confirmar asistencia
-  App->>Gateway: POST /api/v1/concerts/{id}/attendees
-  Gateway->>Gateway: Valida JWT y rol Fan
-  Gateway->>Attendance: Solicita registro de asistencia
-  Attendance->>Concert: Verifica existencia y estado del concierto
-  Concert-->>Attendance: Concierto valido
-  Attendance->>DB: Inserta asistencia unica
-  DB-->>Attendance: Registro confirmado
-  Attendance-->>Gateway: 201 Created
-  Attendance-->>Notify: Publica AttendanceConfirmed
-  Gateway-->>App: Confirmacion de asistencia
-  App-->>Fan: Actualiza estado del boton
+  App->>Gateway: POST /api/v1/concerts/attendees
+  Gateway->>Concerts: Enruta y reenvía Authorization
+  Concerts->>Concerts: Valida JWT y existencia del concierto
+  Concerts->>Iam: Verifica que el usuario exista
+  Iam-->>Concerts: Usuario válido
+  Concerts->>DB: Guarda asistencia única
+  DB-->>Concerts: Registro confirmado
+  Concerts-->>Gateway: Concierto actualizado
+  Gateway-->>App: Confirmación de asistencia
+  App-->>Fan: Actualiza estado del botón
 ```
 
 **Design Decisions**
@@ -4118,23 +4510,903 @@ sequenceDiagram
 | ID | Decisión | Driver atendido | Consecuencia |
 | --- | --- | --- | --- |
 | ADR-01 | Usar API Gateway como entrada única para los clientes. | Seguridad y evolución de contratos. | Simplifica el acceso externo, pero introduce un componente crítico que debe monitorearse. |
-| ADR-02 | Separar Concert Service y Attendance Service. | Escalabilidad e integridad. | Permite evolucionar ambos dominios, pero exige contratos claros entre servicios. |
-| ADR-03 | Mantener PostgreSQL como persistencia principal en esta iteración. | Integridad y restricciones del proyecto. | Facilita relaciones y constraints; una futura separación de bases requerirá resolver consistencia distribuida. |
-| ADR-04 | Procesar notificaciones mediante eventos internos. | Disponibilidad y rendimiento. | La confirmación no queda bloqueada por el proveedor push, pero se requieren reintentos y monitoreo. |
+| ADR-02 | Asignar un microservicio por bounded context y mantener la asistencia dentro de `concerts-service`. | Descomposición e integridad. | Los límites siguen al dominio y la asistencia conserva sus invariantes, pero ambas capacidades escalan juntas. |
+| ADR-03 | Usar una base de datos por servicio en un único servidor PostgreSQL. | Integridad y descomposición. | Cada servicio es dueño de sus datos; se renuncia a las claves foráneas entre contextos y a las transacciones distribuidas. |
+| ADR-04 | Comunicar los servicios por REST directo y diferir el broker de mensajes. | Mantenibilidad y rendimiento. | Reduce la infraestructura inicial, pero acopla temporalmente a los servicios y exige timeouts y manejo de fallos. |
+| ADR-05 | Validar el JWT en cada servicio. | Seguridad. | Ningún servicio depende del gateway para protegerse, pero todos comparten la configuración del secreto. |
+| ADR-06 | Desplegar la solución completa localmente con Docker Compose. | Restricción del proyecto. | El entorno es reproducible con un solo comando, sin la elasticidad de un proveedor cloud. |
 
 #### 4.3.1.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)
 
-La primera iteración alcanza su objetivo porque define los elementos principales, sus responsabilidades, las interfaces iniciales y los diagramas necesarios para el flujo de autenticación, consulta y asistencia a conciertos. También relaciona cada decisión con los drivers arquitectónicos seleccionados.
+La Iteración 0 alcanza su objetivo porque define los elementos principales, sus responsabilidades, las interfaces iniciales y los diagramas necesarios para el flujo de autenticación, consulta y asistencia a conciertos. También relaciona cada decisión con los drivers arquitectónicos seleccionados.
 
 | Pendiente | Estado | Próximo paso |
 | --- | --- | --- |
-| Refinar el modelo entidad-relación por servicio | Por hacer | Detallar tablas, claves, índices y restricciones de PostgreSQL. |
+| Definir el modelo entidad-relación por servicio | Hecho | Detallar índices en la iteración de cada servicio. |
+| Responder `409 Conflict` ante asistencias duplicadas | Por hacer | Hoy la operación repetida es idempotente; alinear con el escenario de integridad en la Iteración 2. |
+| Incluir el rol en la autorización de los servicios | Por hacer | Decidir en la Iteración 2 si el JWT incluye el rol o si se consulta a `iam-service`. |
+| Paginar las consultas de listados | Por hacer | Definir parámetros sin romper el contrato actual. |
 | Validar proveedor de mapas | Por hacer | Comparar costo, cobertura, límites y facilidad de integración. |
 | Definir contratos completos de la API | Por hacer | Documentar cuerpos de solicitud, respuestas y errores. |
-| Diseñar comunidades y publicaciones | Por hacer | Crear una vista específica para el Community Service. |
+| Extraer analytics y notifications, e incorporar el gateway | Hecho | Documentar como Iteración 1. |
+| Extraer iam y concerts | Por hacer | Romper las relaciones de `User` con otros contextos (Iteración 2). |
+| Extraer communities y connections | Por hacer | Refinar sus contratos hacia iam (Iteración 3). |
+| Extraer related events y retirar el monolito | Por hacer | Completar el despliegue con Docker Compose (Iteración 4). |
+| Incorporar timeouts y manejo de fallos entre servicios | Por hacer | Definir la política en la Iteración 2. |
 | Definir observabilidad | Por hacer | Seleccionar logs, métricas, trazas y alertas. |
 
-La siguiente iteración deberá concentrarse en el modelo de datos, la integración geográfica y la comunicación entre servicios. Los resultados de esta revisión alimentan nuevamente el Architectural Design Backlog.
+La siguiente iteración se concentra en los contextos hoja (analytics y notifications), el gateway y la comunicación entre servicios. Los resultados de esta revisión alimentan nuevamente el Architectural Design Backlog.
+
+### 4.3.2. Iteration 1: Leaf Contexts Extraction and API Gateway
+
+#### 4.3.2.1. Architectural Design Backlog 2
+
+Este backlog toma los drivers de la Iteración 0 que pueden abordarse extrayendo los contextos hoja del monolito.
+
+| ID | Driver o preocupación | Origen | Prioridad | Resultado esperado |
+| --- | --- | --- | --- | --- |
+| ADB-08 | Extraer los contextos hoja con bajo riesgo | ADB-07 | Alta | Separar analytics y notifications sin modificar el contrato público. |
+| ADB-09 | Entrada única para los clientes externos | ADB-06 | Alta | Enrutar `/api/v1/**` hacia el servicio responsable. |
+| ADB-10 | Protección de cada servicio | ADB-01 | Alta | Validar el JWT en cada proceso de forma uniforme. |
+| ADB-11 | Propiedad de datos | ADB-07 | Alta | Asignar una base de datos a cada servicio. |
+| ADB-12 | Comunicación entre servicios | ADB-05 | Media | Definir cómo el monolito utiliza las capacidades extraídas. |
+| ADB-13 | Entorno reproducible | Restricción de Docker Compose | Media | Levantar la solución con un comando y sin credenciales en el código. |
+
+#### 4.3.2.2. Establish Iteration Goal by Selecting Drivers
+
+El objetivo de la Iteración 1 es extraer `analytics` y `notifications` a microservicios desplegables de forma independiente e incorporar el gateway, sin reescribir los casos de uso del monolito ni romper la aplicación móvil.
+
+Los drivers seleccionados son:
+
+- **Descomposición:** comprobar la estrategia de extracción con los contextos de menor acoplamiento (ADB-08 y ADB-11).
+- **Evolución de contratos:** conservar las rutas públicas detrás de una entrada única (ADB-09).
+- **Seguridad:** evitar que un servicio dependa del gateway para protegerse (ADB-10).
+- **Mantenibilidad:** aislar los casos de uso del mecanismo de comunicación (ADB-12).
+- **Despliegue reproducible:** construir y ejecutar todos los contenedores localmente (ADB-13).
+
+#### 4.3.2.3. Choose One or More Elements of the System to Refine
+
+El elemento a refinar es el **monolito**, del que se separan los contextos que no dependen de otros contextos de negocio.
+
+| Elemento | Situación inicial | Resultado de la iteración |
+| --- | --- | --- |
+| Analytics | Contexto interno del monolito. | `analytics-service` con proceso y base propios. |
+| Notifications | Contexto interno del monolito. | `notifications-service` con proceso y base propios. |
+| Seguridad y clases compartidas | Código interno del monolito. | Librería `common` utilizada por los servicios. |
+| Entrada de clientes | Acceso directo al monolito. | `gateway` como entrada prevista para los clientes externos. |
+| Monolito | Siete contextos. | Cinco contextos pendientes: authentication, concerts, communities, connections y relatedevents. |
+
+#### 4.3.2.4. Choose One or More Design Concepts That Satisfy the Selected Drivers
+
+| Driver | Concepto de diseño | Justificación | Alternativa descartada |
+| --- | --- | --- | --- |
+| ADB-08 | Strangler Fig y descomposición por subdominio | Permite extraer contextos por etapas. | Extraer todos los contextos a la vez, por su alcance y riesgo. |
+| ADB-08 | Monorepo Maven multi-módulo | Mantiene una historia, un pipeline y versiones comunes durante la migración. | Un repositorio por servicio, prematuro en esta etapa. |
+| ADB-09 | API Gateway con Spring Cloud Gateway MVC | Conserva el modelo de programación Spring MVC. | Gateway reactivo (WebFlux), que mezcla dos modelos. |
+| ADB-10 | JWT validado en cada servicio | Mantiene la protección en accesos directos. | Validación solo en el gateway. |
+| ADB-11 | Database per Service | Evita el acoplamiento mediante tablas compartidas. | Base de datos compartida. |
+| ADB-12 | Puertos y adaptadores REST (Anti-Corruption Layer) | Conserva los casos de uso y encapsula el contrato remoto. | Broker de mensajes, diferido por su costo operativo. |
+| ADB-13 | Contenedores y configuración por entorno | Hace reproducible el despliegue y externaliza los secretos. | Credenciales en archivos de propiedades. |
+
+#### 4.3.2.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces
+
+| Elemento | Puerto | Responsabilidad | Interfaces |
+| --- | --- | --- | --- |
+| `gateway` | 8080 | Enrutar las solicitudes externas y aplicar CORS. | `/api/v1/**`, `/actuator/health` |
+| `monolith` | 8081 | Mantener los cinco contextos pendientes. | Rutas no extraídas de `/api/v1/**` |
+| `analytics-service` | 8082 | Registrar y consultar eventos. | `POST /api/v1/analytics/events`, `GET /api/v1/analytics/count`, `GET /api/v1/analytics/external-link-clicks` |
+| `notifications-service` | 8083 | Gestionar device tokens, notificaciones y envío push. | `/api/v1/device_tokens`, `/api/v1/notifications` |
+| API interna de notifications | 8083 | Recibir disparos de otros servicios. | `POST /api/v1/internal/notifications/new-post`, `/concert-reminder` y `/post-like` |
+| `AnalyticsPort` y `RestAnalyticsAdapter` | – | Consultar analítica desde authentication. | `countEvents`, `findExternalLinkMetadata` |
+| `NotificationsContextFacade` y `RestNotificationsContextFacadeAdapter` | – | Solicitar notificaciones desde concerts y communities. | `notifyAllUsersOfNewPost`, `sendConcertReminder`, `notifyUserOfPostLike` |
+| `common` | – | Compartir JWT, OpenAPI, auditoría y manejo de excepciones. | Librería Maven |
+
+El gateway dirige analytics y notifications a sus servicios y el resto de `/api/v1/**` al monolito. Los adaptadores reenvían la cabecera `Authorization` cuando existe una solicitud de usuario en curso. Los datos se distribuyen en `gigmap_monolith`, `gigmap_analytics` y `gigmap_notifications`.
+
+#### 4.3.2.6. Sketch Views (C4 & UML) and Record Design Decisions
+
+**C4 - Container View (Iteración 1)**
+
+```mermaid
+flowchart TB
+  Client[Aplicación cliente]
+  Gateway[gateway :8080]
+  Monolith[monolith :8081]
+  Analytics[analytics-service :8082]
+  Notifications[notifications-service :8083]
+  DbM[(gigmap_monolith)]
+  DbA[(gigmap_analytics)]
+  DbN[(gigmap_notifications)]
+  Push[Firebase Cloud Messaging]
+
+  Client --> Gateway
+  Gateway --> Monolith
+  Gateway --> Analytics
+  Gateway --> Notifications
+  Monolith -->|REST directo| Analytics
+  Monolith -->|REST directo| Notifications
+  Monolith --> DbM
+  Analytics --> DbA
+  Notifications --> DbN
+  Notifications --> Push
+```
+
+**UML - Componentes del monolito y adaptadores**
+
+```mermaid
+classDiagram
+  class AnalyticsPort {
+    <<interface>>
+    +countEvents(userId, eventType, start, end) long
+    +findExternalLinkMetadata(userId, start, end) List
+  }
+  class NotificationsContextFacade {
+    <<interface>>
+    +notifyAllUsersOfNewPost(postId, postContent, communityName, username, userId)
+    +sendConcertReminder(userId, concertId, concertTitle, venueName, dateTime)
+    +notifyUserOfPostLike(authorId, likerUsername, postId)
+  }
+  AnalyticsPort <|.. RestAnalyticsAdapter
+  NotificationsContextFacade <|.. RestNotificationsContextFacadeAdapter
+  ArtistStatsQueryService ..> AnalyticsPort
+  ConcertReminderScheduler ..> NotificationsContextFacade
+  PostCreatedEventHandler ..> NotificationsContextFacade
+  PostLikedEventHandler ..> NotificationsContextFacade
+```
+
+**UML - Consultar estadísticas de artista**
+
+```mermaid
+sequenceDiagram
+  participant App as Aplicación cliente
+  participant Gateway as gateway
+  participant Monolith as monolith
+  participant Analytics as analytics-service
+  participant DB as gigmap_analytics
+
+  App->>Gateway: GET /api/v1/artists/{artistId}/stats
+  Gateway->>Monolith: Enruta y reenvía Authorization
+  Monolith->>Monolith: Valida JWT
+  loop Por cada semana
+    Monolith->>Analytics: GET /api/v1/analytics/count (por tipo de evento)
+    Analytics->>Analytics: Valida JWT
+    Analytics->>DB: Cuenta eventos
+    DB-->>Analytics: Total
+    Analytics-->>Monolith: Total
+    Monolith->>Analytics: GET /api/v1/analytics/external-link-clicks
+    Analytics->>DB: Consulta metadata
+    DB-->>Analytics: Metadata
+    Analytics-->>Monolith: Lista de metadata
+  end
+  Monolith-->>Gateway: Estadísticas semanales
+  Gateway-->>App: 200 OK
+```
+
+**Design Decisions**
+
+El detalle está en `docs/adr/0001-sprint-1-microservices-extraction.md` del repositorio `gigmap-backend`.
+
+| ID | Decisión | Driver | Consecuencia |
+| --- | --- | --- | --- |
+| ADR-07 | Usar un monorepo Maven con un módulo por servicio. | ADB-08 | Un solo pipeline, pero el ciclo de vida del código queda unido. |
+| ADR-08 | Conservar los puertos y sustituir su implementación por adaptadores REST. | ADB-12 | Los casos de uso no cambian, pero las llamadas locales pasan a depender de la red. |
+| ADR-09 | Compartir seguridad y utilidades mediante `common`. | ADB-10 | Uniformidad entre servicios a cambio de una dependencia común. |
+| ADR-10 | Gestionar el esquema con JPA `ddl-auto=update`. | ADB-11 | Reduce el trabajo inicial, pero el esquema no queda versionado. |
+| ADR-11 | Permitir sin JWT los endpoints internos de notifications. | ADB-12 | El planificador no tiene contexto de usuario; queda como deuda porque el puerto 8083 se publica en el host. |
+
+#### 4.3.2.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)
+
+La iteración alcanza el objetivo de extracción: ambos contextos tienen módulo, proceso, Dockerfile y base propios, y el monolito los consume mediante adaptadores. La compilación completa y sus 96 pruebas finalizan sin fallos (90 del monolito y 6 de notifications). La ejecución integrada con Docker Compose está pendiente de evidencia.
+
+| Driver | Resultado | Evidencia o pendiente |
+| --- | --- | --- |
+| ADB-08 | Cumplido | Módulos `analytics-service` y `notifications-service`, commit `b2abf59`. |
+| ADB-09 | Parcial | Rutas configuradas; la aplicación móvil aún apunta a la URL de Render. |
+| ADB-10 | Parcial | JWT en cada servicio, excepto los endpoints internos de notifications. |
+| ADB-11 | Cumplido | Una base por servicio en `init-databases.sql`. |
+| ADB-12 | Parcial | Adaptadores implementados, sin timeouts ni manejo de indisponibilidad. |
+| ADB-13 | Parcial | Archivo de Compose válido; falta evidencia de ejecución. |
+
+| Pendiente | Estado | Próximo paso |
+| --- | --- | --- |
+| Aislar los fallos de notifications | Por hacer | Los manejadores de eventos llaman de forma síncrona y propagan el error; definir la política en la Iteración 2. |
+| Corregir la frecuencia de los recordatorios | Por hacer | La expresión cron se ejecuta cada minuto sobre una ventana de una hora, por lo que puede repetir recordatorios; corregir al extraer concerts. |
+| Proteger los endpoints internos | Por hacer | Definir autenticación entre servicios en la Iteración 2. |
+| Probar analytics y gateway | Por hacer | Agregar pruebas unitarias y de integración. |
+| Ejecutar escenarios BDD | Por hacer | Incorporar un runner para los archivos `.feature`. |
+| Incorporar una capa de aplicación en analytics | Por hacer | El controlador accede directamente al repositorio. |
+| Conectar la aplicación móvil al gateway | Por hacer | Configurar la URL del entorno local. |
+
+La Iteración 2 extraerá `iam-service` y `concerts-service`, y abordará primero la ruptura de las relaciones entre `User` y los demás contextos.
+
+### 4.3.3. Iteration 2: Identity and Concerts Extraction
+
+#### 4.3.3.1. Architectural Design Backlog 3
+
+Este backlog reúne los drivers de la segunda etapa de extracción y los pendientes de la Iteración 1 que afectan a identidad y conciertos.
+
+| ID | Driver o preocupación | Origen | Prioridad | Resultado esperado |
+| --- | --- | --- | --- | --- |
+| ADB-14 | Romper el ciclo entre `User` y los demás contextos | ADB-07 | Alta | Eliminar las relaciones JPA y las claves foráneas hacia usuarios. |
+| ADB-15 | Extraer identidad | ADB-01 | Alta | Desplegar `iam-service` con proceso y base propios. |
+| ADB-16 | Extraer conciertos | ADB-07 | Alta | Desplegar `concerts-service` con proceso y base propios. |
+| ADB-17 | Conservar el contrato público | ADB-09 | Alta | Mantener rutas y formato JSON de `/api/v1/**`. |
+| ADB-18 | Acotar los fallos remotos | 4.3.2.7 | Alta | Definir tiempos de espera y respuestas ante indisponibilidad. |
+| ADB-19 | Evitar consultas remotas repetidas | ADB-12 | Media | Componer listas con una sola consulta de usuarios. |
+| ADB-20 | Pruebas de comportamiento ejecutables | 4.3.2.7 | Media | Ejecutar los archivos `.feature` en la compilación. |
+| ADB-21 | Corregir la frecuencia de los recordatorios | 4.3.2.7 | Media | Evitar recordatorios repetidos al extraer conciertos. |
+
+#### 4.3.3.2. Establish Iteration Goal by Selecting Drivers
+
+El objetivo de la Iteración 2 es separar la identidad y los conciertos del monolito y eliminar la dependencia de datos hacia `User`, sin modificar el contrato que utiliza la aplicación móvil.
+
+Los drivers seleccionados son:
+
+- **Descomposición:** romper el ciclo y extraer ambos contextos (ADB-14, ADB-15 y ADB-16).
+- **Evolución de contratos:** mantener rutas y respuestas (ADB-17).
+- **Disponibilidad:** limitar el efecto de un servicio caído (ADB-18).
+- **Rendimiento:** limitar el número de llamadas entre servicios (ADB-19).
+- **Capacidad de prueba:** verificar los escenarios de negocio de forma automática (ADB-20).
+
+ADB-21 se atiende junto con la extracción de conciertos.
+
+#### 4.3.3.3. Choose One or More Elements of the System to Refine
+
+Los elementos a refinar son el **monolito**, el **gateway** y la librería **common**.
+
+| Elemento | Situación inicial | Resultado de la iteración |
+| --- | --- | --- |
+| Authentication | Contexto interno con relaciones JPA hacia communities y concerts. | `iam-service` con base `gigmap_iam`. |
+| Concerts | Contexto interno con clave foránea a `User`. | `concerts-service` con base `gigmap_concerts`. |
+| Communities, connections y relatedevents | Entidades asociadas a `User`; relatedevents también a `Concert` y `Venue`. | Entidades con ids y acceso mediante puertos; relatedevents tiene su propio `Venue`. |
+| `gateway` | Dirige identidad y conciertos al monolito. | Dirige `auth`, `users` y `artists` a `iam-service`, y `concerts` a `concerts-service`. |
+| `common` | Sin política de llamadas remotas. | Cliente REST con tiempos de espera y manejo de indisponibilidad. |
+
+#### 4.3.3.4. Choose One or More Design Concepts That Satisfy the Selected Drivers
+
+| Driver | Concepto de diseño | Justificación | Alternativa descartada |
+| --- | --- | --- | --- |
+| ADB-14 | Referencia por identidad entre agregados | Elimina las claves foráneas entre contextos. | Base compartida, que conserva el acoplamiento. |
+| ADB-15 | Strangler Fig con ruta en el gateway | Traslada el tráfico sin cambiar el cliente. | Versionar la API, que obliga a modificar la aplicación móvil. |
+| ADB-17 | Anti-Corruption Layer con `UsersContextFacade` | Conserva el formato de las respuestas y aísla el contrato remoto. | Réplica local de usuarios mediante eventos, que exige un broker. |
+| ADB-17 | Rol consultado en IAM | Los tokens emitidos siguen siendo válidos. | Rol dentro del JWT, desactualizado hasta que expire. |
+| ADB-18 | Timeout y degradación controlada | Las lecturas continúan sin datos de usuario y los comandos fallan de forma explícita. | Esperar indefinidamente o propagar un error 500. |
+| ADB-19 | Consulta por lote | Evita una llamada por cada elemento de una lista. | Consultar cada usuario por separado. |
+| ADB-20 | BDD con Cucumber | Ejecuta los mismos archivos que documentan el comportamiento. | Validación manual. |
+
+#### 4.3.3.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces
+
+| Elemento | Puerto | Responsabilidad | Interfaces |
+| --- | --- | --- | --- |
+| `iam-service` | 8084 | Registro, inicio de sesión, perfiles, seguimiento y estadísticas de artistas. | `/api/v1/auth`, `/api/v1/users`, `/api/v1/artists` |
+| Consulta por lote | 8084 | Entregar varios usuarios en una llamada. | `GET /api/v1/users?ids=1,2` |
+| `UsersContextFacade` | – | Puerto del monolito hacia identidad. | `findById`, `findByIds` |
+| `RestUsersContextFacadeAdapter` | – | Traducir el contrato REST de IAM. | Implementa `UsersContextFacade` |
+| `UserReference` | – | Representar un usuario sin compartir la entidad. | Mismos campos que `UserResource` |
+| `AnalyticsPort` y `RestAnalyticsAdapter` | – | Consultar analítica; pasan del monolito a `iam-service`. | `countEvents`, `findExternalLinkMetadata` |
+| `ServiceRestClientFactory` | – | Crear clientes con 2 s de conexión, 5 s de lectura y reenvío de `Authorization`. | Librería `common` |
+| `concerts-service` | 8085 | Conciertos, asistentes y recordatorios. | `/api/v1/concerts` |
+| `ConcertsContextFacade` y `RestConcertsContextFacadeAdapter` | – | Comprobar desde relatedevents que el concierto existe. | `existsById` |
+| `ConcertReminderScheduler` | – | Recordar los conciertos del día siguiente. | Ejecución por hora |
+
+Las tablas `community_members`, `user_likes` y `related_event_participants` permanecen en la base del monolito como colecciones de ids. La tabla `user_following_artists` pasa a `gigmap_iam`, y `concerts`, `platforms` y `concert_attendees` pasan a `gigmap_concerts`. Cada contexto conserva su propia tabla `venues`.
+
+#### 4.3.3.6. Sketch Views (C4 & UML) and Record Design Decisions
+
+**C4 - Container View (Iteración 2)**
+
+```mermaid
+flowchart TB
+  Client[Aplicación cliente]
+  Gateway[gateway :8080]
+  Monolith[monolith :8081]
+  Iam[iam-service :8084]
+  Concerts[concerts-service :8085]
+  Analytics[analytics-service :8082]
+  Notifications[notifications-service :8083]
+  DbM[(gigmap_monolith)]
+  DbI[(gigmap_iam)]
+  DbC[(gigmap_concerts)]
+  DbA[(gigmap_analytics)]
+  DbN[(gigmap_notifications)]
+
+  Client --> Gateway
+  Gateway --> Iam
+  Gateway --> Concerts
+  Gateway --> Monolith
+  Gateway --> Analytics
+  Gateway --> Notifications
+  Monolith -->|REST directo| Iam
+  Monolith -->|REST directo| Concerts
+  Concerts -->|REST directo| Iam
+  Concerts -->|REST directo| Notifications
+  Monolith -->|REST directo| Notifications
+  Iam -->|REST directo| Analytics
+  Monolith --> DbM
+  Iam --> DbI
+  Concerts --> DbC
+  Analytics --> DbA
+  Notifications --> DbN
+```
+
+**UML - Acceso a usuarios desde los demás contextos**
+
+```mermaid
+classDiagram
+  class UsersContextFacade {
+    <<interface>>
+    +findById(userId) Optional
+    +findByIds(userIds) Map
+  }
+  class UserReference {
+    <<record>>
+    +id
+    +username
+    +role
+    +hasArtistRole() boolean
+  }
+  UsersContextFacade <|.. RestUsersContextFacadeAdapter
+  UsersContextFacade ..> UserReference
+  RestUsersContextFacadeAdapter ..> ServiceRestClientFactory
+  ConcertCommandServiceImpl ..> UsersContextFacade
+  ConcertsController ..> UsersContextFacade
+  CommunityCommandServiceImpl ..> UsersContextFacade
+  ConnectionCommandServiceImpl ..> UsersContextFacade
+  RelatedEventCommandServiceImpl ..> UsersContextFacade
+  class ConcertsContextFacade {
+    <<interface>>
+    +existsById(concertId) boolean
+  }
+  ConcertsContextFacade <|.. RestConcertsContextFacadeAdapter
+  RelatedEventCommandServiceImpl ..> ConcertsContextFacade
+```
+
+**UML - Listar conciertos con los datos del artista**
+
+```mermaid
+sequenceDiagram
+  participant App as Aplicación cliente
+  participant Gateway as gateway
+  participant Concerts as concerts-service
+  participant Iam as iam-service
+
+  App->>Gateway: GET /api/v1/concerts
+  Gateway->>Concerts: Enruta y reenvía Authorization
+  Concerts->>Concerts: Valida JWT y obtiene conciertos
+  Concerts->>Iam: GET /api/v1/users con los ids de los artistas
+  alt IAM responde
+    Iam-->>Concerts: Usuarios
+    Concerts-->>Gateway: 200 OK con artistas
+  else IAM no disponible
+    Concerts-->>Gateway: 200 OK con artist nulo
+  end
+  Gateway-->>App: Respuesta
+```
+
+**Design Decisions**
+
+El detalle está en `docs/adr/0002-iam-service-extraction.md` y `docs/adr/0003-concerts-service-extraction.md` del repositorio `gigmap-backend`.
+
+| ID | Decisión | Driver | Consecuencia |
+| --- | --- | --- | --- |
+| ADR-12 | Sustituir las asociaciones con `User` por ids. | ADB-14 | Sin integridad referencial entre bases; pueden quedar ids huérfanos. |
+| ADR-13 | Acceder a usuarios mediante `UsersContextFacade`. | ADB-17 | El contrato público se conserva y se agrega una dependencia de red. |
+| ADR-14 | Degradar las lecturas y responder 503 en los comandos. | ADB-18 | El cliente debe admitir datos de usuario nulos. |
+| ADR-15 | Agregar la consulta por lote. | ADB-19 | Una llamada por lista. |
+| ADR-16 | No incluir el rol en el JWT. | ADB-17 | Validar el rol requiere consultar IAM. |
+| ADR-17 | Ejecutar los `.feature` con Cucumber. | ADB-20 | Los escenarios forman parte de la compilación. |
+| ADR-18 | Definir en cada consumidor sus propios puertos hacia otros servicios. | ADB-16 | Se repite código a cambio de evolucionar por separado. |
+| ADR-19 | Dar a relatedevents su propio `Venue` y validar el concierto por REST. | ADB-16 | Los datos de lugares se duplican y pueden divergir. |
+| ADR-20 | Enviar recordatorios cada hora sobre ventanas consecutivas. | ADB-21 | Sin repeticiones con una instancia; los envíos fallidos no se reintentan. |
+
+#### 4.3.3.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)
+
+La extracción de identidad y conciertos está implementada. La compilación completa finaliza con 134 pruebas sin fallos: 60 del monolito, 23 de `iam-service`, 45 de `concerts-service` y 6 de notifications. Entre ellas se ejecutan escenarios BDD de registro, inicio de sesión, creación de conciertos y asistencia.
+
+La solución se ejecutó con Docker Compose y se verificó a través del gateway:
+
+| Verificación | Resultado |
+| --- | --- |
+| Crear, consultar y actualizar conciertos, y confirmar o cancelar asistencia | Respuestas con el formato previo |
+| Crear un evento relacionado con un concierto existente | 201 |
+| Crear un evento relacionado con un concierto inexistente | 400 |
+| Crear un evento relacionado con `concerts-service` detenido | 503 |
+| Consultar eventos relacionados con `concerts-service` detenido | 200 |
+| Consultar conciertos con `iam-service` detenido | 200 con `artist` nulo (verificado antes de separar concerts y cubierto después con BDD) |
+| Unirse a una comunidad con `iam-service` detenido | 503 |
+
+Las capturas de la ejecución están pendientes.
+
+| Driver | Resultado | Evidencia o pendiente |
+| --- | --- | --- |
+| ADB-14 | Cumplido | Entidades con ids de usuario, commit `e03a8f4`. |
+| ADB-15 | Cumplido | `iam-service`, commits `e03a8f4` y `5b3b7eb`. |
+| ADB-16 | Cumplido | `concerts-service`, commits `f4802f5` y `8be96c3`. |
+| ADB-17 | Parcial | Rutas y formato conservados; falta probar la aplicación móvil contra el gateway. |
+| ADB-18 | Parcial | Resuelto hacia IAM, analytics y concerts, y en los recordatorios; los eventos de communities aún propagan el error de notifications. |
+| ADB-19 | Cumplido | `GET /api/v1/users?ids=`. |
+| ADB-20 | Parcial | Ejecutables en IAM y concerts, commits `208d6c8` y `d153211`; faltan los demás servicios. |
+| ADB-21 | Cumplido | Ejecución por hora sobre ventanas consecutivas, commit `f4802f5`. |
+
+| Pendiente | Estado | Próximo paso |
+| --- | --- | --- |
+| Aislar los fallos de notifications en communities | Por hacer | Resolver al extraer `communities-service`. |
+| Reintentar recordatorios y evitar duplicados con varias instancias | Por hacer | Registrar los envíos o incorporar mensajería. |
+| Eventos relacionados huérfanos al eliminar un concierto | Por hacer | Definir la política al extraer `relatedevents-service`. |
+| Proteger los endpoints internos | Por hacer | Definir autenticación entre servicios. |
+| Verificar datos nulos en la aplicación móvil | Por hacer | Probar conciertos, comentarios y conexiones con IAM detenido. |
+| Autorización por rol y propietario | Por hacer | Validar las operaciones sensibles de cada servicio. |
+| Solicitudes de conexión enviadas | Por hacer | `GET /api/v1/connections/requests/outgoing` usa la consulta de recibidas; corregir al extraer connections. |
+| Pruebas de analytics y gateway | Por hacer | Agregar pruebas unitarias y de integración. |
+
+La Iteración 3 extraerá `communities-service` y `connections-service`.
+
+### 4.3.4. Iteration 3: Communities and Connections Extraction
+
+#### 4.3.4.1. Architectural Design Backlog 4
+
+Este backlog reúne los drivers de la tercera etapa de extracción, los pendientes de la Iteración 2 que afectan a comunidades y conexiones, y las diferencias detectadas entre la API y la aplicación móvil.
+
+| ID | Driver o preocupación | Origen | Prioridad | Resultado esperado |
+| --- | --- | --- | --- | --- |
+| ADB-22 | Extraer comunidades | ADB-07 | Alta | Desplegar `communities-service` con proceso y base propios. |
+| ADB-23 | Extraer conexiones | ADB-07 | Alta | Desplegar `connections-service` con proceso y base propios. |
+| ADB-24 | Conservar el contrato público | ADB-17 | Alta | Mantener rutas y formato JSON de `/api/v1/**`. |
+| ADB-25 | Aislar los fallos de notifications | 4.3.3.7 | Alta | Completar publicaciones y likes aunque falle el envío. |
+| ADB-26 | Alinear la API con las solicitudes de la aplicación móvil | Revisión de contratos | Alta | Aceptar las solicitudes de conexión y los reportes que envía la aplicación. |
+| ADB-27 | Corregir las solicitudes de conexión enviadas | 4.3.3.7 | Media | Devolver las solicitudes del emisor. |
+| ADB-28 | Responder errores del cliente de forma coherente | Revisión de código | Media | Responder 400 o 404 en lugar de 500. |
+| ADB-29 | Ampliar las pruebas de comportamiento | ADB-20 | Media | Ejecutar escenarios BDD en ambos servicios. |
+
+#### 4.3.4.2. Establish Iteration Goal by Selecting Drivers
+
+El objetivo de la Iteración 3 es separar las comunidades y las conexiones del monolito, de modo que la interacción entre fans no dependa del proceso restante ni de la disponibilidad del servicio de notificaciones.
+
+Los drivers seleccionados son:
+
+- **Descomposición:** extraer ambos contextos (ADB-22 y ADB-23).
+- **Evolución de contratos:** mantener rutas y respuestas, y aceptar las solicitudes de la aplicación móvil (ADB-24 y ADB-26).
+- **Disponibilidad:** impedir que un fallo de notifications afecte a las publicaciones (ADB-25).
+- **Corrección funcional:** resolver las solicitudes enviadas y los códigos de error (ADB-27 y ADB-28).
+- **Capacidad de prueba:** verificar los escenarios de negocio de forma automática (ADB-29).
+
+#### 4.3.4.3. Choose One or More Elements of the System to Refine
+
+Los elementos a refinar son el **monolito**, el **gateway** y la librería **common**.
+
+| Elemento | Situación inicial | Resultado de la iteración |
+| --- | --- | --- |
+| Communities | Contexto interno con comunidades, foros y publicaciones. | `communities-service` con base `gigmap_communities`. |
+| Connections | Contexto interno con un único servicio de dominio para lecturas y escrituras. | `connections-service` con base `gigmap_connections` y servicios de comando y consulta separados. |
+| `monolith` | Communities, connections y relatedevents. | Solo relatedevents. |
+| `gateway` | Dirige ambos contextos al monolito. | Dirige `communities`, `forums` y `posts` a `communities-service`, y `connections` a `connections-service`. |
+| `common` | Los parámetros ausentes o inválidos producen 500. | Producen 400 en todos los servicios. |
+
+#### 4.3.4.4. Choose One or More Design Concepts That Satisfy the Selected Drivers
+
+| Driver | Concepto de diseño | Justificación | Alternativa descartada |
+| --- | --- | --- | --- |
+| ADB-22 | Descomposición por subdominio, con comunidades, foros y publicaciones juntos | Comparten el agregado `Community` y sus claves foráneas. | Un servicio por recurso, que exigiría transacciones distribuidas. |
+| ADB-23 | Descomposición por subdominio, con conexiones aparte | Tiene otro modelo y solo depende de usuarios. | Unirlo a comunidades o a IAM, que mezcla responsabilidades. |
+| ADB-24 | Strangler Fig con ruta en el gateway | Traslada el tráfico sin cambiar el cliente. | Versionar la API. |
+| ADB-24 | Anti-Corruption Layer propia de cada consumidor | Permite evolucionar por separado. | Adaptadores compartidos en `common`. |
+| ADB-25 | Evento de dominio atendido después de confirmar la transacción, con fallo tolerado | La publicación queda guardada antes de notificar. | Broker de mensajería, diferido por su costo operativo. |
+| ADB-26 | Usuario autenticado como valor por defecto y lector tolerante | Acepta los clientes existentes sin romper a los demás. | Modificar primero la aplicación móvil. |
+| ADB-27 | Separación de comandos y consultas | Elimina métodos no admitidos y aclara cada consulta. | Corregir solo el controlador. |
+| ADB-28 | Manejo central de excepciones | Aplica la misma respuesta en todos los servicios. | Validar en cada controlador. |
+| ADB-29 | BDD con Cucumber | Ejecuta los mismos archivos que documentan el comportamiento. | Validación manual. |
+
+#### 4.3.4.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces
+
+| Elemento | Puerto | Responsabilidad | Interfaces |
+| --- | --- | --- | --- |
+| `communities-service` | 8086 | Comunidades, membresías, foros, hilos, comentarios, reacciones, reportes y publicaciones. | `/api/v1/communities`, `/api/v1/forums`, `/api/v1/posts` |
+| `connections-service` | 8087 | Solicitudes y conexiones entre fans. | `/api/v1/connections` |
+| `UsersContextFacade` | – | Puerto de cada servicio hacia identidad. | `findById`, `findByIds` |
+| `NotificationsContextFacade` | – | Puerto de communities hacia notifications; se retira del monolito. | `notifyAllUsersOfNewPost`, `notifyUserOfPostLike` |
+| `PostCreatedEventHandler` y `PostLikedEventHandler` | – | Solicitar los avisos después de guardar y registrar los fallos. | Eventos `PostCreatedEvent` y `PostLikedEvent` |
+| `ConnectionCommandService` | – | Crear, aceptar y rechazar solicitudes. | Comandos de connections |
+| `ConnectionQueryService` | – | Consultar solicitudes recibidas y enviadas, y conexiones. | Consultas de connections |
+| `GlobalExceptionHandler` | – | Responder 400 ante parámetros ausentes o inválidos. | Librería `common` |
+
+Las tablas `communities`, `community_members`, `posts`, `user_likes`, `threads`, `comments`, `reactions` y `reports` pasan a `gigmap_communities`; `connections` y `connection_requests`, a `gigmap_connections`. No se migran datos: cada base arranca vacía en el entorno local.
+
+#### 4.3.4.6. Sketch Views (C4 & UML) and Record Design Decisions
+
+**C4 - Container View (Iteración 3)**
+
+```mermaid
+flowchart TB
+  Client[Aplicación cliente]
+  Gateway[gateway :8080]
+  Monolith[monolith :8081]
+  Iam[iam-service :8084]
+  Concerts[concerts-service :8085]
+  Communities[communities-service :8086]
+  Connections[connections-service :8087]
+  Analytics[analytics-service :8082]
+  Notifications[notifications-service :8083]
+  DbM[(gigmap_monolith)]
+  DbI[(gigmap_iam)]
+  DbC[(gigmap_concerts)]
+  DbCo[(gigmap_communities)]
+  DbCn[(gigmap_connections)]
+  DbA[(gigmap_analytics)]
+  DbN[(gigmap_notifications)]
+
+  Client --> Gateway
+  Gateway --> Iam
+  Gateway --> Concerts
+  Gateway --> Communities
+  Gateway --> Connections
+  Gateway --> Monolith
+  Gateway --> Analytics
+  Gateway --> Notifications
+  Communities -->|REST directo| Iam
+  Communities -->|REST directo| Notifications
+  Connections -->|REST directo| Iam
+  Monolith -->|REST directo| Iam
+  Monolith -->|REST directo| Concerts
+  Concerts -->|REST directo| Iam
+  Concerts -->|REST directo| Notifications
+  Iam -->|REST directo| Analytics
+  Monolith --> DbM
+  Iam --> DbI
+  Concerts --> DbC
+  Communities --> DbCo
+  Connections --> DbCn
+  Analytics --> DbA
+  Notifications --> DbN
+```
+
+**UML - Servicios de comando y consulta de connections**
+
+```mermaid
+classDiagram
+  class ConnectionCommandService {
+    <<interface>>
+    +createRequest(command) ConnectionRequest
+    +acceptRequest(command) Connection
+    +rejectRequest(command)
+  }
+  class ConnectionQueryService {
+    <<interface>>
+    +getPendingRequestsForUser(userId) List
+    +getPendingRequestsFromUser(userId) List
+    +getUserConnections(userId) List
+    +areConnected(userId1, userId2) boolean
+  }
+  ConnectionCommandService <|.. ConnectionCommandServiceImpl
+  ConnectionQueryService <|.. ConnectionQueryServiceImpl
+  ConnectionsController ..> ConnectionCommandService
+  ConnectionsController ..> ConnectionQueryService
+  ConnectionsController ..> UsersContextFacade
+  ConnectionCommandServiceImpl ..> UsersContextFacade
+  UsersContextFacade <|.. RestUsersContextFacadeAdapter
+```
+
+**UML - Publicar cuando notifications no está disponible**
+
+```mermaid
+sequenceDiagram
+  participant App as Aplicación cliente
+  participant Gateway as gateway
+  participant Communities as communities-service
+  participant Iam as iam-service
+  participant Notifications as notifications-service
+
+  App->>Gateway: POST /api/v1/posts
+  Gateway->>Communities: Enruta y reenvía Authorization
+  Communities->>Iam: GET /api/v1/users/{userId}
+  Iam-->>Communities: Usuario
+  Communities->>Communities: Guarda la publicación
+  Communities->>Notifications: POST /api/v1/internal/notifications/new-post
+  alt notifications responde
+    Notifications-->>Communities: Respuesta correcta
+  else notifications no disponible
+    Communities->>Communities: Registra el fallo
+  end
+  Communities-->>Gateway: 201 Created
+  Gateway-->>App: 201 Created
+```
+
+**Design Decisions**
+
+El detalle está en `docs/adr/0004-communities-and-connections-extraction.md` del repositorio `gigmap-backend`.
+
+| ID | Decisión | Driver | Consecuencia |
+| --- | --- | --- | --- |
+| ADR-21 | Mantener comunidades, foros y publicaciones en un servicio. | ADB-22 | Conservan transacciones y claves foráneas locales. |
+| ADR-22 | Separar conexiones en su propio servicio. | ADB-23 | Se agregan un proceso y una base. |
+| ADR-23 | Notificar después de confirmar la transacción y tolerar el fallo. | ADB-25 | Un aviso fallido se registra y no se reintenta; la llamada sigue siendo síncrona. |
+| ADR-24 | Usar al usuario autenticado cuando la solicitud no indica quién la realiza. | ADB-26 | Los clientes anteriores siguen funcionando; la autorización por propietario queda pendiente. |
+| ADR-25 | Tomar de la ruta los ids de foro, hilo y comentario. | ADB-26 | El id repetido en el cuerpo deja de ser obligatorio y se ignora. |
+| ADR-26 | Separar los servicios de comando y consulta de connections. | ADB-27 | Se elimina la interfaz con métodos no admitidos. |
+| ADR-27 | Responder 400 ante parámetros ausentes o inválidos desde `common`. | ADB-28 | Afecta a todos los servicios. |
+
+#### 4.3.4.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)
+
+La extracción de comunidades y conexiones está implementada, y el monolito solo conserva los eventos relacionados. La compilación completa finaliza con 188 pruebas sin fallos: 19 del monolito, 23 de `iam-service`, 45 de `concerts-service`, 56 de `communities-service`, 39 de `connections-service` y 6 de notifications. Entre ellas se ejecutan 25 escenarios BDD en los dos servicios nuevos.
+
+La solución se ejecutó con Docker Compose y se verificaron a través del gateway las 28 operaciones de `communities-service` y las 7 de `connections-service`:
+
+| Verificación | Resultado |
+| --- | --- |
+| Operaciones de comunidades, foros, publicaciones y conexiones | Respuestas con el formato previo |
+| Solicitar y aceptar una conexión con el formato de la aplicación móvil | 201 y 200 |
+| Reportar un hilo y un comentario con el formato de la aplicación móvil | 201 |
+| Consultar las solicitudes enviadas | Solo las del emisor |
+| Aceptar una solicitud propia | 400 |
+| Omitir un parámetro obligatorio o usar un usuario inexistente | 400 |
+| Publicar y dar like con `notifications-service` detenido | 201 y 200, con el fallo registrado |
+| Ver un hilo y las conexiones con `iam-service` detenido | 200 sin los nombres de usuario |
+| Publicar y solicitar una conexión con `iam-service` detenido | 503 |
+| Consultar comunidades y conexiones con el monolito detenido | 200 |
+
+Las capturas de la ejecución están pendientes.
+
+| Driver | Resultado | Evidencia o pendiente |
+| --- | --- | --- |
+| ADB-22 | Cumplido | `communities-service`, commit `e405ef7`. |
+| ADB-23 | Cumplido | `connections-service`, commit `33ae386`. |
+| ADB-24 | Parcial | Rutas y formato conservados; falta probar la aplicación móvil contra el gateway. |
+| ADB-25 | Cumplido | Manejadores de eventos tolerantes, commit `e405ef7`. |
+| ADB-26 | Cumplido | Verificado con las mismas solicitudes que envía la aplicación, commits `e405ef7` y `33ae386`. |
+| ADB-27 | Cumplido | `getPendingRequestsFromUser`, commit `33ae386`. |
+| ADB-28 | Parcial | Parámetros y referencias inexistentes resueltos, commit `2e2c627`; relatedevents no se revisó. |
+| ADB-29 | Cumplido | Commits `6137036` y `081417a`. |
+
+| Pendiente | Estado | Próximo paso |
+| --- | --- | --- |
+| Extraer relatedevents y retirar el monolito | Por hacer | Iteración 4. |
+| Reintentar avisos y recordatorios | Por hacer | Incorporar mensajería o registrar los envíos. |
+| Avisos síncronos | Por hacer | Pueden demorar la respuesta; evaluar su ejecución asíncrona. |
+| Autorización por rol y propietario | Por hacer | Validar las operaciones sensibles de cada servicio. |
+| Proteger los endpoints internos | Por hacer | Definir autenticación entre servicios. |
+| Verificar datos nulos en la aplicación móvil | Por hacer | Probar conciertos, comentarios y conexiones con IAM detenido. |
+| Pruebas de analytics y gateway | Por hacer | Agregar pruebas unitarias y de integración. |
+
+La Iteración 4 extraerá `relatedevents-service` y eliminará el monolito.
+
+### 4.3.5. Iteration 4: Related Events Extraction and Monolith Retirement
+
+#### 4.3.5.1. Architectural Design Backlog 5
+
+Este backlog reúne los drivers de la última etapa de extracción y los pendientes de las iteraciones anteriores que condicionan el cierre de la migración.
+
+| ID | Driver o preocupación | Origen | Prioridad | Resultado esperado |
+| --- | --- | --- | --- | --- |
+| ADB-30 | Extraer eventos relacionados | ADB-07 | Alta | Desplegar `relatedevents-service` con proceso y base propios. |
+| ADB-31 | Retirar el monolito | ADB-07 | Alta | Eliminar el módulo, su base, su contenedor y la ruta general del gateway. |
+| ADB-32 | Conservar el contrato público | ADB-17 | Alta | Mantener rutas y formato JSON de `/api/v1/**`. |
+| ADB-33 | Publicar el listado que consulta la aplicación móvil | Revisión de contratos | Alta | Responder `GET /api/v1/related-events`. |
+| ADB-34 | Corregir la actualización y la participación en eventos | Revisión de código | Media | Respetar el id de la ruta, responder 404 y admitir cambios en eventos ya iniciados. |
+| ADB-35 | Probar cada microservicio | ADB-20 | Alta | Ejecutar pruebas unitarias y de comportamiento en los siete servicios, y pruebas de rutas en el gateway. |
+| ADB-36 | Separar las capas de analytics | Revisión de código | Media | Evitar el acceso del controlador al repositorio. |
+| ADB-37 | Impedir el acceso externo a las rutas internas por el gateway | ADR 0001 | Alta | Responder 404 a `/api/v1/internal/**`. |
+| ADB-38 | Completar la documentación OpenAPI | Revisión de código | Media | Describir operaciones, errores y ejemplos en analytics y notifications. |
+
+#### 4.3.5.2. Establish Iteration Goal by Selecting Drivers
+
+El objetivo de la Iteración 4 es completar la migración: todas las rutas del producto se atienden desde microservicios y el monolito deja de existir.
+
+Los drivers seleccionados son:
+
+- **Descomposición:** extraer el último contexto y retirar el monolito (ADB-30 y ADB-31).
+- **Evolución de contratos:** mantener lo publicado y agregar el listado que ya consulta la aplicación móvil (ADB-32 y ADB-33).
+- **Corrección funcional:** resolver la actualización y la participación (ADB-34).
+- **Capacidad de prueba:** cubrir todos los microservicios y las rutas del gateway (ADB-35).
+- **Modificabilidad:** aplicar en analytics las capas de los demás servicios (ADB-36).
+- **Seguridad:** no exponer rutas internas por el gateway (ADB-37).
+- **Documentación:** completar los ejemplos de las solicitudes (ADB-38).
+
+#### 4.3.5.3. Choose One or More Elements of the System to Refine
+
+Los elementos a refinar son el **monolito**, el **gateway**, **analytics-service** y **notifications-service**.
+
+| Elemento | Situación inicial | Resultado de la iteración |
+| --- | --- | --- |
+| Related events | Único contexto del monolito. | `relatedevents-service` con base `gigmap_relatedevents`. |
+| `monolith` | Proceso y base residuales. | Eliminado. |
+| `gateway` | Envía al monolito toda ruta no asignada. | Dirige `related-events` a su servicio y responde 404 a las rutas no asignadas. Sus rutas se prueban. |
+| `analytics-service` | El controlador usa el repositorio y no hay pruebas. | Servicios de comando y consulta, y pruebas. |
+| `notifications-service` | Sin pruebas de comportamiento ni ejemplos. | Escenarios BDD y documentación completa. |
+
+#### 4.3.5.4. Choose One or More Design Concepts That Satisfy the Selected Drivers
+
+| Driver | Concepto de diseño | Justificación | Alternativa descartada |
+| --- | --- | --- | --- |
+| ADB-30 | Descomposición por subdominio | Es un modelo distinto y solo necesita consultar usuarios y conciertos. | Unirlo a concerts, que mezcla dos agregados con propietarios distintos. |
+| ADB-30 | Anti-Corruption Layer propia del consumidor | El servicio depende de puertos propios y no de los modelos de iam y concerts. | Adaptadores compartidos en `common`. |
+| ADB-31 | Cierre de Strangler Fig | No queda tráfico que el monolito deba atender. | Mantenerlo como respaldo, que duplica la operación. |
+| ADB-32 y ADB-37 | Lista explícita de rutas en el gateway | Solo se publica lo que se declara. | Ruta general con exclusiones. |
+| ADB-34 | Reglas del negocio en el comando que las requiere | La fecha se valida al crear o al cambiarla, no al registrar participantes. | Validación de fecha en la entidad, que se repite en cada cambio. |
+| ADB-35 | BDD con Cucumber y pruebas de rutas con servidores simulados | Verifica el comportamiento y el destino de cada ruta sin desplegar todo el sistema. | Validación manual con Docker. |
+| ADB-36 | CQRS y arquitectura en capas | Aplica la misma estructura en todos los servicios. | Mantener el acceso directo. |
+| ADB-38 | Documentación generada desde el código | Evita diferencias entre la API y su documentación. | Documento externo. |
+
+#### 4.3.5.5. Instantiate Architectural Elements, Allocate Responsibilities, and Define Interfaces
+
+| Elemento | Puerto | Responsabilidad | Interfaces |
+| --- | --- | --- | --- |
+| `relatedevents-service` | 8088 | Eventos previos y posteriores a un concierto, sus recintos y participantes. | `/api/v1/related-events` |
+| `UsersContextFacade` | – | Puerto hacia identidad. | `findById` |
+| `ConcertsContextFacade` | – | Puerto hacia conciertos. | `existsById` |
+| `RelatedEventQueryService` | – | Consultar por id, por concierto y el listado completo. | Consultas de related events |
+| `AnalyticsEventCommandService` | – | Registrar eventos de analítica. | `CreateAnalyticsEventCommand` |
+| `AnalyticsEventQueryService` | – | Contar eventos y listar enlaces externos visitados. | `CountAnalyticsEventsQuery`, `GetExternalLinkClicksQuery` |
+| `gateway` | 8080 | Único punto de entrada; publica solo rutas declaradas. | `/api/v1/**` de los siete servicios |
+
+Las tablas `related_events`, `related_event_participants` y `venues` pasan a `gigmap_relatedevents`. La tabla `venues` es propia del servicio y no se comparte con concerts. No se migran datos: la base arranca vacía en el entorno local.
+
+#### 4.3.5.6. Sketch Views (C4 & UML) and Record Design Decisions
+
+**C4 - Container View (Iteración 4)**
+
+```mermaid
+flowchart TB
+  Client[Aplicación cliente]
+  Gateway[gateway :8080]
+  Analytics[analytics-service :8082]
+  Notifications[notifications-service :8083]
+  Iam[iam-service :8084]
+  Concerts[concerts-service :8085]
+  Communities[communities-service :8086]
+  Connections[connections-service :8087]
+  Related[relatedevents-service :8088]
+  Push[Firebase Cloud Messaging]
+  DbI[(gigmap_iam)]
+  DbC[(gigmap_concerts)]
+  DbCo[(gigmap_communities)]
+  DbCn[(gigmap_connections)]
+  DbR[(gigmap_relatedevents)]
+  DbA[(gigmap_analytics)]
+  DbN[(gigmap_notifications)]
+
+  Client --> Gateway
+  Gateway --> Iam
+  Gateway --> Concerts
+  Gateway --> Communities
+  Gateway --> Connections
+  Gateway --> Related
+  Gateway --> Analytics
+  Gateway --> Notifications
+  Related -->|REST directo| Iam
+  Related -->|REST directo| Concerts
+  Communities -->|REST directo| Iam
+  Communities -->|REST directo| Notifications
+  Connections -->|REST directo| Iam
+  Concerts -->|REST directo| Iam
+  Concerts -->|REST directo| Notifications
+  Iam -->|REST directo| Analytics
+  Notifications --> Push
+  Iam --> DbI
+  Concerts --> DbC
+  Communities --> DbCo
+  Connections --> DbCn
+  Related --> DbR
+  Analytics --> DbA
+  Notifications --> DbN
+```
+
+**C4 - Component View (relatedevents-service)**
+
+```mermaid
+flowchart TB
+  Gateway[gateway]
+  subgraph RelatedService[relatedevents-service]
+    Controller[RelatedEventsController]
+    Commands[RelatedEventCommandServiceImpl]
+    Queries[RelatedEventQueryServiceImpl]
+    Users[UsersContextFacade]
+    ConcertsPort[ConcertsContextFacade]
+    UsersAdapter[RestUsersContextFacadeAdapter]
+    ConcertsAdapter[RestConcertsContextFacadeAdapter]
+    Repo[RelatedEventRepository y VenueRepository]
+  end
+  Gateway --> Controller
+  Controller --> Commands
+  Controller --> Queries
+  Commands --> Users
+  Commands --> ConcertsPort
+  Commands --> Repo
+  Queries --> Repo
+  UsersAdapter -.->|implementa| Users
+  ConcertsAdapter -.->|implementa| ConcertsPort
+  UsersAdapter --> Iam[iam-service]
+  ConcertsAdapter --> Concerts[concerts-service]
+  Repo --> Db[(gigmap_relatedevents)]
+```
+
+**UML - Crear un evento relacionado**
+
+```mermaid
+sequenceDiagram
+  participant App as Aplicación cliente
+  participant Gateway as gateway
+  participant Related as relatedevents-service
+  participant Concerts as concerts-service
+  participant Iam as iam-service
+
+  App->>Gateway: POST /api/v1/related-events
+  Gateway->>Related: Enruta y reenvía Authorization
+  Related->>Concerts: GET /api/v1/concerts/{concertId}
+  alt concerts no disponible
+    Related-->>Gateway: 503 Service Unavailable
+    Gateway-->>App: 503 Service Unavailable
+  else concierto inexistente
+    Related-->>Gateway: 400 Bad Request
+    Gateway-->>App: 400 Bad Request
+  else concierto existente
+    Concerts-->>Related: Concierto
+    Related->>Iam: GET /api/v1/users/{organizadorId}
+    Iam-->>Related: Usuario
+    Related->>Related: Guarda el recinto y el evento
+    Related-->>Gateway: 201 Created
+    Gateway-->>App: 201 Created
+  end
+```
+
+**Design Decisions**
+
+El detalle está en `docs/adr/0005-relatedevents-extraction-and-monolith-retirement.md` del repositorio `gigmap-backend`.
+
+| ID | Decisión | Driver | Consecuencia |
+| --- | --- | --- | --- |
+| ADR-28 | Crear `relatedevents-service` con recintos propios. | ADB-30 | El recinto se duplica entre servicios y se evita compartir tablas. |
+| ADR-29 | Conservar los eventos cuando se elimina su concierto. | ADB-30 | Se acepta una referencia sin concierto hasta contar con mensajería. |
+| ADR-30 | Eliminar el monolito y la ruta general del gateway. | ADB-31, ADB-37 | Una ruta no declarada responde 404 y las internas no se publican por el gateway. |
+| ADR-31 | Agregar el listado general de eventos relacionados. | ADB-33 | Sigue la convención de responder 404 si no hay elementos. |
+| ADR-32 | Tomar de la ruta el id de la actualización y validar la fecha solo al crear o al cambiarla. | ADB-34 | El id del cuerpo deja de ser obligatorio y se ignora. |
+| ADR-33 | Separar comandos y consultas en analytics. | ADB-36 | El controlador ya no conoce el repositorio. |
+| ADR-34 | Exigir pruebas de comportamiento en todos los servicios y de rutas en el gateway. | ADB-35 | El build verifica el destino de cada ruta publicada. |
+
+#### 4.3.5.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)
+
+La migración está implementada: los siete contextos se ejecutan como microservicios y el monolito fue retirado. La compilación completa finaliza con 257 pruebas sin fallos: 23 de `iam-service`, 45 de `concerts-service`, 56 de `communities-service`, 39 de `connections-service`, 41 de `relatedevents-service`, 13 de `analytics-service`, 20 de `notifications-service` y 20 del gateway. Entre ellas se ejecutan 33 escenarios BDD nuevos: 16 de eventos relacionados, 9 de analytics y 8 de notifications.
+
+| Driver | Estado | Evidencia en el repositorio |
+| --- | --- | --- |
+| ADB-30 | Cumplido | Módulo `relatedevents-service`, con base y contenedor propios. |
+| ADB-31 | Cumplido | Módulo, base, contenedor y ruta del monolito eliminados. |
+| ADB-32 | Cumplido | Rutas y campos JSON sin cambios; colección de Postman del Sprint 3 ejecutada sin fallos. |
+| ADB-33 | Cumplido | `GET /api/v1/related-events`. Falta comprobarlo desde la aplicación móvil. |
+| ADB-34 | Cumplido | `RelatedEventCommandServiceImplTest` y `related-events.feature`. |
+| ADB-35 | Cumplido | Pruebas unitarias y escenarios Cucumber en los siete servicios; `GatewayRoutesTest`. |
+| ADB-36 | Cumplido | `AnalyticsEventCommandService` y `AnalyticsEventQueryService`. |
+| ADB-37 | Cumplido en el gateway | `/api/v1/internal/**` responde 404 en el gateway; el compose local aún publica los puertos de cada servicio. |
+| ADB-38 | Cumplido en las solicitudes | Las 74 operaciones tienen descripción. Los cuerpos y parámetros de consulta de analytics y notifications tienen ejemplos. Faltan ejemplos en respuestas de estadísticas de `iam-service`. |
+
+Resultados de la ejecución con Docker Compose el 02/12/2026, con solicitudes enviadas al gateway:
+
+| Caso | Resultado |
+| --- | --- |
+| Crear un evento con `concerts-service` detenido | 503 |
+| Consultar eventos y confirmar asistencia con `concerts-service` detenido | 200 |
+| Crear un evento y confirmar asistencia con `iam-service` detenido | 503 |
+| Consultar un evento con `iam-service` detenido | 200 |
+| Consultar un concierto con `relatedevents-service` detenido | 200 |
+| Consultar eventos con `relatedevents-service` detenido | 503 |
+| Consultar un evento después de eliminar su concierto | 200 |
+| Enviar una solicitud a `/api/v1/internal/**` | 404 |
+
+La ejecución permitió corregir una condición no prevista: el gateway respondía 500 cuando un servicio no estaba disponible y ahora responde 503. También mostró que, con `iam-service` detenido, la consulta de un concierto tarda cerca de 2 segundos por el límite de conexión, y que el gateway puede tardar algunos segundos en volver a reconocer un servicio reiniciado.
+
+| Elemento | Estado en Kanban | Próxima acción |
+| --- | --- | --- |
+| Extracción y retiro del monolito | Hecho | – |
+| Integración a `develop` y `main` | Hecho | – |
+| Revisión de los pull requests por otro integrante | Por hacer | Revisar los PR ya integrados. |
+| Autorización por propietario y rol del organizador | Por hacer | Definir las reglas con el equipo. |
+| Autenticación entre servicios y puertos internos | Por hacer | Incluirlo en el diseño de la arquitectura en la nube. |
+| Reintentos y mensajería asíncrona | Por hacer | Evaluar un broker; permitiría eliminar los eventos de un concierto eliminado. |
+| Imagen del evento asociado (US30) | Por hacer | El modelo no la incluye; definir el campo con mobile. |
+| Aviso por comentarios (US29) | Por hacer | Solo se notifican likes y publicaciones. |
+| Aplicación móvil contra el gateway local | Por hacer | Ejecutar la aplicación con la URL del gateway. |
+
+El objetivo de la iteración se cumple en el entorno local. La arquitectura en la nube se diseña en la sección 5.4.1.
+
+> **Pendiente:** enlace y captura del tablero Kanban del equipo.
 
 # Capítulo V: Product Implementation, Validation & Deployment
 
@@ -4256,6 +5528,24 @@ El proceso de validación se centró en los módulos de autenticación (Auth) y 
   <img src="assets/images/core-integration-tests/UserControllerTest.png" alt="UserControllerTest" width="700">
 </p>
 
+**Pruebas por microservicio en la versión 1.0.0**
+
+Las capturas anteriores corresponden al Sprint 1. Después de la migración, cada microservicio tiene sus propias pruebas. El 03/12/2026, `./mvnw -B clean verify` finalizó sin fallos con los siguientes resultados:
+
+| Módulo | Pruebas |
+| --- | --- |
+| `iam-service` | 23 |
+| `concerts-service` | 45 |
+| `communities-service` | 56 |
+| `connections-service` | 39 |
+| `relatedevents-service` | 41 |
+| `analytics-service` | 13 |
+| `notifications-service` | 20 |
+| `gateway` | 20 |
+| **Total** | **257** |
+
+Los totales incluyen pruebas unitarias, de integración y escenarios Cucumber. El módulo `common` no tiene pruebas propias.
+
 ### 5.1.2. Pattern Based Backend Application(s)
 
 En esta sección se describen los principales patrones de diseño y arquitectura implementados en el backend de Gigmap desarrollado con Spring Boot. Su adopción garantiza una base de código desacoplada, escalable y alineada a las mejores prácticas de Domain-Driven Design (DDD).
@@ -4270,11 +5560,11 @@ El backend de Gigmap organiza sus responsabilidades en capas bien delimitadas:
 
 #### 2. CQRS (Command Query Responsibility Segregation)
 Se separan estrictamente las operaciones de modificación de estado de las consultas de lectura:
-* **Commands:** Acciones de escritura como `CreateEventCommand`, `RegisterArtistCommand` o `PublishGigCommand`, gestionadas por servicios de comandos.
-* **Queries:** Consultas especializadas como `GetEventByIdQuery`, `SearchGigsByLocationQuery` o `GetAllArtistsQuery`, ejecutadas por servicios de lectura optimizados.
+* **Commands:** Acciones de escritura como `CreateConcertCommand`, gestionadas por servicios de comandos.
+* **Queries:** Consultas especializadas como `GetConcertByIdQuery` o `GetAllConcertsQuery`, ejecutadas por servicios de lectura optimizados.
 
 #### 3. Repository Pattern
-Se emplea Spring Data JPA mediante interfaces de dominio (e.g., `EventRepository`, `ArtistRepository`, `VenueRepository`), abstrayendo el acceso a la base de datos relacional y desacoplando la lógica de negocio de las consultas SQL directas.
+Se emplea Spring Data JPA mediante interfaces de dominio (por ejemplo, `ConcertRepository`, `CommunityRepository`, `RelatedEventRepository`), abstrayendo el acceso a la base de datos relacional y desacoplando la lógica de negocio de las consultas SQL directas.
 
 #### 4. Assembler / DTO Pattern
 Para evitar la exposición directa de las entidades de base de datos a los clientes web y móviles, se utilizan clases ensambladoras en el paquete `transform`. Estas convierten entidades y agregados en objetos *Resource* (DTOs) de respuesta, protegiendo datos sensibles y controlando los contratos JSON de la API.
@@ -4305,7 +5595,7 @@ Sustenta el patrón *Repository*, abstrayendo la interacción con la base de dat
 Implementa la autenticación *stateless* para la plataforma. Tras el inicio de sesión, genera tokens firmados que son transmitidos en las cabeceras HTTP y validados en cada petición protegida, eliminando el manejo de sesiones en memoria y facilitando la escalabilidad.
 
 #### 5. Spring Security
-Centraliza las políticas de autenticación y autorización del backend. A través de filtros personalizados, valida los tokens JWT y restringe el acceso a las rutas protegidas según los roles del sistema (artistas, organizadores, administradores).
+Centraliza las políticas de autenticación y autorización del backend. A través de filtros personalizados, valida los tokens JWT y exige autenticación en las rutas protegidas. La autorización por rol y propietario aún no está implementada.
 
 #### 6. JUnit 5 & Mockito
 Constituyen la suite de pruebas automatizadas:
@@ -4315,7 +5605,31 @@ Constituyen la suite de pruebas automatizadas:
 ### 5.1.4. Framework Pattern Driven Refactoring Report
 
 #### 5.1.4.1. Registro de Refactorizaciones Basadas en el Framework
-Detalle de las mejoras aplicadas sobre la base de código inicial para alinearse a las convenciones y patrones idiomáticos del framework utilizado (e.g., migración hacia anotaciones estándar, desacoplamiento de controladores, optimización de inyección de dependencias).
+
+La refactorización reemplazó el monolito Spring Boot por siete microservicios, un gateway y un módulo compartido. El cambio se realizó por etapas y conservó las rutas y el formato JSON de `/api/v1/**`.
+
+| Situación inicial | Refactorización | Mecanismo del framework o patrón | Evidencia |
+| --- | --- | --- | --- |
+| Un solo proceso y una sola base para todos los contextos | Un módulo y una aplicación por contexto, con base propia | Maven multi-módulo, Spring Boot, Database per Service | `b2abf59`, `e03a8f4`, `f4802f5`, `e405ef7`, `33ae386`, `9193938` |
+| Relaciones JPA entre entidades de contextos distintos | Se guarda el id y los datos se consultan por un puerto | Ports and Adapters, Anti-Corruption Layer, `RestClient` | `e03a8f4` |
+| Llamadas en memoria entre contextos | Adaptadores REST con tiempo límite y reenvío del JWT | `ServiceRestClientFactory` en `common` | `8754dcc` |
+| Acceso directo de los clientes a la aplicación | Entrada única con rutas declaradas | Spring Cloud Gateway MVC, Strangler Fig | `b2abf59`, `5b3b7eb`, `8be96c3` |
+| Errores distintos según el contexto | Respuestas 400 y 503 uniformes | `@RestControllerAdvice` (`GlobalExceptionHandler`) | `8754dcc`, `2e2c627` |
+| Error 500 del gateway ante un servicio caído | Respuesta 503 | Filtro servlet (`UnavailableServiceFilter`) | `0b13d0b` |
+| Controlador de analítica con acceso directo al repositorio | Servicios de comandos y consultas | CQRS a nivel de código | `59de607` |
+| Archivos `.feature` sin ejecutor | Escenarios ejecutables en los siete servicios | Cucumber con `cucumber-spring` y MockMvc | `208d6c8`, `d153211`, `6137036`, `081417a`, `c3b4705`, `e3a5879` |
+| Documentación OpenAPI sin errores comunes | Respuestas de error documentadas en cada servicio | springdoc (`ErrorResponsesCustomizer`) | `0edcf2e` |
+
+#### 5.1.4.2. Resultado de la Refactorización
+
+| Indicador | Antes del Sprint 2 | Versión 1.0.0 |
+| --- | --- | --- |
+| Microservicios de negocio | 2 | 7 |
+| Contextos en el monolito | 5 | 0 |
+| Pruebas automatizadas en `gigmap-backend` | 96 | 257 |
+| Servicios con escenarios Cucumber ejecutables | 0 | 7 |
+
+Las decisiones y las alternativas descartadas están en los ADR 0001 a 0005 de `gigmap-backend` y en las secciones 4.3.2 a 4.3.5. Siguen pendientes la autorización por propietario y rol, los reintentos entre servicios y la autenticación de los endpoints internos.
 
 ## 5.2. Software Configuration Management
 
@@ -4361,12 +5675,13 @@ Para la verificación y validación del comportamiento del sistema, se emplearon
 
 **Software Deployment**
 
-Se utilizaron las siguientes herramientas de software para el despliegue de los servicios del proyecto: Render para la base de datos, Render para la API, Github para la landing page, y Android Studio para la aplicación móvil.
+Se utilizaron las siguientes herramientas de software en el proyecto. La versión 1.0.0 de los microservicios se despliega con Docker Compose en un entorno local. Render se utilizó en el Sprint 1.
 
 | **Herramienta** | **Descripción**                                                    | **Enlace**                                                                   |
 | --------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
 | Github          | Para la landing page.                                              | [https://github.com](https://github.com)                                     |
-| Render          | Data base y Landing Page utilizadas para el proyecto.              | [https://render.com/](https://render.com/)                                   |
+| Docker          | Construcción y ejecución local de los microservicios.              | [https://www.docker.com/](https://www.docker.com/)                           |
+| Render          | Base de datos y API del Sprint 1.                                  | [https://render.com/](https://render.com/)                                   |
 | Android Studio  | Herramienta utilizada para la creación de la _mobile application_. | [https://developer.android.com/studio](https://developer.android.com/studio) |
 
 **Software Documentation**
@@ -4376,7 +5691,7 @@ Para la documentación del software utilizamos el lenguaje Markdown y para el tr
 | **Herramienta** | **Descripción**                                                | **Enlace**                                                         |
 | --------------- | -------------------------------------------------------------- | ------------------------------------------------------------------ |
 | Markdown        | Lenguaje de marcado utilizado                                  | [https://www.markdownguide.org/](https://www.markdownguide.org/)   |
-| GitHub          | Plataforma utilizada para subir la documentación del proyecto. | [https://github.com/NRG-4/report](https://github.com/NRG-4/report) |
+| GitHub          | Plataforma utilizada para subir la documentación del proyecto. | [https://github.com/fundamentos202620/report](https://github.com/fundamentos202620/report) |
 
 ### 5.2.2. Source Code Management
 
@@ -4384,21 +5699,36 @@ El código fuente del proyecto **GigMap** es gestionado mediante la plataforma *
 
 #### Repositorios
 
-| **Producto**       | **URL**                                                     |
-| ------------------ | ----------------------------------------------------------- |
-| Landing Page       | `https://staybitsv2.github.io/gigmap-landingpage/`          |
-| Mobile Application 
-| `https://github.com/StayBitsV2/Gigmap-mobile.git`           |
-| Web Services       | `https://github.com/StayBitsV2/gigmap-api.git`              |
-| Acceptance Tests   | `https://github.com/StayBitsV2/Gigmap-Acceptance-Tests.git` |
+| **Producto** | **URL** |
+| --- | --- |
+| Web Services, con pruebas unitarias y archivos `.feature` ejecutables | [gigmap-backend](https://github.com/fundamentos202620/gigmap-backend) |
+| Mobile Application | [gigmap-mobile](https://github.com/fundamentos202620/gigmap-mobile) |
+| Acceptance Tests | [gigmap-acceptance-tests](https://github.com/fundamentos202620/gigmap-acceptance-tests) |
+| Informe | [report](https://github.com/fundamentos202620/report) |
+
+> **Pendiente:** confirmar el repositorio y la URL vigentes de la Landing Page.
 
 #### GitFlow como Workflow de Control de Versiones
 
-Para el desarrollo del proyecto se implementa **GitFlow** como modelo de gestión de ramas, permitiendo un control ordenado y estructurado de los cambios en el código fuente. Las ramas utilizadas son:
+El equipo aplica **GitFlow** (Driessen, 2010) con las siguientes ramas:
 
-- **Rama `main`:** Contiene la versión estable y desplegada más reciente del proyecto. Solo recibe fusiones desde la rama `develop` una vez que el código ha sido verificado y validado correctamente.
+| Rama | Se crea desde | Se integra en | Convención | Ejemplo |
+| --- | --- | --- | --- | --- |
+| `main` | – | – | Contiene las versiones publicadas. | `main` |
+| `develop` | `main` | – | Integra el trabajo terminado. | `develop` |
+| Feature | `develop` | `develop` | `feature/<kebab-case>` | `feature/iam-service` |
+| Release | `develop` | `main` y `develop` | `release/<x.y.z>` | `release/1.0.0` |
+| Hotfix | `main` | `main` y `develop` | `hotfix/<x.y.z>` | `hotfix/1.0.1` |
 
-- **Rama `develop`:** Rama de integración continua donde se consolidan los cambios desarrollados. Permite verificar que todas las funcionalidades trabajadas operen correctamente antes de ser promovidas a `main`.
+Los cambios se integran mediante pull requests con merge commit, de modo que se conservan los identificadores de los commits. `main` y `develop` no reciben commits directos. Una rama que depende de otra aún no integrada puede partir de ella; en ese caso, ambas se integran en orden. En el Sprint 1 algunas ramas se integraron directamente en `main`; `develop` se incorporó a partir del Sprint 2.
+
+#### Versionado de Releases
+
+Los releases siguen **Semantic Versioning 2.0.0** (`MAJOR.MINOR.PATCH`) y se marcan con un tag `v<x.y.z>` en `main`:
+
+- `MAJOR`: cambios incompatibles en la API pública.
+- `MINOR`: funcionalidades compatibles.
+- `PATCH`: correcciones compatibles.
 
 #### Convenciones de Commits
 
@@ -4409,6 +5739,9 @@ Se aplica la convención **Conventional Commits** para estructurar los mensajes 
 - `docs:` para cambios relacionados con documentación.
 - `refactor:` para reestructuración del código sin alterar su comportamiento.
 - `test:` para la adición o modificación de pruebas.
+- `chore:` para tareas de mantenimiento, configuración y releases.
+
+Los mensajes se escriben en inglés e incluyen un alcance cuando corresponde, por ejemplo `refactor(iam): extract iam-service from the monolith`.
 
 ### 5.2.3. Source Code Style Guide & Conventions
 
@@ -4607,12 +5940,71 @@ Ejemplo de Modifier reutilizable:
     		}
     	}
 
+**Java y Spring Boot**
+
+- Clases, records e interfaces en PascalCase; métodos y variables en camelCase; constantes en UPPER_SNAKE_CASE; paquetes en minúsculas.
+- Código, ramas, commits y servicios se nombran en inglés. Algunos campos JSON en español, como `descripcion`, se conservan para no romper el contrato con la aplicación móvil.
+- Cada servicio usa las capas `domain`, `application`, `infrastructure` e `interfaces`.
+- Los comandos terminan en `Command`, las consultas en `Query` y los recursos en `Resource`.
+- Las tablas usan snake_case en plural, mediante la estrategia de nombres de `common`.
+
+**API REST**
+
+- Rutas bajo `/api/v1`, con sustantivos en plural y kebab-case, por ejemplo `/api/v1/related-events`.
+
+**Gherkin**
+
+- Un archivo por User Story en `gigmap-acceptance-tests` (`USxx.feature`), con palabras clave en inglés y textos en español.
+- Cada escenario describe un solo comportamiento con `Given`, `When` y `Then`.
 
 ### 5.2.4. Software Deployment Configuration
 
 **Despliegue de la Aplicación GigMap**
 
 En esta sección se detallan las consideraciones y pasos necesarios para el despliegue de los componentes de la aplicación GigMap, incluyendo la Landing Page, la aplicación móvil y el backend.
+
+**Microservicios (versión 1.0.0)**
+
+Requerimientos previos: Git y Docker Desktop en ejecución.
+
+```bash
+git clone https://github.com/fundamentos202620/gigmap-backend.git
+cd gigmap-backend
+git checkout v1.0.0
+cp .env.example .env
+docker compose up -d --build
+docker ps
+```
+
+Antes de iniciar los contenedores se deben editar los valores de `.env`. El gateway queda disponible en `http://localhost:8080` y cada servicio publica su documentación en `http://localhost:<puerto>/swagger-ui.html`.
+
+```mermaid
+flowchart TB
+  Client[Cliente Android o Postman] -->|HTTP 8080| GW
+  subgraph Host[Equipo con Docker]
+    subgraph Net[Red de Docker Compose]
+      GW[Contenedor gateway: 8080]
+      IAM[iam-service: 8084]
+      CON[concerts-service: 8085]
+      COM[communities-service: 8086]
+      CNX[connections-service: 8087]
+      REL[relatedevents-service: 8088]
+      ANA[analytics-service: 8082]
+      NOT[notifications-service: 8083]
+      DB[(PostgreSQL 16: siete bases)]
+    end
+  end
+  GW --> IAM & CON & COM & CNX & REL & ANA & NOT
+  IAM & CON & COM & CNX & REL & ANA & NOT --> DB
+```
+
+El diagrama muestra el despliegue con los elementos de C4. La propuesta para la nube está en la sección 5.4.
+
+---
+
+**Configuración del Sprint 1**
+
+Los pasos siguientes corresponden al despliegue del Sprint 1 en Render y se conservan como antecedente.
 
 ---
 
@@ -4691,6 +6083,8 @@ Pasos para desplegar el backend en Render
 ## 5.3. Microservices Implementation
 
 ### 5.3.1 Sprint 1
+
+> **Alcance de esta sección:** describe el trabajo con corte al 10/10/2026, cuando el backend era un solo servicio desplegado en Render. La extracción de `analytics-service` y `notifications-service`, junto con el gateway y Docker Compose, se integró el 01/12/2026 (commit `b2abf59`) y se documenta en la sección 4.3.2.
 
 #### 5.3.1.1 Sprint Backlog 1
 
@@ -8625,3 +10019,3701 @@ El desglose por responsable muestra cómo se repartió la carga según la especi
     </tr>
   </tbody>
 </table>
+
+### 5.3.2 Sprint 2
+
+#### 5.3.2.1 Sprint Backlog 2
+
+El objetivo del Sprint 2 es extraer del monolito la identidad y los conciertos como microservicios independientes, manteniendo el contrato que utiliza la aplicación móvil. El Sprint implementa la Iteración 2 de ADD, descrita en la sección 4.3.3.
+
+Las User Stories relacionadas ya formaban parte del producto; en este Sprint se trasladan a los nuevos servicios sin cambiar su comportamiento esperado. Las tareas técnicas se vinculan con los drivers de esa iteración.
+
+| Id (User Story / driver) | Title | Task Id | Task | Description | Estimation (Hours) | Assigned To | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ADB-14 | Romper el ciclo con `User` | T2-01 | Sustituir las asociaciones JPA con `User` por ids | Reemplazar relaciones y claves foráneas en concerts, communities, connections y relatedevents. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-17 | Conservar el contrato público | T2-02 | Definir `UsersContextFacade` y su adaptador REST | Aislar los demás contextos del contrato de IAM y conservar el formato JSON. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-18 | Acotar los fallos remotos | T2-03 | Agregar tiempos de espera y respuesta 503 | Crear `ServiceRestClientFactory` y el manejo de indisponibilidad en `common`. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-15 / US08, US09, US10 | Iniciar sesión y registrarse | T2-04 | Extraer `iam-service` | Mover registro, inicio de sesión, usuarios y artistas a su módulo y base. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-19 | Evitar consultas repetidas | T2-05 | Agregar la consulta de usuarios por lote | Implementar `GET /api/v1/users?ids=`. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-16 / US01, US02, US06, US13, US17 | Explorar, publicar y asistir a conciertos | T2-06 | Extraer `concerts-service` | Mover conciertos, lugares, plataformas y asistentes a su módulo y base. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-16 / US24, US30, US34 | Eventos asociados | T2-07 | Desacoplar relatedevents de concerts | Guardar `concertId`, separar `Venue` y validar el concierto por REST. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-21 | Frecuencia de recordatorios | T2-08 | Corregir el planificador | Ejecutarlo cada hora sobre ventanas consecutivas y tolerar fallos de envío. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-20 | Pruebas de comportamiento | T2-09 | Ejecutar escenarios con Cucumber | Automatizar registro, inicio de sesión, creación de conciertos y asistencia. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-17 | Conservar el contrato público | T2-10 | Enrutar y desplegar en Docker Compose | Agregar rutas, contenedores y bases de ambos servicios. | Pendiente del equipo | Pendiente del equipo | Done |
+| Criterio de documentación | OpenAPI por servicio | T2-11 | Documentar con ejemplos en Swagger | Agregar ejemplos y respuestas de error en ambos servicios. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-14 a ADB-21 | Iteración 2 de ADD | T2-12 | Documentar la Iteración 2 y los ADR | Redactar 4.3.3, ADR 0002 y ADR 0003. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-17 | Conservar el contrato público | T2-13 | Probar la aplicación móvil contra el gateway | Configurar la URL local y verificar los flujos, incluidos los datos nulos. | Pendiente del equipo | Pendiente del equipo | To-do |
+| GitFlow | Integración | T2-14 | Revisar e integrar las ramas en `develop` | Abrir y revisar los pull requests de las ramas del Sprint. | Pendiente del equipo | Pendiente del equipo | To-Review |
+| Evidencia | Sprint Review | T2-15 | Reunir capturas, video e insights | Completar las evidencias pendientes de esta sección. | Pendiente del equipo | Pendiente del equipo | To-do |
+
+El estado *Done* indica que la tarea está implementada y verificada localmente. La integración en `develop` (T2-14) está en *To-Review*: las ramas se integraron el 03/12/2026 sin la revisión de otro integrante.
+
+> **Pendiente:** estimaciones, responsables y fechas del Sprint 2; captura y URL pública del tablero.
+
+#### 5.3.2.2 Development Evidence for Sprint Review
+
+Los principales avances fueron los siguientes:
+
+- **`iam-service`.** Atiende `/api/v1/auth`, `/api/v1/users` y `/api/v1/artists` con la base `gigmap_iam`.
+- **`concerts-service`.** Atiende `/api/v1/concerts` con la base `gigmap_concerts` y ejecuta los recordatorios.
+- **Monolito.** Conserva communities, connections y relatedevents, que guardan ids y consultan los nuevos servicios mediante puertos y adaptadores REST.
+- **`common`.** Incorpora el cliente REST con tiempos de espera y la respuesta 503 ante un servicio no disponible.
+
+Las estrategias de descomposición aplicadas fueron Strangler Fig, descomposición por subdominio, Database per Service y Anti-Corruption Layer. El detalle está en los ADR 0002 y 0003 del repositorio `gigmap-backend`.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/iam-service` | `8754dcc` | feat(common): add REST client factory and unavailable service handling | Bound service-to-service calls with timeouts, forward the Authorization header and map unavailable services to 503 and invalid requests to 400. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/iam-service` | `e03a8f4` | refactor(iam): extract iam-service from the monolith | Move authentication, users and artists to their own module and database. Remaining contexts store user ids and read users through UsersContextFacade, keeping the public JSON contract. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/iam-service` | `208d6c8` | test(iam): run registration and login scenarios with Cucumber | Move the feature files to iam-service, use valid roles and add step definitions over the REST API. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/iam-service` | `5b3b7eb` | feat(gateway): route iam requests and run iam-service in compose | Add the gateway route, the container and the gigmap_iam database. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/iam-service` | `cb62fb6` | docs(adr): record iam-service extraction | Document the decision, configuration and local volume migration. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/concerts-service` | `f4802f5` | refactor(concerts): extract concerts-service from the monolith | Move concerts to their own module and database. Related events keep the concert id, own their venue and status, and check concerts through ConcertsContextFacade. Reminders run hourly over consecutive windows and tolerate failed deliveries. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/concerts-service` | `d153211` | test(concerts): run creation and attendance scenarios with Cucumber | Cover rejected users, missing authentication and IAM unavailability. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/concerts-service` | `8be96c3` | feat(gateway): route concerts requests and run concerts-service in compose | Add the gateway route, the container and the gigmap_concerts database. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/concerts-service` | `41cd26b` | docs(adr): record concerts-service extraction | Document the decision, its consequences and the local configuration. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/openapi-error-responses` | `0edcf2e` | docs(openapi): document shared error responses per service | Add 403 and 503 responses with examples, align documented codes with the actual behavior, use each service name and verify the published specification. | 02/12/2026 |
+| fundamentos202620/gigmap-acceptance-tests | `feature/add-sprint-2-features` | `f8a852b` | test(acceptance): add Gherkin specs for US10, US13 and US17 | Cover fan registration, concert details and attendance, including rejected registration and missing artist data. | 02/12/2026 |
+| fundamentos202620/report | `feature/add-iteration-2` | `0c84005` | docs(architecture): add iteration 2 with iam-service extraction | Document drivers, design concepts, views, decisions and pending work of the second ADD iteration. | 02/12/2026 |
+| fundamentos202620/report | `feature/add-iteration-2` | `3b1f1c3` | docs(architecture): complete iteration 2 with concerts-service | Update views, decisions, verification results and pending work after extracting concerts. | 02/12/2026 |
+
+Las ramas del Sprint se integraron en `develop` mediante los siguientes pull requests, todos con merge commit:
+
+| Repositorio | Pull request | Rama | Merge commit | GitHub Actions | Fecha |
+| --- | --- | --- | --- | --- | --- |
+| gigmap-backend | [#2](https://github.com/fundamentos202620/gigmap-backend/pull/2) | `feature/iam-service` | `fb0378a` | [Correcto](https://github.com/fundamentos202620/gigmap-backend/actions/runs/47144277574) | 03/12/2026 |
+| gigmap-backend | [#3](https://github.com/fundamentos202620/gigmap-backend/pull/3) | `feature/concerts-service` | `82915a9` | [Correcto](https://github.com/fundamentos202620/gigmap-backend/actions/runs/47144949733) | 03/12/2026 |
+| gigmap-backend | [#4](https://github.com/fundamentos202620/gigmap-backend/pull/4) | `feature/openapi-error-responses` | `9bb0697` | [Correcto](https://github.com/fundamentos202620/gigmap-backend/actions/runs/47145485257) | 03/12/2026 |
+| gigmap-acceptance-tests | [#1](https://github.com/fundamentos202620/gigmap-acceptance-tests/pull/1) | `feature/add-sprint-2-features` | `caa8d5a` | – | 03/12/2026 |
+| report | [#4](https://github.com/fundamentos202620/report/pull/4) | `feature/add-iteration-2` | `aa4013c` | – | 03/12/2026 |
+| report | [#5](https://github.com/fundamentos202620/report/pull/5) | `feature/add-sprint-2-evidence` | `b3b14f1` | – | 03/12/2026 |
+
+Las iteraciones 0 y 1 de ADD se integraron en `report` con los pull requests [#2](https://github.com/fundamentos202620/report/pull/2) y [#3](https://github.com/fundamentos202620/report/pull/3).
+
+GitHub Actions ejecuta la integración continua de `gigmap-backend`; los demás repositorios no tienen un pipeline configurado.
+
+> **Pendiente:** revisión de los pull requests por otro integrante.
+
+#### 5.3.2.3 Testing Suite Evidence for Sprint Review
+
+Las pruebas se ejecutan con `./mvnw -B verify` sobre H2 en memoria. El resultado fue de **134 pruebas, sin fallos ni errores**.
+
+| Módulo | Unitarias | Integración | Comportamiento (BDD) | Total |
+| --- | --- | --- | --- | --- |
+| `iam-service` | 5 | 10 | 8 | 23 |
+| `concerts-service` | 28 | 8 | 9 | 45 |
+| `monolith` | 41 | 19 | 0 | 60 |
+| `notifications-service` | 4 | 2 | 0 | 6 |
+| **Total** | **78** | **39** | **17** | **134** |
+
+Las pruebas de los adaptadores REST, que usan un servidor HTTP local, se cuentan como unitarias. `analytics-service`, `common` y `gateway` no tienen pruebas propias.
+
+##### 5.3.2.3.1 Core unit tests y pruebas de integración
+
+| Servicio | Clase | Pruebas | Tipo |
+| --- | --- | --- | --- |
+| iam | UserCommandServiceImplTest | 1 | Unitaria |
+| iam | UserQueryServiceImplTest | 4 | Unitaria |
+| iam | AuthIntegrationTest | 3 | Integración |
+| iam | UserIntegrationTest | 5 | Integración |
+| iam | OpenApiIntegrationTest | 2 | Integración |
+| concerts | ConcertCommandServiceImplTest | 7 | Unitaria |
+| concerts | ConcertQueryServiceImplTest | 5 | Unitaria |
+| concerts | ConcertReminderSchedulerTest | 3 | Unitaria |
+| concerts | VenueTest | 3 | Unitaria |
+| concerts | VenueResourceTest | 5 | Unitaria |
+| concerts | RestUsersContextFacadeAdapterTest | 5 | Unitaria (adaptador) |
+| concerts | ConcertIntegrationTest | 6 | Integración |
+| concerts | OpenApiIntegrationTest | 2 | Integración |
+
+##### 5.3.2.3.2 Behavior tests
+
+Los escenarios se ejecutan sobre la API REST con Cucumber. En concerts se simula la respuesta de IAM.
+
+| User Story | Feature file | Escenarios |
+| --- | --- | --- |
+| US08 | `iam-service/src/test/resources/features/login.feature` | Login exitoso con email; login exitoso con username; contraseña incorrecta; usuario inexistente |
+| US09, US10 | `iam-service/src/test/resources/features/register_user.feature` | Registro exitoso; email duplicado; username duplicado; datos inválidos |
+| US02 | `concerts-service/src/test/resources/features/create_concert.feature` | Creación exitosa; usuario no artista; datos inválidos |
+| US17 | `concerts-service/src/test/resources/features/concert_attendance.feature` | Confirmar; cancelar; usuario inexistente; sin el servicio de usuarios |
+| US13 | `concerts-service/src/test/resources/features/concert_attendance.feature` | Consultar sin el servicio de usuarios; consultar sin autenticación |
+
+**`concert_attendance.feature`**
+
+```gherkin
+Feature: Confirmar asistencia a un concierto
+  Como fan
+  Quiero confirmar o cancelar mi asistencia a un concierto
+  Para organizar los eventos a los que iré
+
+  Background:
+    Given existe un concierto publicado
+    And existe un usuario con rol "FAN"
+
+  Scenario: Confirmar asistencia
+    When el usuario confirma su asistencia al concierto
+    Then el sistema debe responder con el código 200
+    And el usuario debe figurar entre los asistentes
+
+  Scenario: Cancelar asistencia
+    Given el usuario confirma su asistencia al concierto
+    When el usuario cancela su asistencia al concierto
+    Then el sistema debe responder con el código 200
+    And el usuario no debe figurar entre los asistentes
+
+  Scenario: Confirmar asistencia con un usuario inexistente
+    When un usuario inexistente confirma su asistencia al concierto
+    Then el sistema debe responder con el código 400
+
+  Scenario: Confirmar asistencia sin el servicio de usuarios
+    Given el servicio de usuarios no está disponible
+    When el usuario confirma su asistencia al concierto
+    Then el sistema debe responder con el código 503
+
+  Scenario: Consultar el concierto sin el servicio de usuarios
+    Given el servicio de usuarios no está disponible
+    When el usuario consulta el concierto
+    Then el sistema debe responder con el código 200
+    And el concierto no debe incluir los datos del artista
+
+  Scenario: Consultar sin autenticación
+    When un visitante sin token consulta el concierto
+    Then el sistema debe responder con el código 403
+```
+
+**`create_concert.feature`**
+
+```gherkin
+Feature: Crear concierto
+  Como artista
+  Quiero registrar un concierto en la plataforma
+  Para que los usuarios puedan visualizarlo y asistir
+
+  Background:
+    Given existe un artista con rol "ARTIST"
+    And existe un venue válido llamado "Estadio San Marcos"
+    And existe una plataforma válida llamada "Ticketmaster"
+
+  Scenario: Crear concierto exitosamente
+    When el artista crea un concierto con:
+      | title         | Concierto Coldplay                     |
+      | description   | Gira mundial                           |
+      | date          | 2030-11-29T20:00:00                    |
+      | imageUrl      | https://image.com/concert.jpg          |
+      | status        | PUBLICADO                              |
+      | genre         | ROCK                                   |
+    Then el sistema debe crear el concierto correctamente
+    And el concierto debe tener título "Concierto Coldplay"
+    And el concierto debe tener género "ROCK"
+    And el concierto debe tener estado "PUBLICADO"
+
+  Scenario: Intentar crear concierto con usuario no artista
+    Given existe un usuario con rol "FAN"
+    When intenta crear un concierto
+    Then el sistema debe rechazar la operación
+    And se debe indicar que el usuario no es un artista válido
+
+  Scenario: Intentar crear concierto con datos inválidos
+    When el artista intenta crear un concierto con campos vacíos
+    Then el sistema debe rechazar el concierto
+    And debe mostrar un mensaje indicando datos inválidos
+```
+
+**`login.feature`**
+
+```gherkin
+Feature: Inicio de sesión de usuario
+  Como usuario registrado
+  Quiero iniciar sesión con mis credenciales
+  Para poder acceder a mi cuenta y obtener un token válido
+
+  Background:
+    Given existe un usuario registrado con email "test@example.com" y contraseña "password123"
+
+  Scenario: Login exitoso con email
+    When el usuario envía las credenciales:
+      | emailOrUsername | test@example.com |
+      | password        | password123      |
+    Then el sistema debe autenticar al usuario correctamente
+    And debe devolver un token JWT válido
+    And debe responder con el mensaje "Login successful"
+
+  Scenario: Login exitoso con username
+    When el usuario envía las credenciales:
+      | emailOrUsername | testuser         |
+      | password        | password123      |
+    Then el sistema debe autenticar al usuario correctamente
+    And debe devolver un token JWT válido
+    And debe responder con el mensaje "Login successful"
+
+  Scenario: Login fallido con contraseña incorrecta
+    When el usuario envía las credenciales:
+      | emailOrUsername | test@example.com |
+      | password        | wrongPassword    |
+    Then el sistema debe rechazar el inicio de sesión
+    And debe responder con el error "Invalid credentials"
+
+  Scenario: Login fallido con usuario inexistente
+    When el usuario envía las credenciales:
+      | emailOrUsername | unknown@example.com |
+      | password        | password123         |
+    Then el sistema debe rechazar el inicio de sesión
+    And debe responder con el error "Invalid credentials"
+```
+
+**`register_user.feature`**
+
+```gherkin
+Feature: Registro de usuario
+  Como visitante de la plataforma
+  Quiero crear una cuenta nueva
+  Para poder iniciar sesión y acceder a las funcionalidades de la aplicación
+
+  Scenario: Registro exitoso
+    When el visitante envía los datos de registro:
+      | email    | newuser@example.com |
+      | username | newuser             |
+      | password | password123         |
+      | role     | FAN                 |
+    Then el sistema debe crear el usuario correctamente
+    And debe devolver un token JWT válido
+    And debe responder con el mensaje "User registered successfully"
+
+  Scenario: Registro fallido por email duplicado
+    Given ya existe un usuario con email "existing@example.com"
+    When el visitante intenta registrarse con:
+      | email    | existing@example.com |
+      | username | newusername          |
+      | password | password123          |
+      | role     | FAN                  |
+    Then el sistema debe rechazar el registro
+    And debe responder con el error "Email already registered"
+
+  Scenario: Registro fallido por username duplicado
+    Given ya existe un usuario con username "takenuser"
+    When el visitante intenta registrarse con:
+      | email    | newperson@example.com |
+      | username | takenuser             |
+      | password | password123           |
+      | role     | FAN                   |
+    Then el sistema debe rechazar el registro
+    And debe responder con un mensaje indicando que el username ya está en uso
+
+  Scenario: Registro fallido por datos inválidos
+    When el visitante envía datos inválidos para registrarse:
+      | email    | not-an-email |
+      | username | us           |
+      | password | 123          |
+      | role     |              |
+    Then el sistema debe rechazar el registro
+    And debe mostrar un mensaje indicando datos inválidos
+```
+
+##### 5.3.2.3.3 Commits relacionados con Testing
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/iam-service` | `208d6c8` | test(iam): run registration and login scenarios with Cucumber | Move the feature files to iam-service, use valid roles and add step definitions over the REST API. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/concerts-service` | `d153211` | test(concerts): run creation and attendance scenarios with Cucumber | Cover rejected users, missing authentication and IAM unavailability. | 02/12/2026 |
+| fundamentos202620/gigmap-acceptance-tests | `feature/add-sprint-2-features` | `f8a852b` | test(acceptance): add Gherkin specs for US10, US13 and US17 | Cover fan registration, concert details and attendance, including rejected registration and missing artist data. | 02/12/2026 |
+
+En `gigmap-acceptance-tests` se agregaron `US10.feature`, `US13.feature` y `US17.feature`, con dos escenarios cada uno. Son especificaciones de la aplicación y no tienen runner.
+
+Los commits de extracción también trasladan y adaptan las pruebas unitarias y de integración existentes.
+
+> **Pendiente:** captura de la ejecución de las pruebas y del pipeline de GitHub Actions. Los escenarios de US01, US06, US24, US30 y US34 no están automatizados en el backend.
+
+#### 5.3.2.4 Execution Evidence for Sprint Review
+
+La solución se ejecutó con Docker Compose el 02/12/2026 y las solicitudes se enviaron al gateway en `http://localhost:8080`, con datos de demostración. Las 22 operaciones de ambos servicios respondieron con el código esperado; el detalle está en la sección 5.3.2.5. Además, se verificaron los casos de error:
+
+| Caso | Solicitud | Código | Mensaje |
+| --- | --- | --- | --- |
+| Crear un concierto con un usuario FAN | `POST /api/v1/concerts` | 400 | User must have ARTIST role to create a concert |
+| Registrar un email existente | `POST /api/v1/auth/register` | 400 | Email already registered |
+| Iniciar sesión con contraseña incorrecta | `POST /api/v1/auth/login` | 401 | Invalid credentials |
+| Iniciar sesión sin datos | `POST /api/v1/auth/login` | 400 | Invalid request data |
+| Consultar conciertos sin token | `GET /api/v1/concerts` | 403 | – |
+| Consultar un usuario inexistente | `GET /api/v1/users/{userId}` | 404 | – |
+| Confirmar asistencia de un usuario inexistente | `POST /api/v1/concerts/attendees` | 400 | User with id 999999 not found |
+
+También se detuvo un servicio para comprobar el comportamiento de los que dependen de él:
+
+| Servicio detenido | Operación | Resultado |
+| --- | --- | --- |
+| `concerts-service` | Crear un evento relacionado | 503 |
+| `concerts-service` | Consultar eventos relacionados | 200 |
+| `iam-service` | Unirse a una comunidad | 503 |
+| `iam-service` | Consultar conciertos (antes de separar `concerts-service`) | 200 con `artist` nulo |
+
+La última operación se verifica actualmente con un escenario BDD de `concerts-service`.
+
+> **Pendiente:** capturas de Postman, capturas de la aplicación móvil y URL del video de ejecución.
+
+#### 5.3.2.5 Microservices Documentation Evidence for Sprint Review
+
+Cada servicio publica su propia especificación OpenAPI 3 mediante springdoc. En ambos se agregaron ejemplos a los parámetros y a los cuerpos.
+
+| Servicio | Swagger UI | OpenAPI JSON | Operaciones |
+| --- | --- | --- | --- |
+| `iam-service` | `http://localhost:8084/swagger-ui.html` | `http://localhost:8084/v3/api-docs` | 11 |
+| `concerts-service` | `http://localhost:8085/swagger-ui.html` | `http://localhost:8085/v3/api-docs` | 11 |
+
+Las URL corresponden al entorno local. Excepto el registro y el inicio de sesión, las operaciones requieren la cabecera `Authorization: Bearer <token>`. Los ejemplos provienen de la ejecución del 02/12/2026; el token se omite y las listas se muestran con un elemento.
+
+##### 5.3.2.5.1 iam-service
+
+| Verbo | Sintaxis | Acción | Códigos documentados |
+| --- | --- | --- | --- |
+| `POST` | `/api/v1/auth/register` | Registrar un usuario | 201, 400 |
+| `POST` | `/api/v1/auth/login` | Iniciar sesión con email o username | 200, 400, 401 |
+| `GET` | `/api/v1/users?ids=` | Obtener usuarios; `ids` filtra por identificador y `communityId`, aún no implementado, devuelve una lista vacía | 200, 403 |
+| `GET` | `/api/v1/users/{userId}` | Obtener un usuario | 200, 403, 404 |
+| `GET` | `/api/v1/users/{userId}/details` | Obtener el detalle de un usuario | 200, 403, 404 |
+| `PUT` | `/api/v1/users/{userId}` | Actualizar un usuario | 200, 400, 403 |
+| `PUT` | `/api/v1/users/{userId}/follow/{artistId}` | Seguir a un artista | 200, 400, 403 |
+| `GET` | `/api/v1/users/{userId}/following/{artistId}` | Saber si el usuario sigue al artista | 200, 403 |
+| `GET` | `/api/v1/users/{userId}/following` | Obtener los artistas seguidos | 200, 403 |
+| `PUT` | `/api/v1/users/{userId}/unfollow/{artistId}` | Dejar de seguir a un artista | 200, 400, 403 |
+| `GET` | `/api/v1/artists/{artistId}/stats` | Obtener las métricas semanales del propio artista | 200, 400, 403, 503 |
+
+**Registrar un usuario** — `POST /api/v1/auth/register`
+
+Solicitud:
+
+```json
+{
+  "email": "artista9822@example.com",
+  "username": "artista9822",
+  "password": "password123",
+  "role": "ARTIST"
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 3,
+  "email": "artista9822@example.com",
+  "username": "artista9822",
+  "name": "",
+  "role": "ARTIST",
+  "token": "<jwt>",
+  "message": "User registered successfully"
+}
+```
+
+**Iniciar sesión con email o username** — `POST /api/v1/auth/login`
+
+Solicitud:
+
+```json
+{
+  "emailOrUsername": "artista9822@example.com",
+  "password": "password123"
+}
+```
+
+Respuesta `200`:
+
+```json
+{
+  "id": 3,
+  "email": "artista9822@example.com",
+  "username": "artista9822",
+  "name": "",
+  "role": "ARTIST",
+  "token": "<jwt>",
+  "message": "Login successful"
+}
+```
+
+**Obtener usuarios** — `GET /api/v1/users?ids=3,4`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 3,
+    "email": "artista9822@example.com",
+    "username": "artista9822",
+    "name": null,
+    "role": "ARTIST",
+    "image": null,
+    "bannerUrl": null,
+    "generoMusical": null,
+    "sitioWeb": null,
+    "spotifyUrl": null,
+    "instagramUrl": null,
+    "youtubeUrl": null
+  }
+]
+```
+
+**Obtener un usuario** — `GET /api/v1/users/3`
+
+Respuesta `200`:
+
+```json
+{
+  "id": 3,
+  "email": "artista9822@example.com",
+  "username": "artista9822",
+  "name": null,
+  "role": "ARTIST",
+  "image": null,
+  "bannerUrl": null,
+  "generoMusical": null,
+  "sitioWeb": null,
+  "spotifyUrl": null,
+  "instagramUrl": null,
+  "youtubeUrl": null
+}
+```
+
+**Obtener el detalle de un usuario** — `GET /api/v1/users/3/details`
+
+Respuesta `200`:
+
+```json
+{
+  "id": 3,
+  "email": "artista9822@example.com",
+  "username": "artista9822",
+  "role": "ARTIST",
+  "imagenUrl": null,
+  "descripcion": null,
+  "bannerUrl": null,
+  "generoMusical": null,
+  "sitioWeb": null,
+  "spotifyUrl": null,
+  "instagramUrl": null,
+  "youtubeUrl": null
+}
+```
+
+**Actualizar un usuario** — `PUT /api/v1/users/3`
+
+Solicitud:
+
+```json
+{
+  "email": "artista9822@example.com",
+  "username": "artista9822",
+  "name": "Artista Demo",
+  "role": "ARTIST",
+  "imagenUrl": "https://example.com/photo.png",
+  "descripcion": "Banda de rock de Lima",
+  "bannerUrl": "https://example.com/banner.png",
+  "generoMusical": "ROCK",
+  "sitioWeb": "https://example.com",
+  "spotifyUrl": "https://open.spotify.com/artist/1",
+  "instagramUrl": "https://instagram.com/demo",
+  "youtubeUrl": "https://youtube.com/@demo"
+}
+```
+
+Respuesta `200`:
+
+```json
+{
+  "id": 3,
+  "email": "artista9822@example.com",
+  "username": "artista9822",
+  "name": "Artista Demo",
+  "role": "ARTIST",
+  "image": "https://example.com/photo.png",
+  "bannerUrl": "https://example.com/banner.png",
+  "generoMusical": "ROCK",
+  "sitioWeb": "https://example.com",
+  "spotifyUrl": "https://open.spotify.com/artist/1",
+  "instagramUrl": "https://instagram.com/demo",
+  "youtubeUrl": "https://youtube.com/@demo"
+}
+```
+
+**Seguir a un artista** — `PUT /api/v1/users/4/follow/3`
+
+Respuesta `200` sin cuerpo.
+
+**Saber si el usuario sigue al artista** — `GET /api/v1/users/4/following/3`
+
+Respuesta `200`:
+
+```json
+true
+```
+
+**Obtener los artistas seguidos** — `GET /api/v1/users/4/following`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 3,
+    "email": "artista9822@example.com",
+    "username": "artista9822",
+    "name": "Artista Demo",
+    "role": "ARTIST",
+    "image": "https://example.com/photo.png",
+    "bannerUrl": "https://example.com/banner.png",
+    "generoMusical": "ROCK",
+    "sitioWeb": "https://example.com",
+    "spotifyUrl": "https://open.spotify.com/artist/1",
+    "instagramUrl": "https://instagram.com/demo",
+    "youtubeUrl": "https://youtube.com/@demo"
+  }
+]
+```
+
+**Dejar de seguir a un artista** — `PUT /api/v1/users/4/unfollow/3`
+
+Respuesta `200` sin cuerpo.
+
+**Obtener las métricas semanales del propio artista** — `GET /api/v1/artists/3/stats`
+
+Respuesta `200`:
+
+```json
+{
+  "artistId": 3,
+  "weeks": [
+    {
+      "weekStart": "09 nov",
+      "weekEnd": "15 nov",
+      "newFollowers": 0,
+      "profileViews": 0,
+      "externalLinkClicks": {
+        "spotify": 0,
+        "instagram": 0,
+        "youtube": 0
+      }
+    }
+  ],
+  "hasHistoricalData": false,
+  "message": "sin datos historicos"
+}
+```
+
+##### 5.3.2.5.2 concerts-service
+
+| Verbo | Sintaxis | Acción | Códigos documentados |
+| --- | --- | --- | --- |
+| `POST` | `/api/v1/concerts` | Crear un concierto | 201, 400, 403, 503 |
+| `POST` | `/api/v1/concerts/attendees` | Confirmar asistencia | 200, 400, 403, 503 |
+| `GET` | `/api/v1/concerts` | Obtener los conciertos | 200, 403, 404 |
+| `GET` | `/api/v1/concerts/{concertId}` | Obtener un concierto | 200, 403, 404 |
+| `GET` | `/api/v1/concerts/genre/{genre}` | Filtrar por género | 200, 400, 403, 404 |
+| `GET` | `/api/v1/concerts/artist/{artistId}` | Obtener los conciertos de un artista | 200, 403, 404 |
+| `GET` | `/api/v1/concerts/{id}/attendees` | Obtener los asistentes | 200, 400, 403 |
+| `GET` | `/api/v1/concerts/attended/{userId}` | Obtener los conciertos a los que asiste un usuario | 200, 403, 404 |
+| `PUT` | `/api/v1/concerts/{concertId}` | Actualizar un concierto | 200, 400, 403, 404 |
+| `DELETE` | `/api/v1/concerts/attendees` | Cancelar asistencia | 200, 400, 403 |
+| `DELETE` | `/api/v1/concerts/{concertId}` | Eliminar un concierto | 200, 403, 404 |
+
+**Crear un concierto** — `POST /api/v1/concerts`
+
+Solicitud:
+
+```json
+{
+  "title": "Rock Night",
+  "description": "Noche de rock en Lima",
+  "imageUrl": "https://example.com/concert.png",
+  "date": "2030-11-29T20:00:00",
+  "venue": {
+    "name": "Estadio Demo 9822",
+    "address": "Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "genre": "ROCK",
+  "status": "PUBLICADO",
+  "platform": {
+    "platformName": "Teleticket",
+    "platformImage": "https://example.com/teleticket.png"
+  },
+  "userId": 3
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 2,
+  "name": "Rock Night",
+  "date": "2030-11-29T20:00:00",
+  "status": "PUBLICADO",
+  "description": "Noche de rock en Lima",
+  "image": "https://example.com/concert.png",
+  "genre": "ROCK",
+  "platform": {
+    "platformName": "Teleticket",
+    "platformImage": "https://example.com/teleticket.png"
+  },
+  "venue": {
+    "name": "Estadio Demo 9822",
+    "address": "Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "attendees": [],
+  "artist": {
+    "id": 3,
+    "email": "artista9822@example.com",
+    "username": "artista9822",
+    "name": "Artista Demo",
+    "role": "ARTIST",
+    "image": "https://example.com/photo.png",
+    "bannerUrl": "https://example.com/banner.png",
+    "generoMusical": "ROCK",
+    "sitioWeb": "https://example.com",
+    "spotifyUrl": "https://open.spotify.com/artist/1",
+    "instagramUrl": "https://instagram.com/demo",
+    "youtubeUrl": "https://youtube.com/@demo"
+  }
+}
+```
+
+**Confirmar asistencia** — `POST /api/v1/concerts/attendees`
+
+Solicitud:
+
+```json
+{
+  "concertId": 2,
+  "userId": 4
+}
+```
+
+Respuesta `200`:
+
+```json
+{
+  "id": 2,
+  "name": "Rock Night",
+  "date": "2030-11-29T20:00:00",
+  "status": "PUBLICADO",
+  "description": "Noche de rock en Lima",
+  "image": "https://example.com/concert.png",
+  "genre": "ROCK",
+  "platform": {
+    "platformName": "Teleticket",
+    "platformImage": "https://example.com/teleticket.png"
+  },
+  "venue": {
+    "name": "Estadio Demo 9822",
+    "address": "Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "attendees": [
+    4
+  ],
+  "artist": {
+    "id": 3,
+    "email": "artista9822@example.com",
+    "username": "artista9822",
+    "name": "Artista Demo",
+    "role": "ARTIST",
+    "image": "https://example.com/photo.png",
+    "bannerUrl": "https://example.com/banner.png",
+    "generoMusical": "ROCK",
+    "sitioWeb": "https://example.com",
+    "spotifyUrl": "https://open.spotify.com/artist/1",
+    "instagramUrl": "https://instagram.com/demo",
+    "youtubeUrl": "https://youtube.com/@demo"
+  }
+}
+```
+
+**Obtener los conciertos** — `GET /api/v1/concerts`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Show2",
+    "date": "2027-01-01T20:00:00",
+    "status": "PUBLICADO",
+    "description": "d",
+    "image": "x",
+    "genre": "ROCK",
+    "platform": {
+      "platformName": "Tele",
+      "platformImage": "x"
+    },
+    "venue": {
+      "name": "V24896",
+      "address": "A",
+      "latitude": -12.0,
+      "longitude": -77.0,
+      "capacity": 6000
+    },
+    "attendees": [],
+    "artist": {
+      "id": 1,
+      "email": "art24896@test.com",
+      "username": "art24896",
+      "name": null,
+      "role": "ARTIST",
+      "image": null,
+      "bannerUrl": null,
+      "generoMusical": null,
+      "sitioWeb": null,
+      "spotifyUrl": null,
+      "instagramUrl": null,
+      "youtubeUrl": null
+    }
+  }
+]
+```
+
+**Obtener un concierto** — `GET /api/v1/concerts/2`
+
+Respuesta `200`:
+
+```json
+{
+  "id": 2,
+  "name": "Rock Night",
+  "date": "2030-11-29T20:00:00",
+  "status": "PUBLICADO",
+  "description": "Noche de rock en Lima",
+  "image": "https://example.com/concert.png",
+  "genre": "ROCK",
+  "platform": {
+    "platformName": "Teleticket",
+    "platformImage": "https://example.com/teleticket.png"
+  },
+  "venue": {
+    "name": "Estadio Demo 9822",
+    "address": "Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "attendees": [
+    4
+  ],
+  "artist": {
+    "id": 3,
+    "email": "artista9822@example.com",
+    "username": "artista9822",
+    "name": "Artista Demo",
+    "role": "ARTIST",
+    "image": "https://example.com/photo.png",
+    "bannerUrl": "https://example.com/banner.png",
+    "generoMusical": "ROCK",
+    "sitioWeb": "https://example.com",
+    "spotifyUrl": "https://open.spotify.com/artist/1",
+    "instagramUrl": "https://instagram.com/demo",
+    "youtubeUrl": "https://youtube.com/@demo"
+  }
+}
+```
+
+**Filtrar por género** — `GET /api/v1/concerts/genre/ROCK`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Show2",
+    "date": "2027-01-01T20:00:00",
+    "status": "PUBLICADO",
+    "description": "d",
+    "image": "x",
+    "genre": "ROCK",
+    "platform": {
+      "platformName": "Tele",
+      "platformImage": "x"
+    },
+    "venue": {
+      "name": "V24896",
+      "address": "A",
+      "latitude": -12.0,
+      "longitude": -77.0,
+      "capacity": 6000
+    },
+    "attendees": [],
+    "artist": {
+      "id": 1,
+      "email": "art24896@test.com",
+      "username": "art24896",
+      "name": null,
+      "role": "ARTIST",
+      "image": null,
+      "bannerUrl": null,
+      "generoMusical": null,
+      "sitioWeb": null,
+      "spotifyUrl": null,
+      "instagramUrl": null,
+      "youtubeUrl": null
+    }
+  }
+]
+```
+
+**Obtener los conciertos de un artista** — `GET /api/v1/concerts/artist/3`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 2,
+    "name": "Rock Night",
+    "date": "2030-11-29T20:00:00",
+    "status": "PUBLICADO",
+    "description": "Noche de rock en Lima",
+    "image": "https://example.com/concert.png",
+    "genre": "ROCK",
+    "platform": {
+      "platformName": "Teleticket",
+      "platformImage": "https://example.com/teleticket.png"
+    },
+    "venue": {
+      "name": "Estadio Demo 9822",
+      "address": "Lima",
+      "latitude": -12.0564,
+      "longitude": -77.0844,
+      "capacity": 32000
+    },
+    "attendees": [
+      4
+    ],
+    "artist": {
+      "id": 3,
+      "email": "artista9822@example.com",
+      "username": "artista9822",
+      "name": "Artista Demo",
+      "role": "ARTIST",
+      "image": "https://example.com/photo.png",
+      "bannerUrl": "https://example.com/banner.png",
+      "generoMusical": "ROCK",
+      "sitioWeb": "https://example.com",
+      "spotifyUrl": "https://open.spotify.com/artist/1",
+      "instagramUrl": "https://instagram.com/demo",
+      "youtubeUrl": "https://youtube.com/@demo"
+    }
+  }
+]
+```
+
+**Obtener los asistentes** — `GET /api/v1/concerts/2/attendees`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 4,
+    "email": "fan9822@example.com",
+    "username": "fan9822",
+    "name": null,
+    "role": "FAN",
+    "image": null,
+    "bannerUrl": null,
+    "generoMusical": null,
+    "sitioWeb": null,
+    "spotifyUrl": null,
+    "instagramUrl": null,
+    "youtubeUrl": null
+  }
+]
+```
+
+**Obtener los conciertos a los que asiste un usuario** — `GET /api/v1/concerts/attended/4`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 2,
+    "name": "Rock Night",
+    "date": "2030-11-29T20:00:00",
+    "status": "PUBLICADO",
+    "description": "Noche de rock en Lima",
+    "image": "https://example.com/concert.png",
+    "genre": "ROCK",
+    "platform": {
+      "platformName": "Teleticket",
+      "platformImage": "https://example.com/teleticket.png"
+    },
+    "venue": {
+      "name": "Estadio Demo 9822",
+      "address": "Lima",
+      "latitude": -12.0564,
+      "longitude": -77.0844,
+      "capacity": 32000
+    },
+    "attendees": [
+      4
+    ],
+    "artist": {
+      "id": 3,
+      "email": "artista9822@example.com",
+      "username": "artista9822",
+      "name": "Artista Demo",
+      "role": "ARTIST",
+      "image": "https://example.com/photo.png",
+      "bannerUrl": "https://example.com/banner.png",
+      "generoMusical": "ROCK",
+      "sitioWeb": "https://example.com",
+      "spotifyUrl": "https://open.spotify.com/artist/1",
+      "instagramUrl": "https://instagram.com/demo",
+      "youtubeUrl": "https://youtube.com/@demo"
+    }
+  }
+]
+```
+
+**Actualizar un concierto** — `PUT /api/v1/concerts/2`
+
+Solicitud:
+
+```json
+{
+  "title": "Rock Night 2",
+  "description": "Noche de rock en Lima",
+  "imageUrl": "https://example.com/concert.png",
+  "date": "2030-11-29T20:00:00",
+  "venue": {
+    "name": "Estadio Demo 9822",
+    "address": "Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "status": "PUBLICADO",
+  "id": 2
+}
+```
+
+Respuesta `200`:
+
+```json
+{
+  "id": 2,
+  "name": "Rock Night 2",
+  "date": "2030-11-29T20:00:00",
+  "status": "PUBLICADO",
+  "description": "Noche de rock en Lima",
+  "image": "https://example.com/concert.png",
+  "genre": "ROCK",
+  "platform": {
+    "platformName": "Teleticket",
+    "platformImage": "https://example.com/teleticket.png"
+  },
+  "venue": {
+    "name": "Estadio Demo 9822",
+    "address": "Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "attendees": [
+    4
+  ],
+  "artist": {
+    "id": 3,
+    "email": "artista9822@example.com",
+    "username": "artista9822",
+    "name": "Artista Demo",
+    "role": "ARTIST",
+    "image": "https://example.com/photo.png",
+    "bannerUrl": "https://example.com/banner.png",
+    "generoMusical": "ROCK",
+    "sitioWeb": "https://example.com",
+    "spotifyUrl": "https://open.spotify.com/artist/1",
+    "instagramUrl": "https://instagram.com/demo",
+    "youtubeUrl": "https://youtube.com/@demo"
+  }
+}
+```
+
+**Cancelar asistencia** — `DELETE /api/v1/concerts/attendees`
+
+Solicitud:
+
+```json
+{
+  "concertId": 2,
+  "userId": 4
+}
+```
+
+Respuesta `200`:
+
+```json
+{
+  "id": 2,
+  "name": "Rock Night 2",
+  "date": "2030-11-29T20:00:00",
+  "status": "PUBLICADO",
+  "description": "Noche de rock en Lima",
+  "image": "https://example.com/concert.png",
+  "genre": "ROCK",
+  "platform": {
+    "platformName": "Teleticket",
+    "platformImage": "https://example.com/teleticket.png"
+  },
+  "venue": {
+    "name": "Estadio Demo 9822",
+    "address": "Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "attendees": [],
+  "artist": {
+    "id": 3,
+    "email": "artista9822@example.com",
+    "username": "artista9822",
+    "name": "Artista Demo",
+    "role": "ARTIST",
+    "image": "https://example.com/photo.png",
+    "bannerUrl": "https://example.com/banner.png",
+    "generoMusical": "ROCK",
+    "sitioWeb": "https://example.com",
+    "spotifyUrl": "https://open.spotify.com/artist/1",
+    "instagramUrl": "https://instagram.com/demo",
+    "youtubeUrl": "https://youtube.com/@demo"
+  }
+}
+```
+
+**Eliminar un concierto** — `DELETE /api/v1/concerts/2`
+
+Respuesta `200`:
+
+```json
+Concert with given id successfully deleted
+```
+
+##### 5.3.2.5.3 Observaciones y commits
+
+- Sin un token válido, las operaciones protegidas responden 403, y así se documentan en ambos servicios.
+- Se documentan los 503 de las operaciones que requieren otro servicio: crear un concierto, confirmar asistencia y consultar estadísticas.
+- `OpenApiIntegrationTest` verifica que las 11 operaciones de cada servicio tengan descripción y la respuesta 403 cuando están protegidas.
+- Las consultas de listas de conciertos responden 404 si no hay resultados, igual que en el Sprint 1.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/iam-service` | `e03a8f4` | refactor(iam): extract iam-service from the monolith | Move authentication, users and artists to their own module and database. Remaining contexts store user ids and read users through UsersContextFacade, keeping the public JSON contract. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/concerts-service` | `f4802f5` | refactor(concerts): extract concerts-service from the monolith | Move concerts to their own module and database. Related events keep the concert id, own their venue and status, and check concerts through ConcertsContextFacade. Reminders run hourly over consecutive windows and tolerate failed deliveries. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/openapi-error-responses` | `0edcf2e` | docs(openapi): document shared error responses per service | Add 403 and 503 responses with examples, align documented codes with the actual behavior, use each service name and verify the published specification. | 02/12/2026 |
+
+> **Pendiente:** capturas de Swagger UI de ambos servicios.
+
+#### 5.3.2.6 Software Deployment Evidence for Sprint Review
+
+El despliegue se realiza en Docker local con un contenedor por servicio. Ambos servicios nuevos tienen su propio Dockerfile y base de datos.
+
+| Contenedor | Puerto | Base de datos |
+| --- | --- | --- |
+| `gigmap-gateway` | 8080 | – |
+| `gigmap-monolith` | 8081 | `gigmap_monolith` |
+| `gigmap-analytics` | 8082 | `gigmap_analytics` |
+| `gigmap-notifications` | 8083 | `gigmap_notifications` |
+| `gigmap-iam` | 8084 | `gigmap_iam` |
+| `gigmap-concerts` | 8085 | `gigmap_concerts` |
+| `gigmap-postgres` | 5432 | PostgreSQL 16 con las cinco bases |
+
+Pasos realizados:
+
+1. Crear `.env` con las variables de `.env.example` y credenciales locales.
+2. Construir las imágenes y levantar los contenedores en un volumen nuevo:
+
+   ```bash
+   docker compose -p gigmap-s2b up -d --build
+   ```
+
+3. Comprobar los contenedores con `docker ps`.
+4. Comprobar que cada servicio publique su especificación en `/v3/api-docs` (200 en los puertos 8081 a 8085).
+5. Enviar las solicitudes al gateway en el puerto 8080.
+
+El volumen debe ser nuevo porque el anterior conserva claves foráneas hacia `users` y `concerts`. La separación de datos se comprobó consultando las tablas:
+
+| Base | Tablas |
+| --- | --- |
+| `gigmap_iam` | `users`, `user_following_artists` |
+| `gigmap_concerts` | `concerts`, `concert_attendees`, `platforms`, `venues` |
+| `gigmap_monolith` | `communities`, `community_members`, `posts`, `user_likes`, `threads`, `comments`, `reactions`, `reports`, `connections`, `connection_requests`, `related_events`, `related_event_participants`, `venues` |
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/iam-service` | `5b3b7eb` | feat(gateway): route iam requests and run iam-service in compose | Add the gateway route, the container and the gigmap_iam database. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/concerts-service` | `8be96c3` | feat(gateway): route concerts requests and run concerts-service in compose | Add the gateway route, the container and the gigmap_concerts database. | 02/12/2026 |
+
+> **Pendiente:** capturas de la construcción, de `docker ps` y de Docker Desktop.
+
+#### 5.3.2.7 Team Collaboration Insights during Sprint
+
+Con corte al 03/12/2026, el trabajo del Sprint está integrado en `develop` y `main`. El release 1.0.0 se publicó con los pull requests [gigmap-backend #8](https://github.com/fundamentos202620/gigmap-backend/pull/8) (merge commit `304dd6c`) y [gigmap-acceptance-tests #3](https://github.com/fundamentos202620/gigmap-acceptance-tests/pull/3) (`cb3e7c1`).
+
+| Repositorio | Ramas | Commits |
+| --- | --- | --- |
+| `gigmap-backend` | `feature/iam-service`, `feature/concerts-service`, `feature/openapi-error-responses` | 10 |
+| `report` | `feature/add-iteration-2` | 2 |
+| `gigmap-mobile` | – | 0 |
+| `gigmap-acceptance-tests` | `feature/add-sprint-2-features` | 1 |
+
+Hasta esta fecha, todos los commits pertenecen a una sola cuenta (`ariaalizz`). En `gigmap-backend`, cada rama parte de la anterior, por lo que deben integrarse en el orden indicado.
+
+> **Pendiente:** participación de los demás integrantes en la implementación, revisión de los pull requests y capturas de Insights (Contributors, Commits y Network).
+
+#### 5.3.2.8 Kanban Board
+
+| To-do | In-Process | To-Review | Done |
+| --- | --- | --- | --- |
+| T2-13, T2-15 | – | T2-14 | T2-01, T2-02, T2-03, T2-04, T2-05, T2-06, T2-07, T2-08, T2-09, T2-10, T2-11, T2-12 |
+
+De los 15 work-items, 12 están en *Done*, 1 en *To-Review* y 2 en *To-do*. La tabla refleja el estado del código y debe trasladarse al tablero del equipo.
+
+> **Pendiente:** captura y URL pública del tablero del Sprint 2.
+
+### 5.3.3 Sprint 3
+
+#### 5.3.3.1 Sprint Backlog 3
+
+El objetivo del Sprint 3 es extraer del monolito las comunidades y las conexiones como microservicios independientes, manteniendo el contrato que utiliza la aplicación móvil. El Sprint implementa la Iteración 3 de ADD, descrita en la sección 4.3.4.
+
+Las User Stories relacionadas ya formaban parte del producto. El Product Backlog no contiene User Stories específicas de conexiones ni de foros, por lo que esas tareas se vinculan únicamente con los drivers de la iteración.
+
+| Id (User Story / driver) | Title | Task Id | Task | Description | Estimation (Hours) | Assigned To | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ADB-22 / US04, US07, US18 | Crear, buscar y ver comunidades | T3-01 | Extraer comunidades | Mover comunidades y membresías a `communities-service` con base propia. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-22 / US19, US21 | Reaccionar a publicaciones y ver likes | T3-02 | Extraer publicaciones | Mover publicaciones y likes a `communities-service`. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-22 | Extraer comunidades | T3-03 | Extraer foros | Mover hilos, comentarios, reacciones y reportes a `communities-service`. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-23 | Extraer conexiones | T3-04 | Extraer `connections-service` | Mover solicitudes y conexiones a su módulo y base. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-25 | Aislar los fallos de notifications | T3-05 | Tolerar fallos de los avisos | Notificar después de guardar y registrar los fallos. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-26 | Alinear la API con la aplicación móvil | T3-06 | Aceptar solicitudes de conexión y reportes | Usar al usuario autenticado, los ids de la ruta y el alias `userId`. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-27 | Solicitudes enviadas | T3-07 | Separar comandos y consultas | Corregir la consulta y dividir `ConnectionService`. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-28 | Errores coherentes | T3-08 | Responder 400 o 404 | Manejar parámetros ausentes y referencias inexistentes. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-29 | Pruebas de comportamiento | T3-09 | Ejecutar escenarios con Cucumber | Automatizar comunidades, publicaciones, foros y conexiones. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-24 | Conservar el contrato público | T3-10 | Enrutar y desplegar en Docker Compose | Agregar rutas, contenedores y bases de ambos servicios. | Pendiente del equipo | Pendiente del equipo | Done |
+| Criterio de documentación | OpenAPI por servicio | T3-11 | Documentar con ejemplos en Swagger | Agregar ejemplos y respuestas de error en ambos servicios. | Pendiente del equipo | Pendiente del equipo | Done |
+| Evidencia | Ejecución | T3-12 | Preparar la colección de Postman | Reunir las 35 operaciones y los casos de error. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-22 a ADB-29 | Iteración 3 de ADD | T3-13 | Documentar la Iteración 3 y el ADR | Redactar 4.3.4 y ADR 0004. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-24 | Conservar el contrato público | T3-14 | Probar la aplicación móvil contra el gateway | Verificar los flujos de comunidades y conexiones. | Pendiente del equipo | Pendiente del equipo | To-do |
+| GitFlow | Integración | T3-15 | Revisar e integrar las ramas en `develop` | Abrir y revisar los pull requests de las ramas del Sprint. | Pendiente del equipo | Pendiente del equipo | To-Review |
+| Evidencia | Sprint Review | T3-16 | Reunir capturas, video e insights | Completar las evidencias pendientes de esta sección. | Pendiente del equipo | Pendiente del equipo | To-do |
+
+El estado *Done* indica que la tarea está implementada y verificada localmente. La integración en `develop` (T3-15) está en *To-Review*: las ramas se integraron el 03/12/2026 sin la revisión de otro integrante.
+
+> **Pendiente:** estimaciones, responsables y fechas del Sprint 3; captura y URL pública del tablero.
+
+#### 5.3.3.2 Development Evidence for Sprint Review
+
+Los principales avances fueron los siguientes:
+
+- **`communities-service`.** Atiende `/api/v1/communities`, `/api/v1/forums` y `/api/v1/posts` con la base `gigmap_communities`.
+- **`connections-service`.** Atiende `/api/v1/connections` con la base `gigmap_connections` y separa los servicios de comando y consulta.
+- **Monolito.** Conserva únicamente relatedevents.
+- **`common`.** Responde 400 ante parámetros ausentes o inválidos en todos los servicios.
+
+Las estrategias de descomposición aplicadas fueron Strangler Fig, descomposición por subdominio, Database per Service y Anti-Corruption Layer. El detalle está en el ADR 0004 del repositorio `gigmap-backend`.
+
+La extracción también corrigió los siguientes problemas:
+
+| Problema | Corrección |
+| --- | --- |
+| La aplicación móvil no indica quién solicita o acepta una conexión | Se utiliza al usuario autenticado. |
+| La aplicación móvil reporta con `userId` y el id en la ruta | Se aceptan ambos. |
+| Las solicitudes enviadas devolvían las recibidas | Consulta propia por emisor. |
+| Un fallo de notifications impedía publicar y dar like | El fallo se registra y la operación continúa. |
+| El aviso de publicación nueva no incluía su id | El evento se emite después de guardar. |
+| No se podía eliminar una comunidad con hilos | Se eliminan sus hilos, comentarios y reacciones. |
+| Varios errores del cliente respondían 500 | Responden 400 o 404. |
+
+Además, solo el destinatario puede aceptar una solicitud, no se admite una solicitud si existe otra pendiente en sentido contrario y el nombre de la comunidad es obligatorio.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/communities-service` | `3cf0b6f` | docs(adr): record communities and connections extraction | Define the service boundaries, tolerant notifications and the request compatibility rules before moving the code. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/communities-service` | `2e2c627` | fix(common): answer 400 to missing or invalid parameters | Missing request parameters and type mismatches answered 500 in every service. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/communities-service` | `e405ef7` | refactor(communities): extract communities-service from the monolith | Move communities, forums and posts to their own module, database and gateway route. Notify after the post is stored and tolerate failures, take forum ids from the path, accept the report sent by the mobile app and answer 4xx to client errors. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/communities-service` | `6137036` | test(communities): run community, post and forum scenarios with Cucumber | Cover membership, publishing, likes, threads and reports, including unavailable users and notifications services. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/connections-service` | `33ae386` | refactor(connections): extract connections-service from the monolith | Move connections to its own module, database and gateway route. Split commands and queries, fix the outgoing requests query, default to the authenticated user and let only the target accept a request. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/connections-service` | `081417a` | test(connections): run connection scenarios with Cucumber | Cover sending, accepting and rejecting requests as the mobile app sends them, and an unavailable users service. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/connections-service` | `8ae7cbe` | docs(readme): describe communities and connections services | Update modules, routes, databases and variables after Sprint 3. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/connections-service` | `028738f` | docs(openapi): match the date format of comments and reports | Both resources serialize the date as text. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/connections-service` | `564dfca` | test(postman): add sprint 3 collection | Cover every communities and connections operation through the gateway and store tokens and ids between requests. | 02/12/2026 |
+| fundamentos202620/report | `feature/add-iteration-3` | `f60fd85` | docs(architecture): add iteration 3 design | Define the drivers, design concepts, interfaces, views and decisions to extract communities and connections from the monolith. | 02/12/2026 |
+| fundamentos202620/report | `feature/add-iteration-3` | `c9ba2df` | docs(architecture): add iteration 3 analysis | Record the verified results of communities and connections, the pending work and the table of contents entries. | 02/12/2026 |
+
+Las ramas del Sprint se integraron en `develop` mediante los siguientes pull requests, todos con merge commit:
+
+| Repositorio | Pull request | Rama | Merge commit | GitHub Actions | Fecha |
+| --- | --- | --- | --- | --- | --- |
+| gigmap-backend | [#5](https://github.com/fundamentos202620/gigmap-backend/pull/5) | `feature/communities-service` | `8fafa76` | [Correcto](https://github.com/fundamentos202620/gigmap-backend/actions/runs/47146403844) | 03/12/2026 |
+| gigmap-backend | [#6](https://github.com/fundamentos202620/gigmap-backend/pull/6) | `feature/connections-service` | `289815a` | [Correcto](https://github.com/fundamentos202620/gigmap-backend/actions/runs/47147405505) | 03/12/2026 |
+| report | [#6](https://github.com/fundamentos202620/report/pull/6) | `feature/add-iteration-3` | `9773bf0` | – | 03/12/2026 |
+| report | [#7](https://github.com/fundamentos202620/report/pull/7) | `feature/add-sprint-3-evidence` | `c4d3f64` | – | 03/12/2026 |
+
+GitHub Actions ejecuta la integración continua de `gigmap-backend`; los demás repositorios no tienen un pipeline configurado.
+
+> **Pendiente:** revisión de los pull requests por otro integrante.
+
+#### 5.3.3.3 Testing Suite Evidence for Sprint Review
+
+Las pruebas se ejecutan con `./mvnw -B clean verify` sobre H2 en memoria. El resultado fue de **188 pruebas, sin fallos ni errores**.
+
+| Módulo | Unitarias | Integración | Comportamiento (BDD) | Total |
+| --- | --- | --- | --- | --- |
+| `communities-service` | 28 | 13 | 15 | 56 |
+| `connections-service` | 19 | 10 | 10 | 39 |
+| `iam-service` | 5 | 10 | 8 | 23 |
+| `concerts-service` | 28 | 8 | 9 | 45 |
+| `monolith` | 16 | 3 | 0 | 19 |
+| `notifications-service` | 4 | 2 | 0 | 6 |
+| **Total** | **100** | **46** | **42** | **188** |
+
+Las pruebas de los adaptadores REST, que usan un servidor HTTP local, se cuentan como unitarias. `analytics-service`, `common` y `gateway` no tienen pruebas propias.
+
+##### 5.3.3.3.1 Core unit tests y pruebas de integración
+
+| Servicio | Clase | Pruebas | Tipo |
+| --- | --- | --- | --- |
+| communities | CommunityCommandServiceImplTest | 7 | Unitaria |
+| communities | CommunityQueryServiceImplTest | 3 | Unitaria |
+| communities | PostCommandServiceImplTest | 6 | Unitaria |
+| communities | PostEventHandlersTest | 3 | Unitaria |
+| communities | PostQueryServiceImplTest | 4 | Unitaria |
+| communities | RestUsersContextFacadeAdapterTest | 5 | Unitaria (adaptador) |
+| communities | CommunityIntegrationTest | 7 | Integración |
+| communities | OpenApiIntegrationTest | 2 | Integración |
+| communities | PostIntegrationTest | 4 | Integración |
+| connections | ConnectionCommandServiceImplTest | 11 | Unitaria |
+| connections | ConnectionQueryServiceImplTest | 3 | Unitaria |
+| connections | RestUsersContextFacadeAdapterTest | 5 | Unitaria (adaptador) |
+| connections | ConnectionIntegrationTest | 8 | Integración |
+| connections | OpenApiIntegrationTest | 2 | Integración |
+
+##### 5.3.3.3.2 Behavior tests
+
+Los escenarios se ejecutan sobre la API REST con Cucumber. Se simulan las respuestas de IAM y, en communities, las de notifications.
+
+| User Story / driver | Feature file | Escenarios |
+| --- | --- | --- |
+| US04, US18 | `communities-service/src/test/resources/features/create_community.feature` | 4 |
+| US19, ADB-25 | `communities-service/src/test/resources/features/community_posts.feature` | 6 |
+| ADB-22, ADB-26 | `communities-service/src/test/resources/features/forum_threads.feature` | 5 |
+| ADB-23, ADB-26, ADB-27, ADB-28 | `connections-service/src/test/resources/features/connections.feature` | 10 |
+
+**`community_posts.feature`**
+
+```gherkin
+Feature: Publicar en una comunidad
+  Como fan de la música
+  Quiero publicar y reaccionar en una comunidad
+  Para compartir contenido con otros usuarios
+
+  Background:
+    Given existe un usuario registrado en el sistema
+    And existe una comunidad llamada "Rock Fans Perú"
+
+  Scenario: Publicar en una comunidad
+    When el usuario publica "Hola a todos" en la comunidad
+    Then el sistema debe responder con el código 201
+    And se debe solicitar el aviso de la publicación con su id
+
+  Scenario: Publicar cuando las notificaciones no están disponibles
+    Given el servicio de notificaciones no está disponible
+    When el usuario publica "Hola a todos" en la comunidad
+    Then el sistema debe responder con el código 201
+    And la publicación debe quedar guardada
+
+  Scenario: Publicar sin el servicio de usuarios
+    Given el servicio de usuarios no está disponible
+    When el usuario publica "Hola a todos" en la comunidad
+    Then el sistema debe responder con el código 503
+
+  Scenario: Dar like a la publicación de otro usuario
+    Given otro usuario publicó en la comunidad
+    When el usuario da like a la publicación
+    Then el sistema debe responder con el código 200
+    And la publicación debe incluir el like del usuario
+    And se debe solicitar el aviso al autor
+
+  Scenario: Dar like dos veces a una publicación
+    Given otro usuario publicó en la comunidad
+    And el usuario da like a la publicación
+    When el usuario da like a la publicación
+    Then el sistema debe responder con el código 400
+
+  Scenario: Consultar sin autenticación
+    When un visitante sin token consulta las comunidades
+    Then el sistema debe responder con el código 403
+```
+
+**`create_community.feature`**
+
+```gherkin
+Feature: Crear y gestionar comunidades
+  Como fan de la música
+  Quiero crear y gestionar comunidades
+  Para compartir contenido y conectar con otros usuarios
+
+  Background:
+    Given existe un usuario registrado en el sistema
+
+  Scenario: Crear comunidad exitosamente
+    When el usuario crea una comunidad con:
+      | name        | Rock Fans Perú                          |
+      | description | Comunidad para fans del rock en Perú    |
+      | imageUrl    | https://image.com/community-rock.png    |
+    Then el sistema debe crear la comunidad correctamente
+    And la comunidad debe tener nombre "Rock Fans Perú"
+    And la comunidad debe tener descripción "Comunidad para fans del rock en Perú"
+    And la comunidad debe tener una imagen "https://image.com/community-rock.png"
+
+  Scenario: Intentar crear comunidad con datos inválidos
+    When el usuario intenta crear una comunidad con:
+      | name        |                                         |
+      | description |                                        |
+      | imageUrl    | not-a-valid-url                        |
+    Then el sistema debe rechazar la creación de la comunidad
+    And debe mostrarse un mensaje indicando datos inválidos
+
+  Scenario: Unirse a una comunidad existente
+    Given existe una comunidad llamada "Rock Fans Perú"
+    And el usuario aún no es miembro de esta comunidad
+    When el usuario se une a la comunidad
+    Then el usuario debe aparecer en la lista de miembros de la comunidad
+
+  Scenario: Abandonar una comunidad
+    Given existe una comunidad llamada "Rock Fans Perú"
+    And el usuario ya es miembro de esta comunidad
+    When el usuario abandona la comunidad
+    Then el usuario ya no debe aparecer en la lista de miembros de la comunidad
+```
+
+**`forum_threads.feature`**
+
+```gherkin
+Feature: Participar en un foro
+  Como fan de la música
+  Quiero participar en los hilos de un foro
+  Para conversar con otros usuarios
+
+  Background:
+    Given existe un usuario registrado en el sistema
+    And existe una comunidad llamada "Rock Fans Perú"
+    And existe un hilo en el foro
+
+  Scenario: Comentar un hilo
+    When el usuario comenta "Buen tema" en el hilo
+    Then el sistema debe responder con el código 201
+    And el detalle del hilo debe incluir el comentario "Buen tema"
+
+  Scenario: Ver un hilo sin el servicio de usuarios
+    Given el usuario comenta "Buen tema" en el hilo
+    And el servicio de usuarios no está disponible
+    When el usuario consulta el hilo
+    Then el sistema debe responder con el código 200
+    And el comentario no debe incluir el nombre del autor
+
+  Scenario: Reaccionar a un hilo
+    When el usuario reacciona al hilo con "LIKE"
+    Then el sistema debe responder con el código 201
+
+  Scenario: Reaccionar con un emoji desconocido
+    When el usuario reacciona al hilo con "PIZZA"
+    Then el sistema debe responder con el código 400
+
+  Scenario: Reportar un hilo desde la aplicación
+    When el usuario reporta el hilo por "Spam"
+    Then el sistema debe responder con el código 201
+    And el reporte debe identificar el hilo y al usuario
+```
+
+**`connections.feature`**
+
+```gherkin
+Feature: Conectar con otros fans
+  Como fan
+  Quiero enviar y responder solicitudes de conexión
+  Para interactuar con otros fans
+
+  Background:
+    Given existen los fans "Ana" y "Luis"
+
+  Scenario: Enviar una solicitud desde la aplicación
+    When "Ana" solicita conectar con "Luis"
+    Then el sistema debe responder con el código 201
+    And "Ana" debe tener una solicitud enviada a "Luis"
+    And "Luis" debe tener una solicitud recibida de "Ana"
+    And "Luis" no debe tener solicitudes enviadas
+
+  Scenario: Aceptar una solicitud
+    Given "Ana" solicita conectar con "Luis"
+    When "Luis" acepta la solicitud
+    Then el sistema debe responder con el código 200
+    And "Ana" y "Luis" deben estar conectados
+
+  Scenario: Aceptar una solicitud propia
+    Given "Ana" solicita conectar con "Luis"
+    When "Ana" acepta la solicitud
+    Then el sistema debe responder con el código 400
+    And "Ana" y "Luis" no deben estar conectados
+
+  Scenario: Rechazar una solicitud
+    Given "Ana" solicita conectar con "Luis"
+    When "Luis" rechaza la solicitud
+    Then el sistema debe responder con el código 200
+    And "Ana" y "Luis" no deben estar conectados
+
+  Scenario: Aceptar una solicitud ya rechazada
+    Given "Ana" solicita conectar con "Luis"
+    And "Luis" rechaza la solicitud
+    When "Luis" acepta la solicitud
+    Then el sistema debe responder con el código 400
+
+  Scenario: Repetir una solicitud pendiente
+    Given "Ana" solicita conectar con "Luis"
+    When "Ana" solicita conectar con "Luis"
+    Then el sistema debe responder con el código 400
+
+  Scenario: Enviar una solicitud sin el servicio de usuarios
+    Given el servicio de usuarios no está disponible
+    When "Ana" solicita conectar con "Luis"
+    Then el sistema debe responder con el código 503
+
+  Scenario: Ver conexiones sin el servicio de usuarios
+    Given "Ana" solicita conectar con "Luis"
+    And "Luis" acepta la solicitud
+    And el servicio de usuarios no está disponible
+    When "Ana" consulta sus conexiones
+    Then el sistema debe responder con el código 200
+    And la conexión no debe incluir el nombre del usuario
+
+  Scenario: Consultar sin indicar el usuario
+    When "Ana" consulta las solicitudes recibidas sin indicar el usuario
+    Then el sistema debe responder con el código 400
+
+  Scenario: Consultar sin autenticación
+    When un visitante sin token consulta las conexiones
+    Then el sistema debe responder con el código 403
+```
+
+##### 5.3.3.3.3 Commits relacionados con Testing
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/communities-service` | `6137036` | test(communities): run community, post and forum scenarios with Cucumber | Cover membership, publishing, likes, threads and reports, including unavailable users and notifications services. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/connections-service` | `081417a` | test(connections): run connection scenarios with Cucumber | Cover sending, accepting and rejecting requests as the mobile app sends them, and an unavailable users service. | 02/12/2026 |
+
+Los commits de extracción también trasladan y amplían las pruebas unitarias y de integración existentes.
+
+> **Pendiente:** captura de la ejecución de las pruebas y del pipeline de GitHub Actions. Los escenarios de US07 y US21 no están automatizados en el backend.
+
+#### 5.3.3.4 Execution Evidence for Sprint Review
+
+La solución se ejecutó con Docker Compose el 02/12/2026 y las solicitudes se enviaron al gateway en `http://localhost:8080`, con datos de demostración. Las 35 operaciones de ambos servicios respondieron con el código esperado; el detalle está en la sección 5.3.3.5. Además, se verificaron los casos de error:
+
+| Caso | Solicitud | Código | Mensaje |
+| --- | --- | --- | --- |
+| Crear una comunidad sin nombre | `POST /api/v1/communities` | 400 | Community name cannot be null or blank |
+| Actualizar una comunidad inexistente | `PUT /api/v1/communities/999999` | 404 | – |
+| Unirse dos veces | `POST /api/v1/communities/1/join` | 400 | User is already a member of this community |
+| Unirse sin indicar el usuario | `POST /api/v1/communities/1/join` | 400 | Required request parameter 'userId' for method parameter type Long is not present |
+| Unirse con un usuario inexistente | `POST /api/v1/communities/1/join` | 400 | User not found |
+| Dar like dos veces | `POST /api/v1/posts/1/like` | 400 | User has already liked this post |
+| Reaccionar con un emoji desconocido | `POST /api/v1/forums/threads/1/reactions` | 400 | No enum constant com.staybits.gigmapapi.communities.domain.model.valueobjects.ReactionEmoji.PIZZA |
+| Consultar las solicitudes enviadas de quien no envió ninguna | `GET /api/v1/connections/requests/outgoing` | 404 | – |
+| Repetir una solicitud pendiente | `POST /api/v1/connections/requests` | 400 | A pending request already exists between these users |
+| Aceptar una solicitud propia | `PUT /api/v1/connections/requests/1/accept` | 400 | Only the target user can accept the connection request |
+| Consultar las recibidas sin indicar el usuario | `GET /api/v1/connections/requests/incoming` | 400 | Required request parameter 'userId' for method parameter type Long is not present |
+| Consultar comunidades sin token | `GET /api/v1/communities` | 403 | – |
+| Consultar conexiones sin token | `GET /api/v1/connections` | 403 | – |
+
+También se detuvo un servicio para comprobar el comportamiento de los que dependen de él:
+
+| Servicio detenido | Operación | Resultado |
+| --- | --- | --- |
+| `notifications-service` | Publicar y dar like | 201 y 200, con el fallo registrado |
+| `iam-service` | Ver un hilo y las conexiones | 200 sin los nombres de usuario |
+| `iam-service` | Publicar y solicitar una conexión | 503 |
+| `monolith` | Consultar comunidades y conexiones | 200 |
+
+El archivo `docs/postman/gigmap-sprint-3.postman_collection.json` de `gigmap-backend` reúne 44 solicitudes, que incluyen las 35 operaciones y casos de error. Se reprodujo localmente y sus 45 comprobaciones fueron correctas; la ejecución en Postman corresponde al equipo.
+
+Las siguientes capturas muestran solicitudes ejecutadas desde Swagger UI el 02/12/2026, dirigidas al puerto de cada servicio:
+
+*Crear una comunidad (201)*
+
+![Crear una comunidad (201)](assets/images/execution-evidence/sprint-3/01-create-community.png)
+
+*Obtener las comunidades (200)*
+
+![Obtener las comunidades (200)](assets/images/execution-evidence/sprint-3/02-list-communities.png)
+
+*Unirse a una comunidad (200)*
+
+![Unirse a una comunidad (200)](assets/images/execution-evidence/sprint-3/03-join-community.png)
+
+*Publicar en una comunidad (201)*
+
+![Publicar en una comunidad (201)](assets/images/execution-evidence/sprint-3/04-create-post.png)
+
+*Dar like (200)*
+
+![Dar like (200)](assets/images/execution-evidence/sprint-3/05-like-post.png)
+
+*Obtener la publicación con el like (200)*
+
+![Obtener la publicación con el like (200)](assets/images/execution-evidence/sprint-3/06-get-post.png)
+
+*Crear un hilo (201)*
+
+![Crear un hilo (201)](assets/images/execution-evidence/sprint-3/07-create-thread.png)
+
+*Comentar un hilo (201)*
+
+![Comentar un hilo (201)](assets/images/execution-evidence/sprint-3/08-comment-thread.png)
+
+*Reaccionar a un hilo (201)*
+
+![Reaccionar a un hilo (201)](assets/images/execution-evidence/sprint-3/09-react-thread.png)
+
+*Obtener el hilo con el comentario y la reacción (200)*
+
+![Obtener el hilo con el comentario y la reacción (200)](assets/images/execution-evidence/sprint-3/10-get-thread.png)
+
+*Solicitar una conexión sin indicar el emisor (201)*
+
+![Solicitar una conexión sin indicar el emisor (201)](assets/images/execution-evidence/sprint-3/11-create-connection-request.png)
+
+*Obtener las solicitudes enviadas (200)*
+
+![Obtener las solicitudes enviadas (200)](assets/images/execution-evidence/sprint-3/12-outgoing-requests.png)
+
+*Obtener las solicitudes recibidas (200)*
+
+![Obtener las solicitudes recibidas (200)](assets/images/execution-evidence/sprint-3/13-incoming-requests.png)
+
+*Aceptar una solicitud propia (400)*
+
+![Aceptar una solicitud propia (400)](assets/images/execution-evidence/sprint-3/14-accept-own-request-400.png)
+
+*Aceptar una solicitud (200)*
+
+![Aceptar una solicitud (200)](assets/images/execution-evidence/sprint-3/15-accept-request.png)
+
+*Obtener las conexiones (200)*
+
+![Obtener las conexiones (200)](assets/images/execution-evidence/sprint-3/16-list-connections.png)
+
+*Comprobar la conexión (200)*
+
+![Comprobar la conexión (200)](assets/images/execution-evidence/sprint-3/17-check-connection.png)
+
+> **Pendiente:** capturas de Postman, capturas de la aplicación móvil y URL del video de ejecución.
+
+#### 5.3.3.5 Microservices Documentation Evidence for Sprint Review
+
+Cada servicio publica su propia especificación OpenAPI 3 mediante springdoc, con ejemplos en los parámetros y en los cuerpos.
+
+| Servicio | Swagger UI | OpenAPI JSON | Operaciones |
+| --- | --- | --- | --- |
+| `communities-service` | `http://localhost:8086/swagger-ui.html` | `http://localhost:8086/v3/api-docs` | 28 |
+| `connections-service` | `http://localhost:8087/swagger-ui.html` | `http://localhost:8087/v3/api-docs` | 7 |
+
+Las URL corresponden al entorno local. Todas las operaciones requieren la cabecera `Authorization: Bearer <token>`. Los ejemplos provienen de la ejecución del 02/12/2026 a través del gateway; las listas se muestran con un elemento.
+
+##### 5.3.3.5.1 communities-service
+
+*Swagger UI de communities-service*
+
+![Swagger UI de communities-service](assets/images/execution-evidence/sprint-3/00-swagger-communities.png)
+
+| Verbo | Sintaxis | Acción | Códigos documentados |
+| --- | --- | --- | --- |
+| `POST` | `/api/v1/communities` | Crear una comunidad | 201, 400, 403 |
+| `GET` | `/api/v1/communities` | Obtener las comunidades | 200, 403, 404 |
+| `GET` | `/api/v1/communities/{communityId}` | Obtener una comunidad | 200, 403, 404 |
+| `PUT` | `/api/v1/communities/{id}` | Actualizar una comunidad | 200, 400, 403, 404 |
+| `DELETE` | `/api/v1/communities/{id}` | Eliminar una comunidad con sus publicaciones e hilos | 204, 403, 404 |
+| `POST` | `/api/v1/communities/{communityId}/join?userId=` | Unirse a una comunidad | 200, 400, 403, 503 |
+| `DELETE` | `/api/v1/communities/{communityId}/leave?userId=` | Abandonar una comunidad | 200, 400, 403, 503 |
+| `GET` | `/api/v1/communities/joined/{userId}` | Obtener las comunidades de un usuario | 200, 403, 404 |
+| `POST` | `/api/v1/posts` | Publicar en una comunidad | 201, 400, 403, 503 |
+| `GET` | `/api/v1/posts?communityId=` | Obtener las publicaciones; `communityId` es opcional | 200, 403, 404 |
+| `GET` | `/api/v1/posts/{postId}` | Obtener una publicación | 200, 403, 404 |
+| `PUT` | `/api/v1/posts/{id}` | Actualizar una publicación | 200, 400, 403, 404 |
+| `DELETE` | `/api/v1/posts/{id}` | Eliminar una publicación | 200, 403, 404 |
+| `POST` | `/api/v1/posts/{postId}/like?userId=` | Dar like | 200, 400, 403, 503 |
+| `DELETE` | `/api/v1/posts/{postId}/unlike?userId=` | Quitar el like | 200, 400, 403, 503 |
+| `GET` | `/api/v1/posts/liked_by/{userId}` | Obtener las publicaciones con like de un usuario | 200, 403, 404 |
+| `GET` | `/api/v1/forums` | Obtener los foros (comunidades con género) | 200, 403, 404 |
+| `GET` | `/api/v1/forums/{forumId}` | Obtener un foro | 200, 403, 404 |
+| `GET` | `/api/v1/forums/{forumId}/threads` | Obtener los hilos de un foro | 200, 403, 404 |
+| `POST` | `/api/v1/forums/{forumId}/threads` | Crear un hilo | 201, 400, 403, 503 |
+| `GET` | `/api/v1/forums/threads/{threadId}` | Obtener un hilo con comentarios y reacciones | 200, 403, 404 |
+| `POST` | `/api/v1/forums/threads/{threadId}/comments` | Comentar un hilo | 201, 400, 403, 503 |
+| `POST` | `/api/v1/forums/threads/{threadId}/reactions` | Reaccionar a un hilo | 201, 400, 403, 503 |
+| `DELETE` | `/api/v1/forums/threads/{threadId}/reactions/{reactionId}` | Quitar la reacción de un hilo | 200, 400, 403 |
+| `POST` | `/api/v1/forums/threads/{threadId}/reports` | Reportar un hilo | 201, 400, 403 |
+| `POST` | `/api/v1/forums/comments/{commentId}/reactions` | Reaccionar a un comentario | 201, 400, 403, 503 |
+| `DELETE` | `/api/v1/forums/comments/{commentId}/reactions/{reactionId}` | Quitar la reacción de un comentario | 200, 400, 403 |
+| `POST` | `/api/v1/forums/comments/{commentId}/reports` | Reportar un comentario | 201, 400, 403 |
+
+**Crear una comunidad** — `POST /api/v1/communities`
+
+Solicitud:
+
+```json
+{
+  "id": 0,
+  "name": "Rock Fans 48595",
+  "image": "https://example.com/c.png",
+  "description": "Fans del rock",
+  "posts": [],
+  "members": []
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 1,
+  "name": "Rock Fans 48595",
+  "description": "Fans del rock",
+  "image": "https://example.com/c.png",
+  "genre": null,
+  "posts": [],
+  "members": []
+}
+```
+
+**Obtener las comunidades** — `GET /api/v1/communities`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Rock Fans Peru 48595",
+    "description": "Fans del rock en Peru",
+    "image": "https://example.com/c2.png",
+    "genre": "ROCK",
+    "posts": [],
+    "members": []
+  }
+]
+```
+
+**Obtener una comunidad** — `GET /api/v1/communities/1`
+
+Respuesta `200`:
+
+```json
+{
+  "id": 1,
+  "name": "Rock Fans Peru 48595",
+  "description": "Fans del rock en Peru",
+  "image": "https://example.com/c2.png",
+  "genre": "ROCK",
+  "posts": [],
+  "members": []
+}
+```
+
+**Actualizar una comunidad** — `PUT /api/v1/communities/1`
+
+Solicitud:
+
+```json
+{
+  "name": "Rock Fans Peru 48595",
+  "image": "https://example.com/c2.png",
+  "description": "Fans del rock en Peru",
+  "genre": "ROCK"
+}
+```
+
+Respuesta `200`:
+
+```json
+{
+  "id": 1,
+  "name": "Rock Fans Peru 48595",
+  "description": "Fans del rock en Peru",
+  "image": "https://example.com/c2.png",
+  "genre": "ROCK",
+  "posts": [],
+  "members": []
+}
+```
+
+**Eliminar una comunidad con sus publicaciones e hilos** — `DELETE /api/v1/communities/1`
+
+Respuesta `204` sin contenido.
+
+**Unirse a una comunidad** — `POST /api/v1/communities/1/join?userId=1`
+
+Respuesta `200` sin contenido.
+
+**Abandonar una comunidad** — `DELETE /api/v1/communities/1/leave?userId=1`
+
+Respuesta `200` sin contenido.
+
+**Obtener las comunidades de un usuario** — `GET /api/v1/communities/joined/1`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Rock Fans Peru 48595",
+    "description": "Fans del rock en Peru",
+    "image": "https://example.com/c2.png",
+    "genre": "ROCK",
+    "posts": [],
+    "members": [
+      1
+    ]
+  }
+]
+```
+
+**Publicar en una comunidad** — `POST /api/v1/posts`
+
+Solicitud:
+
+```json
+{
+  "content": "Hola a todos",
+  "imageUrl": "https://example.com/p.png",
+  "communityId": 1,
+  "userId": 1
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 1,
+  "communityId": 1,
+  "userId": 1,
+  "content": "Hola a todos",
+  "image": "https://example.com/p.png",
+  "likes": [],
+  "commentCount": 0
+}
+```
+
+**Obtener las publicaciones** — `GET /api/v1/posts`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "communityId": 1,
+    "userId": 1,
+    "content": "Hola a todos",
+    "image": "https://example.com/p.png",
+    "likes": [],
+    "commentCount": 0
+  }
+]
+```
+
+**Obtener una publicación** — `GET /api/v1/posts/1`
+
+Respuesta `200`:
+
+```json
+{
+  "id": 1,
+  "communityId": 1,
+  "userId": 1,
+  "content": "Hola a todos",
+  "image": "https://example.com/p.png",
+  "likes": [],
+  "commentCount": 0
+}
+```
+
+**Actualizar una publicación** — `PUT /api/v1/posts/1`
+
+Solicitud:
+
+```json
+{
+  "content": "Hola editado",
+  "image": "https://example.com/p2.png"
+}
+```
+
+Respuesta `200`:
+
+```json
+{
+  "id": 1,
+  "communityId": 1,
+  "userId": 1,
+  "content": "Hola editado",
+  "image": "https://example.com/p2.png",
+  "likes": [],
+  "commentCount": 0
+}
+```
+
+**Eliminar una publicación** — `DELETE /api/v1/posts/1`
+
+Respuesta `200` sin contenido.
+
+**Dar like** — `POST /api/v1/posts/1/like?userId=2`
+
+Respuesta `200` sin contenido.
+
+**Quitar el like** — `DELETE /api/v1/posts/1/unlike?userId=2`
+
+Respuesta `200` sin contenido.
+
+**Obtener las publicaciones con like de un usuario** — `GET /api/v1/posts/liked_by/2`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "communityId": 1,
+    "userId": 1,
+    "content": "Hola editado",
+    "image": "https://example.com/p2.png",
+    "likes": [
+      2
+    ],
+    "commentCount": 0
+  }
+]
+```
+
+**Obtener los foros (comunidades con género)** — `GET /api/v1/forums`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Rock Fans Peru 48595",
+    "description": "Fans del rock en Peru",
+    "image": "https://example.com/c2.png",
+    "genre": "ROCK",
+    "posts": [
+      1
+    ],
+    "members": []
+  }
+]
+```
+
+**Obtener un foro** — `GET /api/v1/forums/1`
+
+Respuesta `200`:
+
+```json
+{
+  "id": 1,
+  "name": "Rock Fans Peru 48595",
+  "description": "Fans del rock en Peru",
+  "image": "https://example.com/c2.png",
+  "genre": "ROCK",
+  "posts": [
+    1
+  ],
+  "members": []
+}
+```
+
+**Obtener los hilos de un foro** — `GET /api/v1/forums/1/threads`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "communityId": 1,
+    "userId": 1,
+    "title": "Mejor concierto",
+    "content": "Cual fue?",
+    "image": "",
+    "likes": [],
+    "commentCount": 0
+  }
+]
+```
+
+**Crear un hilo** — `POST /api/v1/forums/1/threads`
+
+Solicitud:
+
+```json
+{
+  "title": "Mejor concierto",
+  "content": "Cual fue?",
+  "imageUrl": "",
+  "communityId": 1,
+  "userId": 1
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 1,
+  "communityId": 1,
+  "userId": 1,
+  "title": "Mejor concierto",
+  "content": "Cual fue?",
+  "image": "",
+  "likes": [],
+  "commentCount": 0
+}
+```
+
+**Obtener un hilo con comentarios y reacciones** — `GET /api/v1/forums/threads/1`
+
+Respuesta `200`:
+
+```json
+{
+  "thread": {
+    "id": 1,
+    "communityId": 1,
+    "userId": 1,
+    "title": "Mejor concierto",
+    "content": "Cual fue?",
+    "image": "",
+    "likes": [],
+    "commentCount": 0
+  },
+  "reactions": [
+    {
+      "id": 1,
+      "emoji": "LIKE",
+      "userId": 2,
+      "threadId": 1,
+      "commentId": null
+    }
+  ],
+  "comments": [
+    {
+      "id": 1,
+      "threadId": 1,
+      "userId": 2,
+      "userName": "luis48595",
+      "content": "Lima 2025",
+      "createdAt": "2026-12-02 18:48:05.329"
+    }
+  ]
+}
+```
+
+**Comentar un hilo** — `POST /api/v1/forums/threads/1/comments`
+
+Solicitud:
+
+```json
+{
+  "threadId": 1,
+  "userId": 2,
+  "content": "Lima 2025"
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 1,
+  "threadId": 1,
+  "userId": 2,
+  "userName": "luis48595",
+  "content": "Lima 2025",
+  "createdAt": "Wed Dec 02 18:48:05 GMT 2026"
+}
+```
+
+**Reaccionar a un hilo** — `POST /api/v1/forums/threads/1/reactions`
+
+Solicitud:
+
+```json
+{
+  "threadId": 1,
+  "commentId": null,
+  "userId": 2,
+  "emoji": "LIKE"
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 1,
+  "emoji": "LIKE",
+  "userId": 2,
+  "threadId": 1,
+  "commentId": null
+}
+```
+
+**Quitar la reacción de un hilo** — `DELETE /api/v1/forums/threads/1/reactions/1`
+
+Respuesta `200` sin contenido.
+
+**Reportar un hilo** — `POST /api/v1/forums/threads/1/reports`
+
+Solicitud:
+
+```json
+{
+  "reason": "Spam",
+  "userId": 2
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 1,
+  "reason": "Spam",
+  "threadId": 1,
+  "commentId": null,
+  "reporterId": 2,
+  "status": "PENDING",
+  "createdAt": "Wed Dec 02 18:48:05 GMT 2026"
+}
+```
+
+**Reaccionar a un comentario** — `POST /api/v1/forums/comments/1/reactions`
+
+Solicitud:
+
+```json
+{
+  "commentId": 1,
+  "userId": 1,
+  "emoji": "LOVE"
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 2,
+  "emoji": "LOVE",
+  "userId": 1,
+  "threadId": null,
+  "commentId": 1
+}
+```
+
+**Quitar la reacción de un comentario** — `DELETE /api/v1/forums/comments/1/reactions/2`
+
+Respuesta `200` sin contenido.
+
+**Reportar un comentario** — `POST /api/v1/forums/comments/1/reports`
+
+Solicitud:
+
+```json
+{
+  "reason": "Spam",
+  "userId": 1
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 2,
+  "reason": "Spam",
+  "threadId": null,
+  "commentId": 1,
+  "reporterId": 1,
+  "status": "PENDING",
+  "createdAt": "Wed Dec 02 18:48:05 GMT 2026"
+}
+```
+
+##### 5.3.3.5.2 connections-service
+
+*Swagger UI de connections-service*
+
+![Swagger UI de connections-service](assets/images/execution-evidence/sprint-3/00-swagger-connections.png)
+
+| Verbo | Sintaxis | Acción | Códigos documentados |
+| --- | --- | --- | --- |
+| `POST` | `/api/v1/connections/requests?requesterId=` | Solicitar una conexión | 201, 400, 403, 503 |
+| `GET` | `/api/v1/connections/requests/outgoing?userId=` | Obtener las solicitudes enviadas pendientes | 200, 403, 404 |
+| `GET` | `/api/v1/connections/requests/incoming?userId=` | Obtener las solicitudes recibidas pendientes | 200, 403, 404 |
+| `PUT` | `/api/v1/connections/requests/{requestId}/accept?userId=` | Aceptar una solicitud | 200, 400, 403 |
+| `DELETE` | `/api/v1/connections/requests/{requestId}/reject` | Rechazar una solicitud | 200, 400, 403 |
+| `GET` | `/api/v1/connections?userId=` | Obtener las conexiones de un usuario | 200, 403, 404 |
+| `GET` | `/api/v1/connections/check?userId1=&userId2=` | Comprobar si dos usuarios están conectados | 200, 403 |
+
+**Solicitar una conexión** — `POST /api/v1/connections/requests`
+
+Solicitud:
+
+```json
+{
+  "targetId": 2
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 1,
+  "requesterId": 1,
+  "targetId": 2,
+  "status": "PENDING",
+  "createdAt": "2026-12-02T18:48:06.103710711"
+}
+```
+
+**Obtener las solicitudes enviadas pendientes** — `GET /api/v1/connections/requests/outgoing?userId=1`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "requesterId": 1,
+    "targetId": 2,
+    "status": "PENDING",
+    "createdAt": "2026-12-02T18:48:06.103711"
+  }
+]
+```
+
+**Obtener las solicitudes recibidas pendientes** — `GET /api/v1/connections/requests/incoming?userId=2`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "requesterId": 1,
+    "targetId": 2,
+    "status": "PENDING",
+    "createdAt": "2026-12-02T18:48:06.103711"
+  }
+]
+```
+
+**Aceptar una solicitud** — `PUT /api/v1/connections/requests/1/accept`
+
+Respuesta `200`:
+
+```json
+{
+  "id": 1,
+  "connectedUserId": 1,
+  "connectedUsername": "ana48595",
+  "connectedUserImage": null,
+  "createdAt": "2026-12-02T18:48:06.402388349"
+}
+```
+
+**Rechazar una solicitud** — `DELETE /api/v1/connections/requests/2/reject`
+
+Respuesta `200` sin contenido.
+
+**Obtener las conexiones de un usuario** — `GET /api/v1/connections?userId=1`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "connectedUserId": 2,
+    "connectedUsername": "luis48595",
+    "connectedUserImage": null,
+    "createdAt": "2026-12-02T18:48:06.402388"
+  }
+]
+```
+
+**Comprobar si dos usuarios están conectados** — `GET /api/v1/connections/check?userId1=1&userId2=2`
+
+Respuesta `200`:
+
+```json
+true
+```
+
+##### 5.3.3.5.3 Observaciones y commits
+
+- Los ids de foro, hilo y comentario se toman de la ruta; los del cuerpo se ignoran.
+- `requesterId` y `userId` son opcionales al solicitar y aceptar una conexión. Los ids recibidos no se contrastan con el token.
+- Las consultas de listas responden 404 si no hay resultados, igual que en los Sprints anteriores.
+- `OpenApiIntegrationTest` verifica que todas las operaciones tengan descripción y la respuesta 403.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/communities-service` | `e405ef7` | refactor(communities): extract communities-service from the monolith | Move communities, forums and posts to their own module, database and gateway route. Notify after the post is stored and tolerate failures, take forum ids from the path, accept the report sent by the mobile app and answer 4xx to client errors. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/connections-service` | `33ae386` | refactor(connections): extract connections-service from the monolith | Move connections to its own module, database and gateway route. Split commands and queries, fix the outgoing requests query, default to the authenticated user and let only the target accept a request. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/connections-service` | `028738f` | docs(openapi): match the date format of comments and reports | Both resources serialize the date as text. | 02/12/2026 |
+
+#### 5.3.3.6 Software Deployment Evidence for Sprint Review
+
+El despliegue se realiza en Docker local con un contenedor por servicio. Ambos servicios nuevos tienen su propio Dockerfile y base de datos.
+
+| Contenedor | Puerto | Base de datos |
+| --- | --- | --- |
+| `gigmap-gateway` | 8080 | – |
+| `gigmap-monolith` | 8081 | `gigmap_monolith` |
+| `gigmap-analytics` | 8082 | `gigmap_analytics` |
+| `gigmap-notifications` | 8083 | `gigmap_notifications` |
+| `gigmap-iam` | 8084 | `gigmap_iam` |
+| `gigmap-concerts` | 8085 | `gigmap_concerts` |
+| `gigmap-communities` | 8086 | `gigmap_communities` |
+| `gigmap-connections` | 8087 | `gigmap_connections` |
+| `gigmap-postgres` | 5432 | PostgreSQL 16 con las siete bases |
+
+Pasos realizados:
+
+1. Construir las imágenes y levantar los contenedores en un volumen nuevo:
+
+   ```bash
+   docker compose -p gigmap-s3 up -d --build
+   ```
+
+2. Comprobar los nueve contenedores con `docker ps`.
+3. Comprobar que cada servicio publique su especificación en `/v3/api-docs` (200 en los puertos 8081 a 8087).
+4. Enviar las solicitudes al gateway en el puerto 8080.
+
+El volumen debe ser nuevo porque las bases se crean solo en la primera inicialización. La separación de datos se comprobó consultando las tablas:
+
+| Base | Tablas |
+| --- | --- |
+| `gigmap_communities` | `communities`, `community_members`, `posts`, `user_likes`, `threads`, `comments`, `reactions`, `reports` |
+| `gigmap_connections` | `connections`, `connection_requests` |
+| `gigmap_monolith` | `related_events`, `related_event_participants`, `venues` |
+
+Las rutas, los contenedores y las bases se agregaron en los commits de extracción:
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/communities-service` | `e405ef7` | refactor(communities): extract communities-service from the monolith | Move communities, forums and posts to their own module, database and gateway route. Notify after the post is stored and tolerate failures, take forum ids from the path, accept the report sent by the mobile app and answer 4xx to client errors. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/connections-service` | `33ae386` | refactor(connections): extract connections-service from the monolith | Move connections to its own module, database and gateway route. Split commands and queries, fix the outgoing requests query, default to the authenticated user and let only the target accept a request. | 02/12/2026 |
+
+> **Pendiente:** capturas de la construcción, de `docker ps` y de Docker Desktop.
+
+#### 5.3.3.7 Team Collaboration Insights during Sprint
+
+Con corte al 03/12/2026, el trabajo del Sprint está integrado en `develop` y `main`. El release 1.0.0 se publicó con los pull requests [gigmap-backend #8](https://github.com/fundamentos202620/gigmap-backend/pull/8) (merge commit `304dd6c`) y [gigmap-acceptance-tests #3](https://github.com/fundamentos202620/gigmap-acceptance-tests/pull/3) (`cb3e7c1`).
+
+| Repositorio | Ramas | Commits |
+| --- | --- | --- |
+| `gigmap-backend` | `feature/communities-service`, `feature/connections-service` | 9 |
+| `report` | `feature/add-iteration-3` | 2 |
+| `gigmap-mobile` | – | 0 |
+| `gigmap-acceptance-tests` | – | 0 |
+
+El conteo no incluye los commits de esta sección. Hasta esta fecha, todos los commits pertenecen a una sola cuenta (`ariaalizz`). En `gigmap-backend`, `feature/communities-service` parte de `feature/openapi-error-responses` y `feature/connections-service` parte de `feature/communities-service`, por lo que deben integrarse en ese orden.
+
+> **Pendiente:** participación de los demás integrantes en la implementación, revisión de los pull requests y capturas de Insights (Contributors, Commits y Network).
+
+#### 5.3.3.8 Kanban Board
+
+| To-do | In-Process | To-Review | Done |
+| --- | --- | --- | --- |
+| T3-14, T3-16 | – | T3-15 | T3-01, T3-02, T3-03, T3-04, T3-05, T3-06, T3-07, T3-08, T3-09, T3-10, T3-11, T3-12, T3-13 |
+
+De los 16 work-items, 13 están en *Done*, 1 en *To-Review* y 2 en *To-do*. La tabla refleja el estado del código y debe trasladarse al tablero del equipo.
+
+> **Pendiente:** captura y URL pública del tablero del Sprint 3.
+
+### 5.3.4 Sprint 4
+
+#### 5.3.4.1 Sprint Backlog 4
+
+El objetivo del Sprint 4 es completar la migración: extraer los eventos relacionados, retirar el monolito y desplegar todos los microservicios en Docker local. El Sprint implementa la Iteración 4 de ADD, descrita en la sección 4.3.5.
+
+| Id (User Story / driver) | Title | Task Id | Task | Description | Estimation (Hours) | Assigned To | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ADB-30 / US24, US30 | Ver eventos asociados y su detalle | T4-01 | Extraer eventos relacionados | Mover el contexto a `relatedevents-service` con base propia. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-33 / US24 | Ver eventos asociados | T4-02 | Publicar el listado general | Responder `GET /api/v1/related-events`. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-34 / US25 | Confirmar asistencia a eventos asociados | T4-03 | Corregir la participación | Responder 404 si el evento no existe y admitir eventos ya iniciados. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-34 / US34 | Crear evento asociado | T4-04 | Corregir la creación y la actualización | Usar el id de la ruta y validar la fecha al crear o cambiarla. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-31 | Retirar el monolito | T4-05 | Eliminar el monolito | Quitar módulo, contenedor, base y ruta general. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-37 | Proteger las rutas internas | T4-06 | Publicar solo rutas declaradas | Responder 404 a las demás rutas en el gateway. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-32 | Conservar el contrato público | T4-07 | Enrutar y desplegar en Docker Compose | Agregar ruta, contenedor y base del servicio nuevo. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-36 | Separar las capas de analytics | T4-08 | Aplicar CQRS en analytics | Separar los servicios de comando y consulta. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-35 | Probar cada microservicio | T4-09 | Probar relatedevents, analytics y notifications | Agregar pruebas unitarias y escenarios Cucumber. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-35 | Probar cada microservicio | T4-10 | Probar las rutas del gateway | Verificar el destino de cada ruta y los servicios caídos. | Pendiente del equipo | Pendiente del equipo | Done |
+| Ejecución | Disponibilidad | T4-11 | Responder 503 desde el gateway | Reemplazar el error 500 cuando un servicio no responde. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-38 | Completar la documentación OpenAPI | T4-12 | Documentar analytics y notifications | Agregar descripciones, errores y ejemplos. | Pendiente del equipo | Pendiente del equipo | Done |
+| US24, US25, US30, US34 | Eventos asociados | T4-13 | Especificar los criterios en Gherkin | Agregar los archivos `.feature` de las User Stories. | Pendiente del equipo | Pendiente del equipo | Done |
+| Evidencia | Ejecución | T4-14 | Preparar la colección de Postman | Reunir las operaciones del Sprint y los casos de error. | Pendiente del equipo | Pendiente del equipo | Done |
+| ADB-30 a ADB-38 | Iteración 4 de ADD | T4-15 | Documentar la Iteración 4 y el ADR | Redactar 4.3.5 y ADR 0005. | Pendiente del equipo | Pendiente del equipo | Done |
+| US30 | Ver información detallada del evento asociado | T4-16 | Agregar la imagen del evento | Definir el campo con la aplicación móvil. | Pendiente del equipo | Pendiente del equipo | To-do |
+| US29 | Recibir notificaciones por interacciones sociales | T4-17 | Notificar los comentarios | Actualmente solo se notifican likes y publicaciones. | Pendiente del equipo | Pendiente del equipo | To-do |
+| ADB-32 | Conservar el contrato público | T4-18 | Probar la aplicación móvil contra el gateway | Verificar los flujos de la aplicación. | Pendiente del equipo | Pendiente del equipo | To-do |
+| GitFlow | Integración | T4-19 | Revisar e integrar las ramas en `develop` | Abrir y revisar los pull requests. | Pendiente del equipo | Pendiente del equipo | To-Review |
+| Evidencia | Sprint Review | T4-20 | Reunir capturas, video e insights | Completar las evidencias pendientes. | Pendiente del equipo | Pendiente del equipo | To-do |
+
+El estado *Done* indica que la tarea está implementada y verificada localmente. La integración en `develop` (T4-19) está en *To-Review*: las ramas se integraron el 03/12/2026 sin la revisión de otro integrante.
+
+> **Pendiente:** estimaciones, responsables y fechas del Sprint 4; captura y URL pública del tablero.
+
+#### 5.3.4.2 Development Evidence for Sprint Review
+
+Los principales avances fueron los siguientes:
+
+- **`relatedevents-service`.** Atiende `/api/v1/related-events` con la base `gigmap_relatedevents`.
+- **Retiro del monolito.** Se eliminaron su módulo, contenedor, base y ruta. El producto se ejecuta con siete microservicios y un gateway.
+- **`analytics-service`.** Separa los servicios de comando y consulta.
+- **`notifications-service`.** Valida los datos del dispositivo y documenta sus operaciones.
+- **Gateway.** Publica solo las rutas declaradas y responde 503 si un servicio no está disponible.
+
+Las estrategias aplicadas fueron Strangler Fig, que concluye en este Sprint, descomposición por subdominio, Database per Service y Anti-Corruption Layer. El detalle está en el ADR 0005 del repositorio `gigmap-backend`. La descomposición completa fue la siguiente:
+
+| Sprint | Contextos extraídos | Microservicios |
+| --- | --- | --- |
+| 1 | Analítica y notificaciones | `analytics-service`, `notifications-service` |
+| 2 | Identidad y conciertos | `iam-service`, `concerts-service` |
+| 3 | Comunidades y conexiones | `communities-service`, `connections-service` |
+| 4 | Eventos relacionados | `relatedevents-service` |
+
+También se corrigieron los siguientes problemas:
+
+| Problema | Corrección |
+| --- | --- |
+| La aplicación móvil consulta un listado inexistente | Se publica `GET /api/v1/related-events`. |
+| La actualización ignoraba el id de la ruta | El id de la ruta prevalece y el del cuerpo es opcional. |
+| La regla de fecha futura se validaba en la entidad, también al registrar participantes | La fecha se valida al crear o al cambiarla. |
+| Participar en un evento inexistente respondía 400 | Responde 404. |
+| El gateway respondía 500 con un servicio caído | Responde 503. |
+| Se podían registrar dispositivos sin usuario o sin token | Responde 400. |
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `6e64336` | docs(adr): record related events extraction and monolith retirement | Define service boundaries, gateway routes and the testing scope of Sprint 4. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `9193938` | refactor(relatedevents): extract related events and retire the monolith | Move the last context to its own service and database, publish only declared gateway routes, add the list used by the mobile app and correct updates and participation. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `c3b4705` | test(relatedevents): add executable behavior scenarios | Cover creation, queries, attendance, expired dates and unavailable services. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `59de607` | refactor(analytics): separate commands and queries and add tests | Move persistence out of the controller, document parameters and cover the service with unit and behavior tests. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `a78af21` | feat(notifications): validate device tokens and document examples | Answer 400 without user or token and describe every operation. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `e3a5879` | test(notifications): add dispatch and behavior tests | Cover notices of posts, likes and reminders with unit tests and Cucumber. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `f138200` | test(gateway): verify the destination of each route | Check every published path, token forwarding and that internal paths answer 404. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `867a391` | chore(common): log token failures with the logger | Remove console output from the authentication filter. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `93bb064` | docs(readme): describe the services after retiring the monolith | Update modules, routes, databases, variables and decisions. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `0b13d0b` | fix(gateway): answer 503 when a service cannot be reached | Replace the generic 500 response and verify it with a stopped service. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `31154f2` | docs(postman): add the Sprint 4 collection | Cover related events, analytics and notifications through the gateway. | 02/12/2026 |
+| fundamentos202620/report | `feature/add-iteration-4` | `3061ab2` | docs(report): add iteration 4 design | Describe the related events extraction and the retirement of the monolith. | 02/12/2026 |
+| fundamentos202620/report | `feature/add-iteration-4` | `e95fac4` | docs(report): complete iteration 4 analysis | Record build results, execution cases and remaining work. | 02/12/2026 |
+| fundamentos202620/gigmap-acceptance-tests | `feature/add-sprint-4-features` | `74771c4` | docs(features): add related events user stories | Describe US24, US25, US30 and US34 according to the published behavior. | 02/12/2026 |
+
+Las ramas del Sprint se integraron en `develop` mediante los siguientes pull requests, todos con merge commit:
+
+| Repositorio | Pull request | Rama | Merge commit | GitHub Actions | Fecha |
+| --- | --- | --- | --- | --- | --- |
+| gigmap-backend | [#7](https://github.com/fundamentos202620/gigmap-backend/pull/7) | `feature/relatedevents-service` | `698541d` | [Correcto](https://github.com/fundamentos202620/gigmap-backend/actions/runs/47148378914) | 03/12/2026 |
+| gigmap-acceptance-tests | [#2](https://github.com/fundamentos202620/gigmap-acceptance-tests/pull/2) | `feature/add-sprint-4-features` | `5d831a0` | – | 03/12/2026 |
+| report | [#8](https://github.com/fundamentos202620/report/pull/8) | `feature/add-iteration-4` | `0882590` | – | 03/12/2026 |
+| report | [#9](https://github.com/fundamentos202620/report/pull/9) | `feature/add-sprint-4-evidence` | `1ec16d9` | – | 03/12/2026 |
+
+GitHub Actions ejecuta la integración continua de `gigmap-backend`; los demás repositorios no tienen un pipeline configurado.
+
+> **Pendiente:** revisión de los pull requests por otro integrante.
+
+#### 5.3.4.3 Testing Suite Evidence for Sprint Review
+
+Las pruebas se ejecutan con `./mvnw -B clean verify` sobre H2 en memoria. El resultado fue de **257 pruebas, sin fallos ni errores**.
+
+| Módulo | Unitarias | Integración | Comportamiento (BDD) | Total |
+| --- | --- | --- | --- | --- |
+| `relatedevents-service` | 20 | 5 | 16 | 41 |
+| `analytics-service` | 3 | 1 | 9 | 13 |
+| `notifications-service` | 9 | 3 | 8 | 20 |
+| `gateway` | 0 | 20 | 0 | 20 |
+| `iam-service` | 5 | 10 | 8 | 23 |
+| `concerts-service` | 28 | 8 | 9 | 45 |
+| `communities-service` | 28 | 13 | 15 | 56 |
+| `connections-service` | 19 | 10 | 10 | 39 |
+| **Total** | **112** | **70** | **75** | **257** |
+
+Los siete microservicios cuentan con pruebas unitarias y de comportamiento. Las pruebas de los adaptadores REST se cuentan como unitarias y las de rutas del gateway, como integración. La librería `common` no tiene pruebas propias.
+
+##### 5.3.4.3.1 Core unit tests y pruebas de integración
+
+Se presentan los módulos incorporados o modificados en este Sprint.
+
+| Módulo | Clase | Pruebas | Tipo |
+| --- | --- | --- | --- |
+| relatedevents-service | RelatedEventCommandServiceImplTest | 11 | Unitaria |
+| relatedevents-service | RelatedEventQueryServiceImplTest | 3 | Unitaria |
+| relatedevents-service | RestConcertsContextFacadeAdapterTest | 3 | Unitaria (adaptador) |
+| relatedevents-service | RestUsersContextFacadeAdapterTest | 3 | Unitaria (adaptador) |
+| relatedevents-service | OpenApiIntegrationTest | 2 | Integración |
+| relatedevents-service | RelatedEventIntegrationTest | 3 | Integración |
+| analytics-service | AnalyticsEventCommandServiceImplTest | 1 | Unitaria |
+| analytics-service | AnalyticsEventQueryServiceImplTest | 2 | Unitaria |
+| analytics-service | OpenApiIntegrationTest | 1 | Integración |
+| notifications-service | DeviceTokenCommandServiceImplTest | 2 | Unitaria |
+| notifications-service | NotificationCommandServiceImplTest | 1 | Unitaria |
+| notifications-service | NotificationDispatchServiceTest | 5 | Unitaria |
+| notifications-service | NotificationQueryServiceImplTest | 1 | Unitaria |
+| notifications-service | NotificationIntegrationTest | 2 | Integración |
+| notifications-service | OpenApiIntegrationTest | 1 | Integración |
+| gateway | GatewayRoutesTest | 20 | Integración |
+
+##### 5.3.4.3.2 Behavior tests
+
+Los escenarios se ejecutan sobre la API REST con Cucumber. Se simulan las respuestas de IAM y concerts, y el envío a Firebase.
+
+| User Story / driver | Feature file | Escenarios |
+| --- | --- | --- |
+| US24, US25, US30, US34 | `relatedevents-service/src/test/resources/features/related-events.feature` | 16 |
+| ADB-35, ADB-36 | `analytics-service/src/test/resources/features/analytics.feature` | 9 |
+| US29, ADB-35 | `notifications-service/src/test/resources/features/notifications.feature` | 8 |
+
+**`related-events.feature`**
+
+```gherkin
+Feature: Eventos asociados a un concierto
+  Como usuario
+  Quiero crear, consultar y asistir a eventos asociados a un concierto
+  Para conocer a otros fans
+
+  Background:
+    Given un usuario autenticado y un concierto publicado
+
+  @US34
+  Scenario: Crear un evento asociado
+    When crea el evento "Previa en el parque" para el concierto
+    Then el sistema debe responder con el código 201
+    And el evento "Previa en el parque" debe aparecer en el concierto con fecha y lugar
+
+  @US34
+  Scenario: Crear un evento para un concierto inexistente
+    When crea el evento "Previa" para un concierto inexistente
+    Then el sistema debe responder con el código 400
+
+  @US34
+  Scenario: Crear un evento con una fecha pasada
+    When crea el evento "Previa" con una fecha pasada
+    Then el sistema debe responder con el código 400
+
+  @US34
+  Scenario: Crear un evento sin el servicio de conciertos
+    Given el servicio de conciertos no está disponible
+    When crea el evento "Previa" para el concierto
+    Then el sistema debe responder con el código 503
+
+  @US34
+  Scenario: Cambiar el estado de un evento ya iniciado
+    Given el concierto tiene el evento ya iniciado "Previa"
+    When cambia su estado a "ENCURSO" sin repetir el id en el cuerpo
+    Then el sistema debe responder con el código 200
+    And el estado del evento debe ser "ENCURSO"
+
+  @US34
+  Scenario: Eliminar un evento
+    Given el concierto tiene el evento "Previa"
+    When elimina el evento
+    Then el sistema debe responder con el código 200
+    When consulta los eventos del concierto
+    Then el sistema debe responder con el código 404
+
+  @US24
+  Scenario: Ver los eventos de un concierto
+    Given el concierto tiene el evento "Previa en el parque"
+    When consulta los eventos del concierto
+    Then el sistema debe responder con el código 200
+    And la lista debe contener "Previa en el parque" con fecha y lugar
+
+  @US24
+  Scenario: Ver todos los eventos relacionados
+    Given el concierto tiene el evento "Previa en el parque"
+    When consulta todos los eventos relacionados
+    Then el sistema debe responder con el código 200
+    And la lista debe contener "Previa en el parque" con fecha y lugar
+
+  @US24
+  Scenario: Concierto sin eventos
+    When consulta los eventos del concierto
+    Then el sistema debe responder con el código 404
+
+  @US24
+  Scenario: Consultar sin autenticación
+    When un visitante sin token consulta los eventos
+    Then el sistema debe responder con el código 403
+
+  @US30
+  Scenario: Ver el detalle de un evento
+    Given el concierto tiene el evento "Previa en el parque"
+    When consulta el detalle del evento
+    Then el sistema debe responder con el código 200
+    And el detalle debe mostrar la ubicación, la fecha y la descripción
+
+  @US25
+  Scenario: Confirmar asistencia
+    Given el concierto tiene el evento "Previa"
+    When confirma su asistencia
+    Then el sistema debe responder con el código 200
+    And el usuario debe figurar como participante
+
+  @US25
+  Scenario: Confirmar asistencia a un evento ya iniciado
+    Given el concierto tiene el evento ya iniciado "Previa"
+    When confirma su asistencia
+    Then el sistema debe responder con el código 200
+    And el usuario debe figurar como participante
+
+  @US25
+  Scenario: Cancelar asistencia
+    Given el concierto tiene el evento "Previa"
+    And el usuario confirmó su asistencia
+    When cancela su asistencia
+    Then el sistema debe responder con el código 200
+    And el evento no debe tener participantes
+
+  @US25
+  Scenario: Confirmar asistencia a un evento inexistente
+    When confirma su asistencia a un evento inexistente
+    Then el sistema debe responder con el código 404
+
+  @US25
+  Scenario: Confirmar asistencia sin el servicio de usuarios
+    Given el concierto tiene el evento "Previa"
+    And el servicio de usuarios no está disponible
+    When confirma su asistencia
+    Then el sistema debe responder con el código 503
+```
+
+**`analytics.feature`**
+
+```gherkin
+Feature: Registrar y consultar eventos de analítica
+  Como equipo de GigMap
+  Quiero registrar las interacciones de los usuarios
+  Para calcular las métricas del producto
+
+  Scenario: Registrar un evento
+    When se registra el evento "ARTIST_FOLLOWED" con el detalle "artistId=2"
+    Then el sistema debe responder con el código 201
+    And el evento registrado debe ser "ARTIST_FOLLOWED"
+
+  Scenario: Registrar un tipo en minúsculas
+    When se registra el evento "map_viewed" con el detalle "lima"
+    Then el sistema debe responder con el código 201
+    And el evento registrado debe ser "MAP_VIEWED"
+
+  Scenario: Registrar un tipo inexistente
+    When se registra el evento "UNKNOWN" con el detalle "x"
+    Then el sistema debe responder con el código 400
+
+  Scenario: Registrar un evento sin usuario
+    When se registra un evento sin usuario
+    Then el sistema debe responder con el código 400
+
+  Scenario: Contar eventos por tipo
+    Given se registró el evento "ARTIST_FOLLOWED" con el detalle "artistId=2"
+    And se registró el evento "ARTIST_FOLLOWED" con el detalle "artistId=3"
+    And se registró el evento "MAP_VIEWED" con el detalle "lima"
+    When se cuentan los eventos "ARTIST_FOLLOWED" del último día
+    Then el total debe ser 2
+
+  Scenario: Contar fuera del periodo
+    Given se registró el evento "MAP_VIEWED" con el detalle "lima"
+    When se cuentan los eventos "MAP_VIEWED" de la semana anterior
+    Then el total debe ser 0
+
+  Scenario: Contar sin indicar el periodo
+    When se cuentan los eventos "MAP_VIEWED" sin indicar el periodo
+    Then el sistema debe responder con el código 400
+
+  Scenario: Consultar los enlaces externos visitados
+    Given se registró el evento "EXTERNAL_LINK_CLICKED" con el detalle "spotify"
+    And se registró el evento "MAP_VIEWED" con el detalle "lima"
+    When se consultan los enlaces externos visitados
+    Then el sistema debe responder con el código 200
+    And la lista debe contener solo "spotify"
+
+  Scenario: Registrar sin autenticación
+    When un visitante sin token registra un evento
+    Then el sistema debe responder con el código 403
+```
+
+**`notifications.feature`**
+
+```gherkin
+Feature: Recibir notificaciones
+  Como usuario
+  Quiero recibir avisos de mis interacciones y conciertos
+  Para mantenerme al tanto de la actividad
+
+  Background:
+    Given "Ana" registró el dispositivo "ana-phone"
+    And "Luis" registró el dispositivo "luis-phone"
+
+  @US29
+  Scenario: Recibir un aviso por un like
+    When "Luis" da like a una publicación de "Ana"
+    Then "Ana" debe tener 1 notificación con el título "Nueva interacción"
+    And el dispositivo "ana-phone" debe recibir 1 aviso
+    And "Luis" no debe tener notificaciones
+
+  @US29
+  Scenario: Avisar una publicación nueva a los demás usuarios
+    When "Ana" publica "Hola" en la comunidad "Rock Fans"
+    Then "Luis" debe tener 1 notificación con el título "Ana en Rock Fans"
+    And "Ana" no debe tener notificaciones
+
+  Scenario: Recibir el recordatorio de un concierto
+    When se envía a "Ana" el recordatorio del concierto "Rock Night"
+    Then "Ana" debe tener 1 notificación con el título "Recordatorio de Concierto: Rock Night"
+    And el dispositivo "ana-phone" debe recibir 1 aviso
+
+  Scenario: No repetir el recordatorio
+    When se envía a "Ana" el recordatorio del concierto "Rock Night"
+    And se envía a "Ana" el recordatorio del concierto "Rock Night"
+    Then "Ana" debe tener 1 notificación con el título "Recordatorio de Concierto: Rock Night"
+
+  Scenario: Registrar un dispositivo ya registrado
+    When "Ana" registra el dispositivo "ana-phone"
+    Then el sistema debe responder con el código 400
+
+  Scenario: Registrar un dispositivo sin usuario
+    When se registra un dispositivo sin usuario
+    Then el sistema debe responder con el código 400
+
+  Scenario: Enviar una notificación a un dispositivo
+    When se envía una notificación al dispositivo "ana-phone"
+    Then el sistema debe responder con el código 201
+    And el dispositivo "ana-phone" debe recibir 1 aviso
+
+  Scenario: Consultar sin autenticación
+    When un visitante sin token consulta las notificaciones
+    Then el sistema debe responder con el código 403
+```
+
+##### 5.3.4.3.3 Commits relacionados con Testing
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `c3b4705` | test(relatedevents): add executable behavior scenarios | Cover creation, queries, attendance, expired dates and unavailable services. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `59de607` | refactor(analytics): separate commands and queries and add tests | Move persistence out of the controller, document parameters and cover the service with unit and behavior tests. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `e3a5879` | test(notifications): add dispatch and behavior tests | Cover notices of posts, likes and reminders with unit tests and Cucumber. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `f138200` | test(gateway): verify the destination of each route | Check every published path, token forwarding and that internal paths answer 404. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `0b13d0b` | fix(gateway): answer 503 when a service cannot be reached | Replace the generic 500 response and verify it with a stopped service. | 02/12/2026 |
+| fundamentos202620/gigmap-acceptance-tests | `feature/add-sprint-4-features` | `74771c4` | docs(features): add related events user stories | Describe US24, US25, US30 and US34 according to the published behavior. | 02/12/2026 |
+
+> **Pendiente:** captura de la ejecución de las pruebas y del pipeline de GitHub Actions. No se cubre el aviso por comentarios de US29 ni la imagen del evento de US30, que no están implementados.
+
+#### 5.3.4.4 Execution Evidence for Sprint Review
+
+La solución se ejecutó con Docker Compose el 02/12/2026, con datos de demostración. Las 17 operaciones de los servicios del Sprint respondieron con el código esperado: 14 a través del gateway y las 3 internas de notifications en el puerto del servicio. El detalle está en la sección 5.3.4.5. Además, se verificaron los casos de error:
+
+| Caso | Solicitud | Código | Mensaje |
+| --- | --- | --- | --- |
+| Consultar un concierto sin eventos | `GET /api/v1/related-events/concert/3` | 404 | – |
+| Crear para un concierto inexistente | `POST /api/v1/related-events` | 400 | Concert with id 999999 not found |
+| Crear con un organizador inexistente | `POST /api/v1/related-events` | 400 | User with id 999999 not found |
+| Crear con un tipo inexistente | `POST /api/v1/related-events` | 400 | No enum constant com.staybits.gigmapapi.relatedevents.domain.model.valueobjects.EventTy... |
+| Crear con una fecha pasada | `POST /api/v1/related-events` | 400 | Invalid JSON format or data type mismatch: datehour cannot be in the past |
+| Crear con un título de más de 200 caracteres | `POST /api/v1/related-events` | 400 | Invalid JSON format or data type mismatch: titulo cannot exceed 200 characters |
+| Actualizar un evento inexistente | `PUT /api/v1/related-events/999999` | 404 | – |
+| Actualizar con una fecha pasada | `PUT /api/v1/related-events/2` | 400 | datehour cannot be in the past |
+| Confirmar asistencia a un evento inexistente | `POST /api/v1/related-events/participants` | 404 | – |
+| Confirmar asistencia de un usuario inexistente | `POST /api/v1/related-events/participants` | 400 | User with id 999999 not found |
+| Consultar un evento inexistente | `GET /api/v1/related-events/999999` | 404 | – |
+| Registrar un tipo de analítica inexistente | `POST /api/v1/analytics/events` | 400 | No enum constant com.staybits.gigmapapi.analytics.domain.model.valueobjects.AnalyticsEv... |
+| Contar sin indicar el periodo | `GET /api/v1/analytics/count` | 400 | Required request parameter 'start' for method parameter type LocalDateTime is not present |
+| Registrar un dispositivo sin usuario | `POST /api/v1/device_tokens` | 400 | userId is required |
+| Registrar dos veces un dispositivo | `POST /api/v1/device_tokens` | 400 | Failed to create DeviceToken: Token already exists. |
+| Consultar un usuario sin notificaciones | `GET /api/v1/notifications/user/6` | 404 | – |
+| Consultar eventos sin token | `GET /api/v1/related-events` | 403 | – |
+| Eliminar un evento ya eliminado | `DELETE /api/v1/related-events/2` | 404 | – |
+
+También se detuvo un servicio para comprobar el comportamiento de los demás:
+
+| Servicio detenido | Operación | Resultado |
+| --- | --- | --- |
+| `concerts-service` | Crear un evento | 503 |
+| `concerts-service` | Consultar eventos y confirmar asistencia | 200 |
+| `iam-service` | Crear un evento y confirmar asistencia | 503 |
+| `iam-service` | Consultar un evento | 200 |
+| `relatedevents-service` | Consultar un concierto | 200 |
+| `relatedevents-service` | Consultar eventos | 503 |
+
+Las rutas `/api/v1/internal/**` y las no declaradas respondieron 404 en el gateway. Al eliminar un concierto, su evento relacionado se conservó, según la decisión ADR-29. El entorno no tiene credenciales de Firebase, por lo que las notificaciones se guardan, pero el envío push no se realiza.
+
+El archivo `docs/postman/gigmap-sprint-4.postman_collection.json` de `gigmap-backend` reúne 27 solicitudes. Se reprodujo localmente y sus 31 comprobaciones fueron correctas. Las 45 comprobaciones de la colección del Sprint 3 también fueron correctas sobre esta versión. La ejecución en Postman corresponde al equipo.
+
+Las siguientes capturas muestran solicitudes ejecutadas desde Swagger UI el 02/12/2026, dirigidas al puerto de cada servicio:
+
+*Crear un evento relacionado (201)*
+
+![Crear un evento relacionado (201)](assets/images/execution-evidence/sprint-4/01-create-related-event.png)
+
+*Crear un evento para un concierto inexistente (400)*
+
+![Crear un evento para un concierto inexistente (400)](assets/images/execution-evidence/sprint-4/02-create-unknown-concert-400.png)
+
+*Obtener todos los eventos relacionados (200)*
+
+![Obtener todos los eventos relacionados (200)](assets/images/execution-evidence/sprint-4/03-list-related-events.png)
+
+*Obtener los eventos de un concierto (200)*
+
+![Obtener los eventos de un concierto (200)](assets/images/execution-evidence/sprint-4/04-list-by-concert.png)
+
+*Obtener un evento relacionado (200)*
+
+![Obtener un evento relacionado (200)](assets/images/execution-evidence/sprint-4/05-get-related-event.png)
+
+*Actualizar un evento relacionado (200)*
+
+![Actualizar un evento relacionado (200)](assets/images/execution-evidence/sprint-4/06-update-related-event.png)
+
+*Confirmar asistencia (200)*
+
+![Confirmar asistencia (200)](assets/images/execution-evidence/sprint-4/07-add-participant.png)
+
+*Cancelar asistencia (200)*
+
+![Cancelar asistencia (200)](assets/images/execution-evidence/sprint-4/08-remove-participant.png)
+
+*Eliminar un evento relacionado (200)*
+
+![Eliminar un evento relacionado (200)](assets/images/execution-evidence/sprint-4/09-delete-related-event.png)
+
+*Registrar un evento de analítica (201)*
+
+![Registrar un evento de analítica (201)](assets/images/execution-evidence/sprint-4/10-register-event.png)
+
+*Contar eventos (200)*
+
+![Contar eventos (200)](assets/images/execution-evidence/sprint-4/11-count-events.png)
+
+*Registrar un dispositivo (201)*
+
+![Registrar un dispositivo (201)](assets/images/execution-evidence/sprint-4/12-register-device.png)
+
+*Enviar un recordatorio desde la ruta interna (202)*
+
+![Enviar un recordatorio desde la ruta interna (202)](assets/images/execution-evidence/sprint-4/13-concert-reminder.png)
+
+*Obtener las notificaciones del usuario (200)*
+
+![Obtener las notificaciones del usuario (200)](assets/images/execution-evidence/sprint-4/14-list-notifications.png)
+
+> **Pendiente:** capturas de Postman, capturas de la aplicación móvil y URL del video de ejecución.
+
+#### 5.3.4.5 Microservices Documentation Evidence for Sprint Review
+
+Cada servicio publica su propia especificación OpenAPI 3 mediante springdoc. En este Sprint se documentaron `relatedevents-service`, `analytics-service` y `notifications-service`.
+
+| Servicio | Swagger UI | OpenAPI JSON | Operaciones |
+| --- | --- | --- | --- |
+| `analytics-service` | `http://localhost:8082/swagger-ui.html` | `http://localhost:8082/v3/api-docs` | 3 |
+| `notifications-service` | `http://localhost:8083/swagger-ui.html` | `http://localhost:8083/v3/api-docs` | 6 |
+| `iam-service` | `http://localhost:8084/swagger-ui.html` | `http://localhost:8084/v3/api-docs` | 11 |
+| `concerts-service` | `http://localhost:8085/swagger-ui.html` | `http://localhost:8085/v3/api-docs` | 11 |
+| `communities-service` | `http://localhost:8086/swagger-ui.html` | `http://localhost:8086/v3/api-docs` | 28 |
+| `connections-service` | `http://localhost:8087/swagger-ui.html` | `http://localhost:8087/v3/api-docs` | 7 |
+| `relatedevents-service` | `http://localhost:8088/swagger-ui.html` | `http://localhost:8088/v3/api-docs` | 8 |
+
+Las 74 operaciones tienen descripción. Las URL corresponden al entorno local. Todas las operaciones de esta sección requieren la cabecera `Authorization: Bearer <token>`, excepto las internas. Los ejemplos provienen de la ejecución del 02/12/2026; las listas se muestran con un elemento.
+
+##### 5.3.4.5.1 relatedevents-service
+
+*Swagger UI de relatedevents-service*
+
+![Swagger UI de relatedevents-service](assets/images/execution-evidence/sprint-4/00-swagger-relatedevents.png)
+
+| Verbo | Sintaxis | Acción | Códigos documentados |
+| --- | --- | --- | --- |
+| `POST` | `/api/v1/related-events` | Crear un evento relacionado | 201, 400, 403, 503 |
+| `GET` | `/api/v1/related-events` | Obtener todos los eventos relacionados | 200, 403, 404 |
+| `GET` | `/api/v1/related-events/{relatedEventId}` | Obtener un evento relacionado | 200, 403, 404 |
+| `GET` | `/api/v1/related-events/concert/{concertId}` | Obtener los eventos de un concierto | 200, 403, 404 |
+| `PUT` | `/api/v1/related-events/{relatedEventId}` | Actualizar un evento relacionado | 200, 400, 403, 404 |
+| `DELETE` | `/api/v1/related-events/{relatedEventId}` | Eliminar un evento relacionado | 200, 403, 404 |
+| `POST` | `/api/v1/related-events/participants` | Confirmar asistencia | 200, 400, 403, 404, 503 |
+| `DELETE` | `/api/v1/related-events/participants` | Cancelar asistencia | 200, 400, 403, 404 |
+
+**Crear un evento relacionado** — `POST /api/v1/related-events`
+
+Solicitud:
+
+```json
+{
+  "concertId": 3,
+  "titulo": "Previa en el parque",
+  "datehour": "2030-11-29T17:00:00",
+  "descripcion": "Juntada de fans",
+  "tipo": "PREVIA",
+  "venue": {
+    "name": "Parque 99915",
+    "address": "Av. Venezuela, Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "status": "PUBLICADO",
+  "organizadorId": 7
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 2,
+  "concertId": 3,
+  "titulo": "Previa en el parque",
+  "datehour": "2030-11-29T17:00:00",
+  "descripcion": "Juntada de fans",
+  "tipo": "PREVIA",
+  "venue": {
+    "name": "Parque 99915",
+    "address": "Av. Venezuela, Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "status": "PUBLICADO",
+  "organizadorId": 7,
+  "participantes": []
+}
+```
+
+**Obtener todos los eventos relacionados** — `GET /api/v1/related-events`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 1,
+    "concertId": 1,
+    "titulo": "Previa central",
+    "datehour": "2030-11-29T17:00:00",
+    "descripcion": "Juntada de fans",
+    "tipo": "PREVIA",
+    "venue": {
+      "name": "Parque 44833",
+      "address": "Av. Venezuela, Lima",
+      "latitude": -12.0564,
+      "longitude": -77.0844,
+      "capacity": 32000
+    },
+    "status": "PUBLICADO",
+    "organizadorId": 4,
+    "participantes": [
+      4
+    ]
+  }
+]
+```
+
+**Obtener un evento relacionado** — `GET /api/v1/related-events/2`
+
+Respuesta `200`:
+
+```json
+{
+  "id": 2,
+  "concertId": 3,
+  "titulo": "Previa en el parque",
+  "datehour": "2030-11-29T17:00:00",
+  "descripcion": "Juntada de fans",
+  "tipo": "PREVIA",
+  "venue": {
+    "name": "Parque 99915",
+    "address": "Av. Venezuela, Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "status": "PUBLICADO",
+  "organizadorId": 7,
+  "participantes": []
+}
+```
+
+**Obtener los eventos de un concierto** — `GET /api/v1/related-events/concert/3`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 2,
+    "concertId": 3,
+    "titulo": "Previa en el parque",
+    "datehour": "2030-11-29T17:00:00",
+    "descripcion": "Juntada de fans",
+    "tipo": "PREVIA",
+    "venue": {
+      "name": "Parque 99915",
+      "address": "Av. Venezuela, Lima",
+      "latitude": -12.0564,
+      "longitude": -77.0844,
+      "capacity": 32000
+    },
+    "status": "PUBLICADO",
+    "organizadorId": 7,
+    "participantes": []
+  }
+]
+```
+
+**Actualizar un evento relacionado** — `PUT /api/v1/related-events/2`
+
+Solicitud:
+
+```json
+{
+  "titulo": "Previa central",
+  "datehour": "2030-11-29T17:00:00",
+  "descripcion": "Juntada de fans",
+  "venue": {
+    "name": "Parque 99915",
+    "address": "Av. Venezuela, Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "status": "PUBLICADO"
+}
+```
+
+Respuesta `200`:
+
+```json
+{
+  "id": 2,
+  "concertId": 3,
+  "titulo": "Previa central",
+  "datehour": "2030-11-29T17:00:00",
+  "descripcion": "Juntada de fans",
+  "tipo": "PREVIA",
+  "venue": {
+    "name": "Parque 99915",
+    "address": "Av. Venezuela, Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "status": "PUBLICADO",
+  "organizadorId": 7,
+  "participantes": []
+}
+```
+
+**Eliminar un evento relacionado** — `DELETE /api/v1/related-events/2`
+
+Respuesta `200`:
+
+```json
+"Related event with given id successfully deleted"
+```
+
+**Confirmar asistencia** — `POST /api/v1/related-events/participants`
+
+Solicitud:
+
+```json
+{
+  "relatedEventId": 2,
+  "userId": 7
+}
+```
+
+Respuesta `200`:
+
+```json
+{
+  "id": 2,
+  "concertId": 3,
+  "titulo": "Previa central",
+  "datehour": "2030-11-29T17:00:00",
+  "descripcion": "Juntada de fans",
+  "tipo": "PREVIA",
+  "venue": {
+    "name": "Parque 99915",
+    "address": "Av. Venezuela, Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "status": "PUBLICADO",
+  "organizadorId": 7,
+  "participantes": [
+    7
+  ]
+}
+```
+
+**Cancelar asistencia** — `DELETE /api/v1/related-events/participants`
+
+Solicitud:
+
+```json
+{
+  "relatedEventId": 2,
+  "userId": 7
+}
+```
+
+Respuesta `200`:
+
+```json
+{
+  "id": 2,
+  "concertId": 3,
+  "titulo": "Previa central",
+  "datehour": "2030-11-29T17:00:00",
+  "descripcion": "Juntada de fans",
+  "tipo": "PREVIA",
+  "venue": {
+    "name": "Parque 99915",
+    "address": "Av. Venezuela, Lima",
+    "latitude": -12.0564,
+    "longitude": -77.0844,
+    "capacity": 32000
+  },
+  "status": "PUBLICADO",
+  "organizadorId": 7,
+  "participantes": []
+}
+```
+
+##### 5.3.4.5.2 analytics-service
+
+*Swagger UI de analytics-service*
+
+![Swagger UI de analytics-service](assets/images/execution-evidence/sprint-4/00-swagger-analytics.png)
+
+| Verbo | Sintaxis | Acción | Códigos documentados |
+| --- | --- | --- | --- |
+| `POST` | `/api/v1/analytics/events` | Registrar un evento de analítica | 201, 400, 403 |
+| `GET` | `/api/v1/analytics/count?userId=&eventType=&start=&end=` | Contar eventos por tipo y periodo | 200, 400, 403 |
+| `GET` | `/api/v1/analytics/external-link-clicks?userId=&start=&end=` | Obtener los enlaces externos visitados | 200, 400, 403 |
+
+**Registrar un evento de analítica** — `POST /api/v1/analytics/events`
+
+Solicitud:
+
+```json
+{
+  "eventType": "ARTIST_FOLLOWED",
+  "userId": 7,
+  "metadata": "artistId=6"
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": 3,
+  "eventType": "ARTIST_FOLLOWED",
+  "userId": 7,
+  "metadata": "artistId=6",
+  "createdAt": "2026-12-02T20:25:04.289908378"
+}
+```
+
+**Contar eventos por tipo y periodo** — `GET /api/v1/analytics/count?userId=7&eventType=ARTIST_FOLLOWED&start=2026-01-01T00:00:00&end=2030-01-01T00:00:00`
+
+Respuesta `200`:
+
+```json
+1
+```
+
+**Obtener los enlaces externos visitados** — `GET /api/v1/analytics/external-link-clicks?userId=7&start=2026-01-01T00:00:00&end=2030-01-01T00:00:00`
+
+Respuesta `200`:
+
+```json
+[
+  "spotify"
+]
+```
+
+##### 5.3.4.5.3 notifications-service
+
+Las operaciones internas se usan entre servicios y no se publican en el gateway; se ejecutaron en el puerto 8083.
+
+*Swagger UI de notifications-service*
+
+![Swagger UI de notifications-service](assets/images/execution-evidence/sprint-4/00-swagger-notifications.png)
+
+| Verbo | Sintaxis | Acción | Códigos documentados |
+| --- | --- | --- | --- |
+| `POST` | `/api/v1/device_tokens` | Registrar un dispositivo | 201, 400, 403 |
+| `POST` | `/api/v1/notifications?token=&title=&body=` | Enviar una notificación a un dispositivo | 201, 400, 403 |
+| `GET` | `/api/v1/notifications/user/{userId}` | Obtener las notificaciones de un usuario | 200, 403, 404 |
+| `POST` | `/api/v1/internal/notifications/post-like` | Avisar un like (interna) | 202 |
+| `POST` | `/api/v1/internal/notifications/new-post` | Avisar una publicación nueva (interna) | 202 |
+| `POST` | `/api/v1/internal/notifications/concert-reminder` | Enviar el recordatorio de un concierto (interna) | 202 |
+
+**Registrar un dispositivo** — `POST /api/v1/device_tokens`
+
+Solicitud:
+
+```json
+{
+  "userId": 7,
+  "token": "tok99915"
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "userId": 7,
+  "token": "tok99915"
+}
+```
+
+**Enviar una notificación a un dispositivo** — `POST /api/v1/notifications?token=tok99915&title=Hola&body=Mensaje`
+
+Respuesta `201`:
+
+```json
+"Notification created!"
+```
+
+**Obtener las notificaciones de un usuario** — `GET /api/v1/notifications/user/7`
+
+Respuesta `200`:
+
+```json
+[
+  {
+    "id": 7,
+    "userId": 7,
+    "title": "Recordatorio de Concierto: Rock Night",
+    "body": "¡No te pierdas el concierto en Parque hoy a las 20:00!",
+    "createdAt": "2026-12-02T20:25:05.352888",
+    "readAt": null
+  }
+]
+```
+
+**Avisar un like (interna)** — `POST /api/v1/internal/notifications/post-like`
+
+Solicitud:
+
+```json
+{
+  "authorId": 7,
+  "likerUsername": "luis",
+  "postId": 1
+}
+```
+
+Respuesta `202` sin contenido.
+
+**Avisar una publicación nueva (interna)** — `POST /api/v1/internal/notifications/new-post`
+
+Solicitud:
+
+```json
+{
+  "postId": 1,
+  "postContent": "Hola",
+  "communityName": "Rock",
+  "username": "art",
+  "userId": 6
+}
+```
+
+Respuesta `202` sin contenido.
+
+**Enviar el recordatorio de un concierto (interna)** — `POST /api/v1/internal/notifications/concert-reminder`
+
+Solicitud:
+
+```json
+{
+  "userId": 7,
+  "concertId": 3,
+  "concertTitle": "Rock Night",
+  "venueName": "Parque",
+  "dateTime": "2030-11-29T20:00:00"
+}
+```
+
+Respuesta `202` sin contenido.
+
+##### 5.3.4.5.4 Observaciones y commits
+
+- Los recintos de los eventos relacionados son propios del servicio y se buscan por nombre.
+- Las consultas de listas responden 404 si no hay resultados; los enlaces externos de analytics responden una lista vacía.
+- No se valida que el usuario autenticado sea el organizador al actualizar o eliminar un evento.
+- `OpenApiIntegrationTest` verifica la descripción de cada operación y la respuesta 403 de las protegidas.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `9193938` | refactor(relatedevents): extract related events and retire the monolith | Move the last context to its own service and database, publish only declared gateway routes, add the list used by the mobile app and correct updates and participation. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `59de607` | refactor(analytics): separate commands and queries and add tests | Move persistence out of the controller, document parameters and cover the service with unit and behavior tests. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `a78af21` | feat(notifications): validate device tokens and document examples | Answer 400 without user or token and describe every operation. | 02/12/2026 |
+
+#### 5.3.4.6 Software Deployment Evidence for Sprint Review
+
+El despliegue se realiza en Docker local con un contenedor por servicio.
+
+| Contenedor | Puerto | Base de datos |
+| --- | --- | --- |
+| `gigmap-gateway` | 8080 | – |
+| `gigmap-analytics` | 8082 | `gigmap_analytics` |
+| `gigmap-notifications` | 8083 | `gigmap_notifications` |
+| `gigmap-iam` | 8084 | `gigmap_iam` |
+| `gigmap-concerts` | 8085 | `gigmap_concerts` |
+| `gigmap-communities` | 8086 | `gigmap_communities` |
+| `gigmap-connections` | 8087 | `gigmap_connections` |
+| `gigmap-relatedevents` | 8088 | `gigmap_relatedevents` |
+| `gigmap-postgres` | 5432 | PostgreSQL 16 con las siete bases |
+
+Pasos realizados:
+
+1. Detener el entorno anterior sin borrar sus datos, incluido el contenedor del monolito:
+
+   ```bash
+   docker compose -p gigmap-s3 down --remove-orphans
+   ```
+
+2. Construir las imágenes y levantar los contenedores en un volumen nuevo:
+
+   ```bash
+   docker compose -p gigmap-s4 up -d --build
+   ```
+
+3. Comprobar los nueve contenedores con `docker ps`.
+4. Comprobar que cada servicio publique su especificación en `/v3/api-docs` (200 en los puertos 8082 a 8088).
+5. Enviar las solicitudes al gateway en el puerto 8080.
+
+El volumen debe ser nuevo porque las bases se crean solo en la primera inicialización. Se comprobó que la base `gigmap_monolith` ya no existe y que cada servicio contiene solo sus tablas:
+
+| Base | Tablas |
+| --- | --- |
+| `gigmap_relatedevents` | `related_events`, `related_event_participants`, `venues` |
+| `gigmap_analytics` | `analytics_events` |
+| `gigmap_notifications` | `device_tokens`, `notifications`, `user_notifications` |
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Commited on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `9193938` | refactor(relatedevents): extract related events and retire the monolith | Move the last context to its own service and database, publish only declared gateway routes, add the list used by the mobile app and correct updates and participation. | 02/12/2026 |
+| fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `0b13d0b` | fix(gateway): answer 503 when a service cannot be reached | Replace the generic 500 response and verify it with a stopped service. | 02/12/2026 |
+
+**Release 1.0.0**
+
+El 03/12/2026 se publicó la versión [v1.0.0](https://github.com/fundamentos202620/gigmap-backend/releases/tag/v1.0.0) desde `release/1.0.0`. El commit `63f583d` (`chore(release): set version 1.0.0`) fijó la versión en los módulos y los Dockerfile. GitHub Actions finalizó correctamente y las imágenes se reconstruyeron en Docker local: se levantaron los nueve contenedores, el gateway respondió `UP` y los siete servicios publicaron su especificación OpenAPI.
+
+> **Pendiente:** capturas de la construcción, de `docker ps` y de Docker Desktop.
+
+#### 5.3.4.7 Team Collaboration Insights during Sprint
+
+Con corte al 03/12/2026, el trabajo del Sprint está integrado en `develop` y `main`. El release 1.0.0 se publicó con los pull requests [gigmap-backend #8](https://github.com/fundamentos202620/gigmap-backend/pull/8) (merge commit `304dd6c`) y [gigmap-acceptance-tests #3](https://github.com/fundamentos202620/gigmap-acceptance-tests/pull/3) (`cb3e7c1`).
+
+| Repositorio | Ramas | Commits |
+| --- | --- | --- |
+| `gigmap-backend` | `feature/relatedevents-service` | 11 |
+| `report` | `feature/add-iteration-4` | 2 |
+| `gigmap-acceptance-tests` | `feature/add-sprint-4-features` | 1 |
+| `gigmap-mobile` | – | 0 |
+
+El conteo no incluye los commits de esta sección. Hasta esta fecha, todos los commits pertenecen a una sola cuenta (`ariaalizz`). En `gigmap-backend`, `feature/relatedevents-service` parte de `feature/connections-service`, por lo que debe integrarse después de ella.
+
+> **Pendiente:** participación de los demás integrantes en la implementación, revisión de los pull requests y capturas de Insights (Contributors, Commits y Network).
+
+#### 5.3.4.8 Kanban Board
+
+| To-do | In-Process | To-Review | Done |
+| --- | --- | --- | --- |
+| T4-16, T4-17, T4-18, T4-20 | – | T4-19 | T4-01, T4-02, T4-03, T4-04, T4-05, T4-06, T4-07, T4-08, T4-09, T4-10, T4-11, T4-12, T4-13, T4-14, T4-15 |
+
+De los 20 work-items, 15 están en *Done*, 1 en *To-Review* y 4 en *To-do*. La tabla refleja el estado del código y debe trasladarse al tablero del equipo.
+
+> **Pendiente:** captura y URL pública del tablero del Sprint 4.
+
+## 5.4. Microservices Deployment
+
+### 5.4.1. Cloud Architecture Diagrams
+
+Esta sección diseña la arquitectura de GigMap en Amazon Web Services (AWS). Es una propuesta: los recursos descritos no se han creado. El despliegue realizado es local y se presenta en la sección 5.4.2.
+
+**Diagrama de arquitectura en la nube**
+
+<p align="center">
+  <img src="assets/images/architecture/cloud-architecture-diagram.svg" alt="Arquitectura propuesta de GigMap en AWS" width="1000">
+</p>
+
+El mismo diseño se resume como vista de despliegue C4:
+
+```mermaid
+flowchart TB
+  App[Aplicación Android]
+  Web[Navegador]
+  subgraph AWS[AWS us-east-1]
+    R53[Route 53]
+    CF[CloudFront]
+    S3[(S3: landing page)]
+    subgraph VPC[VPC en dos zonas de disponibilidad]
+      subgraph Pub[Subredes públicas]
+        ALB[ALB + AWS WAF]
+        NAT[NAT Gateway]
+      end
+      subgraph Priv[Subredes privadas: ECS en Fargate]
+        GW[gateway]
+        SVC[Siete microservicios]
+      end
+      subgraph Data[Subredes privadas de datos]
+        RDS[(RDS PostgreSQL 16 Multi-AZ: siete bases)]
+      end
+    end
+    ECR[ECR]
+    SM[Secrets Manager]
+    CW[CloudWatch]
+    SNS[SNS]
+  end
+  FCM[Firebase Cloud Messaging]
+  GH[GitHub Actions]
+
+  App --> R53
+  Web --> R53
+  Web --> CF
+  CF --> S3
+  App -->|HTTPS| ALB
+  ALB --> GW
+  GW -->|Service Connect| SVC
+  SVC -->|REST directo| SVC
+  SVC -->|JDBC con TLS| RDS
+  SVC --> NAT
+  NAT --> FCM
+  Priv -.->|Secretos| SM
+  Priv -.->|Logs y métricas| CW
+  CW --> SNS
+  GH -->|Imágenes| ECR
+  ECR --> Priv
+```
+
+**Servicios de AWS identificados**
+
+| Servicio | Uso en GigMap | Driver o restricción |
+| --- | --- | --- |
+| Route 53 | Nombres de la API y de la landing page. | Punto de acceso estable |
+| AWS Certificate Manager | Certificados TLS del ALB y de CloudFront. | Seguridad |
+| CloudFront y S3 | Publicar la landing page estática. | Rendimiento |
+| Application Load Balancer | Recibir HTTPS y enviar el tráfico solo al `gateway`. | Disponibilidad |
+| AWS WAF | Filtrar ataques comunes y limitar solicitudes por IP. | Seguridad |
+| Amazon VPC y NAT Gateway | Aislar los servicios y permitir la salida hacia Firebase. | Seguridad |
+| Amazon ECS en AWS Fargate | Ejecutar el `gateway` y los siete microservicios en contenedores. | Escalabilidad independiente |
+| ECS Service Connect | Nombres internos para la comunicación REST directa. | ADR 0001 |
+| Amazon ECR | Almacenar las imágenes de cada servicio. | Despliegue |
+| Amazon RDS para PostgreSQL 16 Multi-AZ | Alojar una base lógica por servicio. | Database per Service |
+| AWS Secrets Manager | Credenciales de base, `JWT_SECRET` y cuenta de Firebase. | Seguridad |
+| IAM y KMS | Permisos mínimos por tarea y cifrado en reposo. | Seguridad y privacidad |
+| CloudWatch y SNS | Logs, métricas, alarmas y avisos. | Observabilidad |
+| AWS Backup | Retención de respaldos de RDS. | Recuperación |
+
+Firebase Cloud Messaging, Google Maps y Cloudinary se mantienen como servicios externos. Solo `notifications-service` se comunica con Firebase; los otros dos son utilizados por la aplicación móvil.
+
+**Correspondencia con el entorno local**
+
+| Elemento local | Elemento en AWS | Cambio requerido |
+| --- | --- | --- |
+| `gigmap-gateway`, puerto 8080 publicado | Servicio ECS detrás del ALB | Ninguno en el código |
+| Contenedores de los microservicios | Un servicio ECS por microservicio | Los puertos 8082 a 8088 no se publican |
+| Nombres de la red de Compose | Service Connect con los mismos nombres | Se conservan las variables `*_SERVICE_URL` |
+| `gigmap-postgres` con siete bases | RDS con siete bases | Crear un usuario por servicio; en local se comparte uno |
+| Archivo `.env` | Secrets Manager | Las tareas reciben los valores como variables |
+| `secrets/firebase-service-account.json` | Secrets Manager | `notifications-service` debe recibir el JSON como archivo |
+| `docker logs` | CloudWatch Logs | Configurar el controlador `awslogs` |
+
+**Red y seguridad**
+
+| Grupo de seguridad | Entrada permitida |
+| --- | --- |
+| `sg-alb` | 443 desde Internet |
+| `sg-gateway` | 8080 desde `sg-alb` |
+| `sg-services` | 8082 a 8088 desde `sg-gateway` y `sg-services` |
+| `sg-rds` | 5432 desde `sg-services` |
+
+Con esta configuración, `/api/v1/internal/**` solo se alcanza desde la red privada. El JWT se continúa validando en cada servicio.
+
+**Escalamiento inicial propuesto**
+
+| Componente | Tareas mínimas y máximas | CPU y memoria por tarea | Criterio |
+| --- | --- | --- | --- |
+| `gateway` | 2 – 4 | 0.5 vCPU, 1 GB | CPU de 60 % |
+| `iam-service`, `concerts-service` y `communities-service` | 2 – 4 | 0.5 vCPU, 1 GB | CPU de 60 % |
+| Los demás servicios | 2 – 3 | 0.5 vCPU, 1 GB | CPU de 60 % |
+
+Las cantidades son un punto de partida y deben ajustarse con pruebas de carga, que aún no se han realizado.
+
+**Relación con los escenarios de calidad**
+
+| Escenario (4.2.3) | Respuesta de la arquitectura | Estado |
+| --- | --- | --- |
+| Rendimiento | Escalamiento automático por servicio. | Falta una prueba de carga. |
+| Disponibilidad | Dos zonas, RDS Multi-AZ y degradación implementada en los servicios. | Faltan reintentos de notificaciones. |
+| Escalabilidad | Un servicio ECS por microservicio. | Diseñado. |
+| Seguridad | WAF, redes privadas, secretos y JWT. | Falta la autorización por propietario. |
+| Privacidad | Cifrado en tránsito y en reposo. | Diseñado. |
+
+**Decisiones de diseño**
+
+| ID | Decisión | Justificación | Alternativa descartada |
+| --- | --- | --- | --- |
+| ADR-35 | Usar ECS en Fargate. | Ejecuta las imágenes actuales sin administrar servidores. | EKS, por su mayor operación; EC2, por el mantenimiento de servidores. |
+| ADR-36 | Conservar el `gateway` detrás de un ALB. | Mantiene las rutas y sus pruebas. | Amazon API Gateway, que duplicaría el enrutamiento. |
+| ADR-37 | Usar una instancia RDS con una base y un usuario por servicio. | Conserva la propiedad de los datos con menor costo. | Una instancia por servicio, que se reconsidera según la carga. |
+| ADR-38 | Mantener REST síncrono con Service Connect. | No cambia el código ni los contratos. | Amazon SQS, previsto para reintentar notificaciones. |
+| ADR-39 | Publicar en ECR y ECS desde GitHub Actions con OIDC. | Evita guardar claves de AWS en el repositorio. | Claves de acceso permanentes. |
+
+**Condiciones previas al despliegue en AWS**
+
+- **Comprobaciones de estado.** Solo el `gateway` publica `/actuator/health`; los demás servicios deben incorporarlo.
+- **Recordatorios.** `ConcertReminderScheduler` se ejecuta en cada instancia. Con más de una tarea debe ejecutarse en una sola, por ejemplo mediante EventBridge Scheduler.
+- **Esquema.** `ddl-auto=update` debe reemplazarse por migraciones versionadas.
+- **Autorización.** Debe validarse el propietario y el rol en cada operación.
+- **Trazabilidad.** Falta propagar un identificador de solicitud entre servicios.
+
+> **Pendiente:** versión del diagrama en LucidChart o Structurizr con los íconos oficiales y estimación de costos con AWS Pricing Calculator.
+
+### 5.4.2. Cloud Architecture Deployment
+
+El despliegue de este entregable se realiza en Docker local, conforme a la restricción registrada en la sección 4.2.4. No se crearon recursos en AWS ni se realizó un despliegue en la nube.
+
+**Despliegue realizado**
+
+El 02/12/2026 se levantaron nueve contenedores: el gateway, los siete microservicios y PostgreSQL. La evidencia de contenedores, puertos, bases y pruebas está en las secciones 5.3.4.4 y 5.3.4.6.
+
+```bash
+cp .env.example .env
+docker compose -p gigmap-s4 up -d --build
+docker ps
+```
+
+| Comprobación | Resultado |
+| --- | --- |
+| Contenedores en ejecución | 9 |
+| Estado del gateway en `/actuator/health` | UP |
+| Especificaciones OpenAPI disponibles | 7 |
+| Colección de Postman del Sprint 3 reproducida localmente | 45 de 45 comprobaciones |
+| Colección de Postman del Sprint 4 reproducida localmente | 31 de 31 comprobaciones |
+
+**Procedimiento previsto para AWS**
+
+Los siguientes pasos no se han ejecutado:
+
+1. Crear la VPC, las subredes, los grupos de seguridad y los roles de IAM.
+2. Crear la instancia RDS, las siete bases y un usuario por servicio.
+3. Registrar los secretos en Secrets Manager.
+4. Crear un repositorio de ECR por servicio y publicar las imágenes.
+5. Crear el clúster de ECS, las definiciones de tarea y Service Connect.
+6. Desplegar primero los microservicios y después el `gateway`.
+7. Crear el ALB, asociar WAF y el certificado, y registrar el nombre en Route 53.
+8. Configurar logs, alarmas y respaldos.
+9. Ejecutar las colecciones de Postman con `baseUrl` igual a la URL pública.
+10. Actualizar la URL base de la aplicación móvil.
+
+Para revertir una versión, cada servicio de ECS vuelve a su definición de tarea anterior. Los cambios de base deben ser compatibles con la versión previa.
+
+> **Pendiente:** capturas de Docker Desktop, de `docker ps` y de la aplicación móvil conectada al gateway.
+
+# Conclusiones
+
+## Conclusiones y recomendaciones
+
+### Conclusiones
+
+1. **Migración completa.** El monolito se reemplazó por siete microservicios con proceso y base propios, sin cambiar las rutas públicas `/api/v1/**`. La versión 1.0.0 reúne el resultado.
+2. **Descomposición por etapas.** Comenzar por los contextos hoja y continuar con los más acoplados permitió verificar cada extracción antes de la siguiente.
+3. **Pruebas como condición de cambio.** Las 257 pruebas y los escenarios Cucumber en los siete servicios permitieron detectar diferencias entre el contrato y el comportamiento. La aplicación en contenedores reveló además el error 500 del gateway, corregido a 503.
+4. **Costo de la distribución.** Separar los contextos agrega latencia, fallos parciales y datos que pueden quedar desactualizados. El sistema se degrada en varios de estos casos, pero aún no reintenta ni usa mensajería asíncrona.
+5. **Arquitectura en la nube.** El diseño en AWS es compatible con las imágenes actuales, pero no se ha desplegado ni sometido a pruebas de carga. El despliegue realizado es local.
+
+### Contraste con Lean UX
+
+El proyecto no incluyó mediciones con usuarios sobre la versión implementada. Por ello, las hipótesis no se consideran confirmadas.
+
+| Hipótesis (1.2.3.3) | Resultado obtenido | Estado |
+| --- | --- | --- |
+| Interfaz intuitiva para usuarios con poca experiencia | Existe la aplicación Android; falta medir su facilidad de uso. | Sin validar |
+| Recomendaciones por intereses y proximidad | Hay catálogo, filtros por género y mapa; no se midió la personalización. | Parcial, sin validar |
+| Comunidad activa que fomente la confianza | Comunidades, foros, publicaciones y reportes implementados. | Implementada, sin validar |
+| Publicación de conciertos por artistas emergentes | Creación de conciertos y perfiles de artista implementados. | Implementada, sin validar |
+| Reseñas y comentarios que den retroalimentación | Hay comentarios en foros; no hay reseñas de conciertos. | Parcial |
+| Destacar a artistas emergentes junto a consolidados | No se implementó un mecanismo específico. | No implementada |
+
+El Problem Statement se respalda en las entrevistas del Capítulo II. El producto atiende el descubrimiento y la difusión de conciertos, pero el crecimiento de asistencia, usuarios activos e interacción, definidos como criterios de éxito, requiere datos de uso que aún no existen.
+
+### Recomendaciones
+
+1. Implementar la autorización por propietario y rol, y la autenticación entre servicios.
+2. Incorporar reintentos y mensajería para avisos, recordatorios y eliminación de datos relacionados.
+3. Probar la aplicación móvil contra el gateway y verificar los datos nulos.
+4. Completar US29 (aviso por comentarios) y la imagen del evento en US30.
+5. Reemplazar `ddl-auto=update` por migraciones versionadas y agregar comprobaciones de estado a cada servicio.
+6. Desplegar en AWS con el procedimiento de la sección 5.4.2 y ejecutar pruebas de carga.
+7. Validar las hipótesis con fans y artistas, y medir los criterios de éxito.
+8. Distribuir la implementación entre todos los integrantes y revisar los pull requests antes de integrarlos.
+
+## Video About-The-Team
+
+> **Pendiente:** resumen, pauta de secuencias con sus tiempos, cuadro representativo y URL de YouTube del video.
+
+# Referencias Bibliográficas
+
+Amazon Web Services. (s. f.). *AWS Fargate for Amazon ECS*. https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html
+
+Association for Computing Machinery. (2018). *ACM Code of Ethics and Professional Conduct*. https://www.acm.org/code-of-ethics
+
+Association for Computing Machinery & IEEE Computer Society. (1999). *Software Engineering Code of Ethics and Professional Practice*. https://ethics.acm.org/code-of-ethics/software-engineering-code/
+
+Brown, S. (s. f.). *The C4 model for visualising software architecture*. https://c4model.com/
+
+Cervantes, H., & Kazman, R. (2016). *Designing software architectures: A practical approach*. Addison-Wesley.
+
+Chartmetric. (2024). *2023 year in music report*. https://reports.chartmetric.com/2023/year-in-music/part-1
+
+Colegio de Ingenieros del Perú. (2018). *Código de ética del Colegio de Ingenieros del Perú*. https://ciplima.org.pe/wp-content/uploads/2019/05/C%C3%93DIGO-DE-%C3%89TICA-REVISI%C3%93N-2018.pdf
+
+Conventional Commits. (s. f.). *Conventional Commits 1.0.0*. https://www.conventionalcommits.org/en/v1.0.0/
+
+Cucumber. (s. f.). *Gherkin reference*. https://cucumber.io/docs/gherkin/reference
+
+Driessen, V. (2010, 5 de enero). *A successful Git branching model*. https://nvie.com/posts/a-successful-git-branching-model/
+
+Duche Pérez, A. B., & Andía Gonzales, B. G. (2019). Consumo cultural de estudiantes universitarios en Perú: Un estudio comparativo. *Revista de Ciencias Sociales*. https://www.redalyc.org/journal/280/28065583023/28065583023.pdf
+
+Evans, E. (2003). *Domain-driven design: Tackling complexity in the heart of software*. Addison-Wesley.
+
+Fowler, M. (2004, 29 de junio). *Strangler fig application*. https://martinfowler.com/bliki/StranglerFigApplication.html
+
+Gothelf, J., & Seiden, J. (2021). *Lean UX: Creating great products with agile teams* (3.ª ed.). O'Reilly Media.
+
+Kruchten, P. (1995). The 4+1 view model of architecture. *IEEE Software, 12*(6), 42–50. https://doi.org/10.1109/52.469759
+
+Ley N.° 29733, Ley de Protección de Datos Personales. (2011). Congreso de la República del Perú.
+
+Newman, S. (2019). *Monolith to microservices: Evolutionary patterns to transform your monolith*. O'Reilly Media.
+
+OpenAPI Initiative. (s. f.). *OpenAPI Specification*. https://spec.openapis.org/oas/latest.html
+
+Preston-Werner, T. (s. f.). *Semantic Versioning 2.0.0*. https://semver.org/
+
+Richardson, C. (2018). *Microservices patterns: With examples in Java*. Manning Publications.
+
+Spring. (s. f.). *Spring Cloud Gateway*. https://spring.io/projects/spring-cloud-gateway
+
+UNESCO. (2022). *Re|shaping policies for creativity: Addressing culture as a global public good*. https://unesdoc.unesco.org/ark:/48223/pf0000380474
+
+# Anexos
+
+<div style="page-break-before: always"></div>
+
+## Anexo A: Términos y Condiciones de Servicio
+
+Versión del 03/12/2026, para la versión académica de GigMap. Este texto debe recibir revisión legal antes de un uso comercial.
+
+**1. Objeto.** GigMap permite descubrir conciertos, participar en comunidades y difundir eventos. El producto es desarrollado por StayBits como proyecto académico de la Universidad Peruana de Ciencias Aplicadas y se ofrece sin costo ni garantía de disponibilidad continua. No es un servicio oficial de la universidad.
+
+**2. Aceptación.** Al registrarse, el usuario declara haber leído y aceptado estos términos. Quien no tenga capacidad legal para aceptarlos debe contar con la autorización de su madre, padre o tutor.
+
+**3. Cuenta.** El usuario debe entregar datos veraces, proteger su contraseña y comunicar cualquier uso no autorizado. No debe suplantar a otra persona, artista u organización.
+
+**4. Contenido y conducta.** El usuario conserva los derechos sobre lo que publica y autoriza a GigMap a mostrarlo en el servicio. No se permite contenido ilegal, discriminatorio, engañoso, violento o que vulnere derechos de terceros. Los usuarios pueden reportar contenido en los foros.
+
+**5. Conciertos y eventos.** Los organizadores son responsables de la exactitud de sus publicaciones. GigMap no vende entradas ni garantiza la realización de los eventos. Los usuarios deben verificar la información antes de asistir.
+
+**6. Datos personales.** GigMap trata los datos de la cuenta, del perfil, de la actividad y de los dispositivos registrados para prestar el servicio. La ubicación se usa para mostrar conciertos cercanos, con el permiso otorgado en el dispositivo. El tratamiento se orienta por la Ley N.° 29733. El usuario puede solicitar el acceso, la rectificación, la cancelación o la oposición al tratamiento de sus datos.
+
+**7. Seguridad y límites conocidos.** Las contraseñas se almacenan con hash y las operaciones protegidas exigen autenticación. El equipo declara que la versión académica aún no valida el propietario y el rol en todas las operaciones, por lo que no debe usarse con información sensible.
+
+**8. Servicios de terceros.** La aplicación puede usar mapas, notificaciones y almacenamiento de imágenes de terceros, que tienen sus propios términos.
+
+**9. Suspensión.** StayBits puede retirar contenido o suspender cuentas que incumplan estos términos, e informará el motivo cuando sea posible.
+
+**10. Responsabilidad.** En la medida permitida por la ley, StayBits no responde por interrupciones, por contenido de terceros ni por la cancelación de eventos.
+
+**11. Cambios y ley aplicable.** Los cambios se publicarán con su fecha. Se aplican las leyes del Perú.
+
+**12. Contacto.**
+
+> **Pendiente:** correo de contacto del equipo.
+
+**Compromiso ético y profesional**
+
+| Principio | Referencia | Aplicación en GigMap |
+| --- | --- | --- |
+| Interés público y evitar daños | ACM/IEEE-CS: Public; ACM | Uso de la ubicación limitado al servicio y reporte de contenido. |
+| Honestidad ante clientes y usuarios | ACM/IEEE-CS: Client and Employer; ACM; CIP | Los límites, pendientes y datos no medidos se declaran en el informe. |
+| Calidad del producto | ACM/IEEE-CS: Product | Pruebas por servicio, documentación OpenAPI y decisiones registradas. |
+| Juicio profesional | ACM/IEEE-CS: Judgment | Alternativas y consecuencias explicadas en los ADR. |
+| Privacidad | ACM; Ley N.° 29733 | Datos separados por servicio y secretos fuera de los repositorios. |
+| Trabajo en equipo | ACM/IEEE-CS: Colleagues; CIP | Autoría visible en GitHub y revisión pendiente declarada. |
+
+## Anexo B: Informe de participación
+
+El *Final Individual Member Performance Report* se entrega como documento aparte, elaborado por el coordinador del equipo.
+
+> **Pendiente:** documento de Word y PDF con las responsabilidades y calificaciones de cada integrante.
+
+# Links
+
+| Recurso | Enlace |
+| --- | --- |
+| Organización en GitHub | https://github.com/fundamentos202620 |
+| Web Services | https://github.com/fundamentos202620/gigmap-backend |
+| Release 1.0.0 de Web Services | https://github.com/fundamentos202620/gigmap-backend/releases/tag/v1.0.0 |
+| Aplicación móvil | https://github.com/fundamentos202620/gigmap-mobile |
+| Acceptance Tests | https://github.com/fundamentos202620/gigmap-acceptance-tests |
+| Release 1.0.0 de Acceptance Tests | https://github.com/fundamentos202620/gigmap-acceptance-tests/releases/tag/v1.0.0 |
+| Informe | https://github.com/fundamentos202620/report |
+| Documentación OpenAPI local | `http://localhost:<puerto>/swagger-ui.html`, puertos 8082 a 8088 |
+
+Los videos de las entrevistas están enlazados en la sección 2.2.2 y el tablero del Sprint 1, en la sección 5.3.1.
+
+> **Pendiente:** enlaces de los tableros de los Sprints 2, 3 y 4, de los videos de ejecución y del video About-The-Team.
