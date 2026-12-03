@@ -9858,10 +9858,10 @@ Las User Stories relacionadas ya formaban parte del producto; en este Sprint se 
 | Criterio de documentación | OpenAPI por servicio | T2-11 | Documentar con ejemplos en Swagger | Agregar ejemplos y respuestas de error en ambos servicios. | Pendiente del equipo | Pendiente del equipo | Done |
 | ADB-14 a ADB-21 | Iteración 2 de ADD | T2-12 | Documentar la Iteración 2 y los ADR | Redactar 4.3.3, ADR 0002 y ADR 0003. | Pendiente del equipo | Pendiente del equipo | Done |
 | ADB-17 | Conservar el contrato público | T2-13 | Probar la aplicación móvil contra el gateway | Configurar la URL local y verificar los flujos, incluidos los datos nulos. | Pendiente del equipo | Pendiente del equipo | To-do |
-| GitFlow | Integración | T2-14 | Revisar e integrar las ramas en `develop` | Abrir y revisar los pull requests de las ramas del Sprint. | Pendiente del equipo | Pendiente del equipo | To-do |
+| GitFlow | Integración | T2-14 | Revisar e integrar las ramas en `develop` | Abrir y revisar los pull requests de las ramas del Sprint. | Pendiente del equipo | Pendiente del equipo | To-Review |
 | Evidencia | Sprint Review | T2-15 | Reunir capturas, video e insights | Completar las evidencias pendientes de esta sección. | Pendiente del equipo | Pendiente del equipo | To-do |
 
-El estado *Done* indica que la tarea está implementada y verificada localmente; su integración en `develop` corresponde a T2-14.
+El estado *Done* indica que la tarea está implementada y verificada localmente. La integración en `develop` (T2-14) está en *To-Review*: las ramas se integraron el 03/12/2026 sin la revisión de otro integrante.
 
 > **Pendiente:** estimaciones, responsables y fechas del Sprint 2; captura y URL pública del tablero.
 
@@ -9892,7 +9892,22 @@ Las estrategias de descomposición aplicadas fueron Strangler Fig, descomposici�
 | fundamentos202620/report | `feature/add-iteration-2` | `0c84005` | docs(architecture): add iteration 2 with iam-service extraction | Document drivers, design concepts, views, decisions and pending work of the second ADD iteration. | 02/12/2026 |
 | fundamentos202620/report | `feature/add-iteration-2` | `3b1f1c3` | docs(architecture): complete iteration 2 with concerts-service | Update views, decisions, verification results and pending work after extracting concerts. | 02/12/2026 |
 
-> **Pendiente:** agregar los pull requests de las ramas publicadas.
+Las ramas del Sprint se integraron en `develop` mediante los siguientes pull requests, todos con merge commit:
+
+| Repositorio | Pull request | Rama | Merge commit | GitHub Actions | Fecha |
+| --- | --- | --- | --- | --- | --- |
+| gigmap-backend | [#2](https://github.com/fundamentos202620/gigmap-backend/pull/2) | `feature/iam-service` | `fb0378a` | [Correcto](https://github.com/fundamentos202620/gigmap-backend/actions/runs/47144277574) | 03/12/2026 |
+| gigmap-backend | [#3](https://github.com/fundamentos202620/gigmap-backend/pull/3) | `feature/concerts-service` | `82915a9` | [Correcto](https://github.com/fundamentos202620/gigmap-backend/actions/runs/47144949733) | 03/12/2026 |
+| gigmap-backend | [#4](https://github.com/fundamentos202620/gigmap-backend/pull/4) | `feature/openapi-error-responses` | `9bb0697` | [Correcto](https://github.com/fundamentos202620/gigmap-backend/actions/runs/47145485257) | 03/12/2026 |
+| gigmap-acceptance-tests | [#1](https://github.com/fundamentos202620/gigmap-acceptance-tests/pull/1) | `feature/add-sprint-2-features` | `caa8d5a` | – | 03/12/2026 |
+| report | [#4](https://github.com/fundamentos202620/report/pull/4) | `feature/add-iteration-2` | `aa4013c` | – | 03/12/2026 |
+| report | [#5](https://github.com/fundamentos202620/report/pull/5) | `feature/add-sprint-2-evidence` | `b3b14f1` | – | 03/12/2026 |
+
+Las iteraciones 0 y 1 de ADD se integraron en `report` con los pull requests [#2](https://github.com/fundamentos202620/report/pull/2) y [#3](https://github.com/fundamentos202620/report/pull/3).
+
+GitHub Actions ejecuta la integración continua de `gigmap-backend`; los demás repositorios no tienen un pipeline configurado.
+
+> **Pendiente:** revisión de los pull requests por otro integrante.
 
 #### 5.3.2.3 Testing Suite Evidence for Sprint Review
 
@@ -10963,7 +10978,7 @@ El volumen debe ser nuevo porque el anterior conserva claves foráneas hacia `us
 
 #### 5.3.2.7 Team Collaboration Insights during Sprint
 
-Con corte al 02/12/2026, el trabajo del Sprint está publicado en ramas `feature/*` y aún no se integra a `main`, por lo que no aparece en la vista Contributors de GitHub Insights.
+Con corte al 03/12/2026, el trabajo del Sprint está integrado en `develop` y aún no en `main`, por lo que no aparece en la vista Contributors de GitHub Insights.
 
 | Repositorio | Ramas | Commits |
 | --- | --- | --- |
@@ -10974,15 +10989,15 @@ Con corte al 02/12/2026, el trabajo del Sprint está publicado en ramas `feature
 
 Hasta esta fecha, todos los commits pertenecen a una sola cuenta (`ariaalizz`). En `gigmap-backend`, cada rama parte de la anterior, por lo que deben integrarse en el orden indicado.
 
-> **Pendiente:** participación de los demás integrantes en la implementación, pull requests con su revisión y capturas de Insights (Contributors, Commits y Network).
+> **Pendiente:** participación de los demás integrantes en la implementación, revisión de los pull requests y capturas de Insights (Contributors, Commits y Network).
 
 #### 5.3.2.8 Kanban Board
 
 | To-do | In-Process | To-Review | Done |
 | --- | --- | --- | --- |
-| T2-13, T2-14, T2-15 | – | – | T2-01, T2-02, T2-03, T2-04, T2-05, T2-06, T2-07, T2-08, T2-09, T2-10, T2-11, T2-12 |
+| T2-13, T2-15 | – | T2-14 | T2-01, T2-02, T2-03, T2-04, T2-05, T2-06, T2-07, T2-08, T2-09, T2-10, T2-11, T2-12 |
 
-De los 15 work-items, 12 están en *Done* y 3 en *To-do*. La tabla refleja el estado del código y debe trasladarse al tablero del equipo.
+De los 15 work-items, 12 están en *Done*, 1 en *To-Review* y 2 en *To-do*. La tabla refleja el estado del código y debe trasladarse al tablero del equipo.
 
 > **Pendiente:** captura y URL pública del tablero del Sprint 2.
 
@@ -11010,10 +11025,10 @@ Las User Stories relacionadas ya formaban parte del producto. El Product Backlog
 | Evidencia | Ejecución | T3-12 | Preparar la colección de Postman | Reunir las 35 operaciones y los casos de error. | Pendiente del equipo | Pendiente del equipo | Done |
 | ADB-22 a ADB-29 | Iteración 3 de ADD | T3-13 | Documentar la Iteración 3 y el ADR | Redactar 4.3.4 y ADR 0004. | Pendiente del equipo | Pendiente del equipo | Done |
 | ADB-24 | Conservar el contrato público | T3-14 | Probar la aplicación móvil contra el gateway | Verificar los flujos de comunidades y conexiones. | Pendiente del equipo | Pendiente del equipo | To-do |
-| GitFlow | Integración | T3-15 | Revisar e integrar las ramas en `develop` | Abrir y revisar los pull requests de las ramas del Sprint. | Pendiente del equipo | Pendiente del equipo | To-do |
+| GitFlow | Integración | T3-15 | Revisar e integrar las ramas en `develop` | Abrir y revisar los pull requests de las ramas del Sprint. | Pendiente del equipo | Pendiente del equipo | To-Review |
 | Evidencia | Sprint Review | T3-16 | Reunir capturas, video e insights | Completar las evidencias pendientes de esta sección. | Pendiente del equipo | Pendiente del equipo | To-do |
 
-El estado *Done* indica que la tarea está implementada y verificada localmente; su integración en `develop` corresponde a T3-15.
+El estado *Done* indica que la tarea está implementada y verificada localmente. La integración en `develop` (T3-15) está en *To-Review*: las ramas se integraron el 03/12/2026 sin la revisión de otro integrante.
 
 > **Pendiente:** estimaciones, responsables y fechas del Sprint 3; captura y URL pública del tablero.
 
@@ -11056,7 +11071,18 @@ Además, solo el destinatario puede aceptar una solicitud, no se admite una soli
 | fundamentos202620/report | `feature/add-iteration-3` | `f60fd85` | docs(architecture): add iteration 3 design | Define the drivers, design concepts, interfaces, views and decisions to extract communities and connections from the monolith. | 02/12/2026 |
 | fundamentos202620/report | `feature/add-iteration-3` | `c9ba2df` | docs(architecture): add iteration 3 analysis | Record the verified results of communities and connections, the pending work and the table of contents entries. | 02/12/2026 |
 
-> **Pendiente:** agregar los pull requests de las ramas publicadas.
+Las ramas del Sprint se integraron en `develop` mediante los siguientes pull requests, todos con merge commit:
+
+| Repositorio | Pull request | Rama | Merge commit | GitHub Actions | Fecha |
+| --- | --- | --- | --- | --- | --- |
+| gigmap-backend | [#5](https://github.com/fundamentos202620/gigmap-backend/pull/5) | `feature/communities-service` | `8fafa76` | [Correcto](https://github.com/fundamentos202620/gigmap-backend/actions/runs/47146403844) | 03/12/2026 |
+| gigmap-backend | [#6](https://github.com/fundamentos202620/gigmap-backend/pull/6) | `feature/connections-service` | `289815a` | [Correcto](https://github.com/fundamentos202620/gigmap-backend/actions/runs/47147405505) | 03/12/2026 |
+| report | [#6](https://github.com/fundamentos202620/report/pull/6) | `feature/add-iteration-3` | `9773bf0` | – | 03/12/2026 |
+| report | [#7](https://github.com/fundamentos202620/report/pull/7) | `feature/add-sprint-3-evidence` | `c4d3f64` | – | 03/12/2026 |
+
+GitHub Actions ejecuta la integración continua de `gigmap-backend`; los demás repositorios no tienen un pipeline configurado.
+
+> **Pendiente:** revisión de los pull requests por otro integrante.
 
 #### 5.3.3.3 Testing Suite Evidence for Sprint Review
 
@@ -12130,7 +12156,7 @@ Las rutas, los contenedores y las bases se agregaron en los commits de extracci�
 
 #### 5.3.3.7 Team Collaboration Insights during Sprint
 
-Con corte al 02/12/2026, el trabajo del Sprint está publicado en ramas `feature/*` y aún no se integra a `main`, por lo que no aparece en la vista Contributors de GitHub Insights.
+Con corte al 03/12/2026, el trabajo del Sprint está integrado en `develop` y aún no en `main`, por lo que no aparece en la vista Contributors de GitHub Insights.
 
 | Repositorio | Ramas | Commits |
 | --- | --- | --- |
@@ -12141,15 +12167,15 @@ Con corte al 02/12/2026, el trabajo del Sprint está publicado en ramas `feature
 
 El conteo no incluye los commits de esta sección. Hasta esta fecha, todos los commits pertenecen a una sola cuenta (`ariaalizz`). En `gigmap-backend`, `feature/communities-service` parte de `feature/openapi-error-responses` y `feature/connections-service` parte de `feature/communities-service`, por lo que deben integrarse en ese orden.
 
-> **Pendiente:** participación de los demás integrantes en la implementación, pull requests con su revisión y capturas de Insights (Contributors, Commits y Network).
+> **Pendiente:** participación de los demás integrantes en la implementación, revisión de los pull requests y capturas de Insights (Contributors, Commits y Network).
 
 #### 5.3.3.8 Kanban Board
 
 | To-do | In-Process | To-Review | Done |
 | --- | --- | --- | --- |
-| T3-14, T3-15, T3-16 | – | – | T3-01, T3-02, T3-03, T3-04, T3-05, T3-06, T3-07, T3-08, T3-09, T3-10, T3-11, T3-12, T3-13 |
+| T3-14, T3-16 | – | T3-15 | T3-01, T3-02, T3-03, T3-04, T3-05, T3-06, T3-07, T3-08, T3-09, T3-10, T3-11, T3-12, T3-13 |
 
-De los 16 work-items, 13 están en *Done* y 3 en *To-do*. La tabla refleja el estado del código y debe trasladarse al tablero del equipo.
+De los 16 work-items, 13 están en *Done*, 1 en *To-Review* y 2 en *To-do*. La tabla refleja el estado del código y debe trasladarse al tablero del equipo.
 
 > **Pendiente:** captura y URL pública del tablero del Sprint 3.
 
@@ -12179,10 +12205,10 @@ El objetivo del Sprint 4 es completar la migración: extraer los eventos relacio
 | US30 | Ver información detallada del evento asociado | T4-16 | Agregar la imagen del evento | Definir el campo con la aplicación móvil. | Pendiente del equipo | Pendiente del equipo | To-do |
 | US29 | Recibir notificaciones por interacciones sociales | T4-17 | Notificar los comentarios | Actualmente solo se notifican likes y publicaciones. | Pendiente del equipo | Pendiente del equipo | To-do |
 | ADB-32 | Conservar el contrato público | T4-18 | Probar la aplicación móvil contra el gateway | Verificar los flujos de la aplicación. | Pendiente del equipo | Pendiente del equipo | To-do |
-| GitFlow | Integración | T4-19 | Revisar e integrar las ramas en `develop` | Abrir y revisar los pull requests. | Pendiente del equipo | Pendiente del equipo | To-do |
+| GitFlow | Integración | T4-19 | Revisar e integrar las ramas en `develop` | Abrir y revisar los pull requests. | Pendiente del equipo | Pendiente del equipo | To-Review |
 | Evidencia | Sprint Review | T4-20 | Reunir capturas, video e insights | Completar las evidencias pendientes. | Pendiente del equipo | Pendiente del equipo | To-do |
 
-El estado *Done* indica que la tarea está implementada y verificada localmente; su integración en `develop` corresponde a T4-19.
+El estado *Done* indica que la tarea está implementada y verificada localmente. La integración en `develop` (T4-19) está en *To-Review*: las ramas se integraron el 03/12/2026 sin la revisión de otro integrante.
 
 > **Pendiente:** estimaciones, responsables y fechas del Sprint 4; captura y URL pública del tablero.
 
@@ -12233,7 +12259,18 @@ También se corrigieron los siguientes problemas:
 | fundamentos202620/report | `feature/add-iteration-4` | `e95fac4` | docs(report): complete iteration 4 analysis | Record build results, execution cases and remaining work. | 02/12/2026 |
 | fundamentos202620/gigmap-acceptance-tests | `feature/add-sprint-4-features` | `74771c4` | docs(features): add related events user stories | Describe US24, US25, US30 and US34 according to the published behavior. | 02/12/2026 |
 
-> **Pendiente:** agregar los pull requests de las ramas publicadas.
+Las ramas del Sprint se integraron en `develop` mediante los siguientes pull requests, todos con merge commit:
+
+| Repositorio | Pull request | Rama | Merge commit | GitHub Actions | Fecha |
+| --- | --- | --- | --- | --- | --- |
+| gigmap-backend | [#7](https://github.com/fundamentos202620/gigmap-backend/pull/7) | `feature/relatedevents-service` | `698541d` | [Correcto](https://github.com/fundamentos202620/gigmap-backend/actions/runs/47148378914) | 03/12/2026 |
+| gigmap-acceptance-tests | [#2](https://github.com/fundamentos202620/gigmap-acceptance-tests/pull/2) | `feature/add-sprint-4-features` | `5d831a0` | – | 03/12/2026 |
+| report | [#8](https://github.com/fundamentos202620/report/pull/8) | `feature/add-iteration-4` | `0882590` | – | 03/12/2026 |
+| report | [#9](https://github.com/fundamentos202620/report/pull/9) | `feature/add-sprint-4-evidence` | `1ec16d9` | – | 03/12/2026 |
+
+GitHub Actions ejecuta la integración continua de `gigmap-backend`; los demás repositorios no tienen un pipeline configurado.
+
+> **Pendiente:** revisión de los pull requests por otro integrante.
 
 #### 5.3.4.3 Testing Suite Evidence for Sprint Review
 
@@ -13127,7 +13164,7 @@ El volumen debe ser nuevo porque las bases se crean solo en la primera inicializ
 
 #### 5.3.4.7 Team Collaboration Insights during Sprint
 
-Con corte al 02/12/2026, el trabajo del Sprint está publicado en ramas `feature/*` y aún no se integra a `main`, por lo que no aparece en la vista Contributors de GitHub Insights.
+Con corte al 03/12/2026, el trabajo del Sprint está integrado en `develop` y aún no en `main`, por lo que no aparece en la vista Contributors de GitHub Insights.
 
 | Repositorio | Ramas | Commits |
 | --- | --- | --- |
@@ -13138,15 +13175,15 @@ Con corte al 02/12/2026, el trabajo del Sprint está publicado en ramas `feature
 
 El conteo no incluye los commits de esta sección. Hasta esta fecha, todos los commits pertenecen a una sola cuenta (`ariaalizz`). En `gigmap-backend`, `feature/relatedevents-service` parte de `feature/connections-service`, por lo que debe integrarse después de ella.
 
-> **Pendiente:** participación de los demás integrantes en la implementación, pull requests con su revisión y capturas de Insights (Contributors, Commits y Network).
+> **Pendiente:** participación de los demás integrantes en la implementación, revisión de los pull requests y capturas de Insights (Contributors, Commits y Network).
 
 #### 5.3.4.8 Kanban Board
 
 | To-do | In-Process | To-Review | Done |
 | --- | --- | --- | --- |
-| T4-16, T4-17, T4-18, T4-19, T4-20 | – | – | T4-01, T4-02, T4-03, T4-04, T4-05, T4-06, T4-07, T4-08, T4-09, T4-10, T4-11, T4-12, T4-13, T4-14, T4-15 |
+| T4-16, T4-17, T4-18, T4-20 | – | T4-19 | T4-01, T4-02, T4-03, T4-04, T4-05, T4-06, T4-07, T4-08, T4-09, T4-10, T4-11, T4-12, T4-13, T4-14, T4-15 |
 
-De los 20 work-items, 15 están en *Done* y 5 en *To-do*. La tabla refleja el estado del código y debe trasladarse al tablero del equipo.
+De los 20 work-items, 15 están en *Done*, 1 en *To-Review* y 4 en *To-do*. La tabla refleja el estado del código y debe trasladarse al tablero del equipo.
 
 > **Pendiente:** captura y URL pública del tablero del Sprint 4.
 
