@@ -5333,7 +5333,8 @@ La ejecución permitió corregir una condición no prevista: el gateway respond�
 | Elemento | Estado en Kanban | Próxima acción |
 | --- | --- | --- |
 | Extracción y retiro del monolito | Hecho | – |
-| Revisión por el equipo e integración a `develop` | Por hacer | Abrir los PR de las ramas apiladas. |
+| Integración a `develop` y `main` | Hecho | – |
+| Revisión de los pull requests por otro integrante | Por hacer | Revisar los PR ya integrados. |
 | Autorización por propietario y rol del organizador | Por hacer | Definir las reglas con el equipo. |
 | Autenticación entre servicios y puertos internos | Por hacer | Incluirlo en el diseño de la arquitectura en la nube. |
 | Reintentos y mensajería asíncrona | Por hacer | Evaluar un broker; permitiría eliminar los eventos de un concierto eliminado. |
@@ -5465,6 +5466,24 @@ El proceso de validación se centró en los módulos de autenticación (Auth) y 
   <img src="assets/images/core-integration-tests/UserControllerTest.png" alt="UserControllerTest" width="700">
 </p>
 
+**Pruebas por microservicio en la versión 1.0.0**
+
+Las capturas anteriores corresponden al Sprint 1. Después de la migración, cada microservicio tiene sus propias pruebas. El 03/12/2026, `./mvnw -B clean verify` finalizó sin fallos con los siguientes resultados:
+
+| Módulo | Pruebas |
+| --- | --- |
+| `iam-service` | 23 |
+| `concerts-service` | 45 |
+| `communities-service` | 56 |
+| `connections-service` | 39 |
+| `relatedevents-service` | 41 |
+| `analytics-service` | 13 |
+| `notifications-service` | 20 |
+| `gateway` | 20 |
+| **Total** | **257** |
+
+Los totales incluyen pruebas unitarias, de integración y escenarios Cucumber. El módulo `common` no tiene pruebas propias.
+
 ### 5.1.2. Pattern Based Backend Application(s)
 
 En esta sección se describen los principales patrones de diseño y arquitectura implementados en el backend de Gigmap desarrollado con Spring Boot. Su adopción garantiza una base de código desacoplada, escalable y alineada a las mejores prácticas de Domain-Driven Design (DDD).
@@ -5479,11 +5498,11 @@ El backend de Gigmap organiza sus responsabilidades en capas bien delimitadas:
 
 #### 2. CQRS (Command Query Responsibility Segregation)
 Se separan estrictamente las operaciones de modificación de estado de las consultas de lectura:
-* **Commands:** Acciones de escritura como `CreateEventCommand`, `RegisterArtistCommand` o `PublishGigCommand`, gestionadas por servicios de comandos.
-* **Queries:** Consultas especializadas como `GetEventByIdQuery`, `SearchGigsByLocationQuery` o `GetAllArtistsQuery`, ejecutadas por servicios de lectura optimizados.
+* **Commands:** Acciones de escritura como `CreateConcertCommand`, gestionadas por servicios de comandos.
+* **Queries:** Consultas especializadas como `GetConcertByIdQuery` o `GetAllConcertsQuery`, ejecutadas por servicios de lectura optimizados.
 
 #### 3. Repository Pattern
-Se emplea Spring Data JPA mediante interfaces de dominio (e.g., `EventRepository`, `ArtistRepository`, `VenueRepository`), abstrayendo el acceso a la base de datos relacional y desacoplando la lógica de negocio de las consultas SQL directas.
+Se emplea Spring Data JPA mediante interfaces de dominio (por ejemplo, `ConcertRepository`, `CommunityRepository`, `RelatedEventRepository`), abstrayendo el acceso a la base de datos relacional y desacoplando la lógica de negocio de las consultas SQL directas.
 
 #### 4. Assembler / DTO Pattern
 Para evitar la exposición directa de las entidades de base de datos a los clientes web y móviles, se utilizan clases ensambladoras en el paquete `transform`. Estas convierten entidades y agregados en objetos *Resource* (DTOs) de respuesta, protegiendo datos sensibles y controlando los contratos JSON de la API.
@@ -5514,7 +5533,7 @@ Sustenta el patrón *Repository*, abstrayendo la interacción con la base de dat
 Implementa la autenticación *stateless* para la plataforma. Tras el inicio de sesión, genera tokens firmados que son transmitidos en las cabeceras HTTP y validados en cada petición protegida, eliminando el manejo de sesiones en memoria y facilitando la escalabilidad.
 
 #### 5. Spring Security
-Centraliza las políticas de autenticación y autorización del backend. A través de filtros personalizados, valida los tokens JWT y restringe el acceso a las rutas protegidas según los roles del sistema (artistas, organizadores, administradores).
+Centraliza las políticas de autenticación y autorización del backend. A través de filtros personalizados, valida los tokens JWT y exige autenticación en las rutas protegidas. La autorización por rol y propietario aún no está implementada.
 
 #### 6. JUnit 5 & Mockito
 Constituyen la suite de pruebas automatizadas:
@@ -5524,7 +5543,31 @@ Constituyen la suite de pruebas automatizadas:
 ### 5.1.4. Framework Pattern Driven Refactoring Report
 
 #### 5.1.4.1. Registro de Refactorizaciones Basadas en el Framework
-Detalle de las mejoras aplicadas sobre la base de código inicial para alinearse a las convenciones y patrones idiomáticos del framework utilizado (e.g., migración hacia anotaciones estándar, desacoplamiento de controladores, optimización de inyección de dependencias).
+
+La refactorización reemplazó el monolito Spring Boot por siete microservicios, un gateway y un módulo compartido. El cambio se realizó por etapas y conservó las rutas y el formato JSON de `/api/v1/**`.
+
+| Situación inicial | Refactorización | Mecanismo del framework o patrón | Evidencia |
+| --- | --- | --- | --- |
+| Un solo proceso y una sola base para todos los contextos | Un módulo y una aplicación por contexto, con base propia | Maven multi-módulo, Spring Boot, Database per Service | `b2abf59`, `e03a8f4`, `f4802f5`, `e405ef7`, `33ae386`, `9193938` |
+| Relaciones JPA entre entidades de contextos distintos | Se guarda el id y los datos se consultan por un puerto | Ports and Adapters, Anti-Corruption Layer, `RestClient` | `e03a8f4` |
+| Llamadas en memoria entre contextos | Adaptadores REST con tiempo límite y reenvío del JWT | `ServiceRestClientFactory` en `common` | `8754dcc` |
+| Acceso directo de los clientes a la aplicación | Entrada única con rutas declaradas | Spring Cloud Gateway MVC, Strangler Fig | `b2abf59`, `5b3b7eb`, `8be96c3` |
+| Errores distintos según el contexto | Respuestas 400 y 503 uniformes | `@RestControllerAdvice` (`GlobalExceptionHandler`) | `8754dcc`, `2e2c627` |
+| Error 500 del gateway ante un servicio caído | Respuesta 503 | Filtro servlet (`UnavailableServiceFilter`) | `0b13d0b` |
+| Controlador de analítica con acceso directo al repositorio | Servicios de comandos y consultas | CQRS a nivel de código | `59de607` |
+| Archivos `.feature` sin ejecutor | Escenarios ejecutables en los siete servicios | Cucumber con `cucumber-spring` y MockMvc | `208d6c8`, `d153211`, `6137036`, `081417a`, `c3b4705`, `e3a5879` |
+| Documentación OpenAPI sin errores comunes | Respuestas de error documentadas en cada servicio | springdoc (`ErrorResponsesCustomizer`) | `0edcf2e` |
+
+#### 5.1.4.2. Resultado de la Refactorización
+
+| Indicador | Antes del Sprint 2 | Versión 1.0.0 |
+| --- | --- | --- |
+| Microservicios de negocio | 2 | 7 |
+| Contextos en el monolito | 5 | 0 |
+| Pruebas automatizadas en `gigmap-backend` | 96 | 257 |
+| Servicios con escenarios Cucumber ejecutables | 0 | 7 |
+
+Las decisiones y las alternativas descartadas están en los ADR 0001 a 0005 de `gigmap-backend` y en las secciones 4.3.2 a 4.3.5. Siguen pendientes la autorización por propietario y rol, los reintentos entre servicios y la autenticación de los endpoints internos.
 
 ## 5.2. Software Configuration Management
 
@@ -5570,12 +5613,13 @@ Para la verificación y validación del comportamiento del sistema, se emplearon
 
 **Software Deployment**
 
-Se utilizaron las siguientes herramientas de software para el despliegue de los servicios del proyecto: Render para la base de datos, Render para la API, Github para la landing page, y Android Studio para la aplicación móvil.
+Se utilizaron las siguientes herramientas de software en el proyecto. La versión 1.0.0 de los microservicios se despliega con Docker Compose en un entorno local. Render se utilizó en el Sprint 1.
 
 | **Herramienta** | **Descripción**                                                    | **Enlace**                                                                   |
 | --------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
 | Github          | Para la landing page.                                              | [https://github.com](https://github.com)                                     |
-| Render          | Data base y Landing Page utilizadas para el proyecto.              | [https://render.com/](https://render.com/)                                   |
+| Docker          | Construcción y ejecución local de los microservicios.              | [https://www.docker.com/](https://www.docker.com/)                           |
+| Render          | Base de datos y API del Sprint 1.                                  | [https://render.com/](https://render.com/)                                   |
 | Android Studio  | Herramienta utilizada para la creación de la _mobile application_. | [https://developer.android.com/studio](https://developer.android.com/studio) |
 
 **Software Documentation**
@@ -5585,7 +5629,7 @@ Para la documentación del software utilizamos el lenguaje Markdown y para el tr
 | **Herramienta** | **Descripción**                                                | **Enlace**                                                         |
 | --------------- | -------------------------------------------------------------- | ------------------------------------------------------------------ |
 | Markdown        | Lenguaje de marcado utilizado                                  | [https://www.markdownguide.org/](https://www.markdownguide.org/)   |
-| GitHub          | Plataforma utilizada para subir la documentación del proyecto. | [https://github.com/NRG-4/report](https://github.com/NRG-4/report) |
+| GitHub          | Plataforma utilizada para subir la documentación del proyecto. | [https://github.com/fundamentos202620/report](https://github.com/fundamentos202620/report) |
 
 ### 5.2.2. Source Code Management
 
@@ -5593,21 +5637,36 @@ El código fuente del proyecto **GigMap** es gestionado mediante la plataforma *
 
 #### Repositorios
 
-| **Producto**       | **URL**                                                     |
-| ------------------ | ----------------------------------------------------------- |
-| Landing Page       | `https://staybitsv2.github.io/gigmap-landingpage/`          |
-| Mobile Application 
-| `https://github.com/StayBitsV2/Gigmap-mobile.git`           |
-| Web Services       | `https://github.com/StayBitsV2/gigmap-api.git`              |
-| Acceptance Tests   | `https://github.com/StayBitsV2/Gigmap-Acceptance-Tests.git` |
+| **Producto** | **URL** |
+| --- | --- |
+| Web Services, con pruebas unitarias y archivos `.feature` ejecutables | [gigmap-backend](https://github.com/fundamentos202620/gigmap-backend) |
+| Mobile Application | [gigmap-mobile](https://github.com/fundamentos202620/gigmap-mobile) |
+| Acceptance Tests | [gigmap-acceptance-tests](https://github.com/fundamentos202620/gigmap-acceptance-tests) |
+| Informe | [report](https://github.com/fundamentos202620/report) |
+
+> **Pendiente:** confirmar el repositorio y la URL vigentes de la Landing Page.
 
 #### GitFlow como Workflow de Control de Versiones
 
-Para el desarrollo del proyecto se implementa **GitFlow** como modelo de gestión de ramas, permitiendo un control ordenado y estructurado de los cambios en el código fuente. Las ramas utilizadas son:
+El equipo aplica **GitFlow** (Driessen, 2010) con las siguientes ramas:
 
-- **Rama `main`:** Contiene la versión estable y desplegada más reciente del proyecto. Solo recibe fusiones desde la rama `develop` una vez que el código ha sido verificado y validado correctamente.
+| Rama | Se crea desde | Se integra en | Convención | Ejemplo |
+| --- | --- | --- | --- | --- |
+| `main` | – | – | Contiene las versiones publicadas. | `main` |
+| `develop` | `main` | – | Integra el trabajo terminado. | `develop` |
+| Feature | `develop` | `develop` | `feature/<kebab-case>` | `feature/iam-service` |
+| Release | `develop` | `main` y `develop` | `release/<x.y.z>` | `release/1.0.0` |
+| Hotfix | `main` | `main` y `develop` | `hotfix/<x.y.z>` | `hotfix/1.0.1` |
 
-- **Rama `develop`:** Rama de integración continua donde se consolidan los cambios desarrollados. Permite verificar que todas las funcionalidades trabajadas operen correctamente antes de ser promovidas a `main`.
+Los cambios se integran mediante pull requests con merge commit, de modo que se conservan los identificadores de los commits. `main` y `develop` no reciben commits directos. Una rama que depende de otra aún no integrada puede partir de ella; en ese caso, ambas se integran en orden. En el Sprint 1 algunas ramas se integraron directamente en `main`; `develop` se incorporó a partir del Sprint 2.
+
+#### Versionado de Releases
+
+Los releases siguen **Semantic Versioning 2.0.0** (`MAJOR.MINOR.PATCH`) y se marcan con un tag `v<x.y.z>` en `main`:
+
+- `MAJOR`: cambios incompatibles en la API pública.
+- `MINOR`: funcionalidades compatibles.
+- `PATCH`: correcciones compatibles.
 
 #### Convenciones de Commits
 
@@ -5618,6 +5677,9 @@ Se aplica la convención **Conventional Commits** para estructurar los mensajes 
 - `docs:` para cambios relacionados con documentación.
 - `refactor:` para reestructuración del código sin alterar su comportamiento.
 - `test:` para la adición o modificación de pruebas.
+- `chore:` para tareas de mantenimiento, configuración y releases.
+
+Los mensajes se escriben en inglés e incluyen un alcance cuando corresponde, por ejemplo `refactor(iam): extract iam-service from the monolith`.
 
 ### 5.2.3. Source Code Style Guide & Conventions
 
@@ -5816,12 +5878,71 @@ Ejemplo de Modifier reutilizable:
     		}
     	}
 
+**Java y Spring Boot**
+
+- Clases, records e interfaces en PascalCase; métodos y variables en camelCase; constantes en UPPER_SNAKE_CASE; paquetes en minúsculas.
+- Código, ramas, commits y servicios se nombran en inglés. Algunos campos JSON en español, como `descripcion`, se conservan para no romper el contrato con la aplicación móvil.
+- Cada servicio usa las capas `domain`, `application`, `infrastructure` e `interfaces`.
+- Los comandos terminan en `Command`, las consultas en `Query` y los recursos en `Resource`.
+- Las tablas usan snake_case en plural, mediante la estrategia de nombres de `common`.
+
+**API REST**
+
+- Rutas bajo `/api/v1`, con sustantivos en plural y kebab-case, por ejemplo `/api/v1/related-events`.
+
+**Gherkin**
+
+- Un archivo por User Story en `gigmap-acceptance-tests` (`USxx.feature`), con palabras clave en inglés y textos en español.
+- Cada escenario describe un solo comportamiento con `Given`, `When` y `Then`.
 
 ### 5.2.4. Software Deployment Configuration
 
 **Despliegue de la Aplicación GigMap**
 
 En esta sección se detallan las consideraciones y pasos necesarios para el despliegue de los componentes de la aplicación GigMap, incluyendo la Landing Page, la aplicación móvil y el backend.
+
+**Microservicios (versión 1.0.0)**
+
+Requerimientos previos: Git y Docker Desktop en ejecución.
+
+```bash
+git clone https://github.com/fundamentos202620/gigmap-backend.git
+cd gigmap-backend
+git checkout v1.0.0
+cp .env.example .env
+docker compose up -d --build
+docker ps
+```
+
+Antes de iniciar los contenedores se deben editar los valores de `.env`. El gateway queda disponible en `http://localhost:8080` y cada servicio publica su documentación en `http://localhost:<puerto>/swagger-ui.html`.
+
+```mermaid
+flowchart TB
+  Client[Cliente Android o Postman] -->|HTTP 8080| GW
+  subgraph Host[Equipo con Docker]
+    subgraph Net[Red de Docker Compose]
+      GW[Contenedor gateway: 8080]
+      IAM[iam-service: 8084]
+      CON[concerts-service: 8085]
+      COM[communities-service: 8086]
+      CNX[connections-service: 8087]
+      REL[relatedevents-service: 8088]
+      ANA[analytics-service: 8082]
+      NOT[notifications-service: 8083]
+      DB[(PostgreSQL 16: siete bases)]
+    end
+  end
+  GW --> IAM & CON & COM & CNX & REL & ANA & NOT
+  IAM & CON & COM & CNX & REL & ANA & NOT --> DB
+```
+
+El diagrama muestra el despliegue con los elementos de C4. La propuesta para la nube está en la sección 5.4.
+
+---
+
+**Configuración del Sprint 1**
+
+Los pasos siguientes corresponden al despliegue del Sprint 1 en Render y se conservan como antecedente.
 
 ---
 
@@ -5900,6 +6021,8 @@ Pasos para desplegar el backend en Render
 ## 5.3. Microservices Implementation
 
 ### 5.3.1 Sprint 1
+
+> **Alcance de esta sección:** describe el trabajo con corte al 10/10/2026, cuando el backend era un solo servicio desplegado en Render. La extracción de `analytics-service` y `notifications-service`, junto con el gateway y Docker Compose, se integró el 01/12/2026 (commit `b2abf59`) y se documenta en la sección 4.3.2.
 
 #### 5.3.1.1 Sprint Backlog 1
 
