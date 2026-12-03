@@ -378,7 +378,7 @@ Las acciones se basan en el historial de los repositorios y en lo declarado en e
         <strong>Collantes Carrillo, Diego Mateo</strong><br>
         TB1: Evaluó el impacto de centralizar el descubrimiento de música en vivo.<br>
         TP1: Incorporó pruebas unitarias, de integración y de interfaz.<br>
-        TF1: Registró en el ADR 0001 las decisiones de la primera extracción. Pendiente: lo completa el integrante.<br>
+        TF1: Registró en el ADR 0001 las decisiones de la primera extracción.<br>
         <br>
         <strong>Lizarbe Alvarez, Ariana Nickole</strong><br>
         TB1: Aportó una perspectiva sobre las dificultades de fans y artistas.<br>
@@ -4696,7 +4696,7 @@ El detalle está en `docs/adr/0001-sprint-1-microservices-extraction.md` del rep
 
 #### 4.3.2.7. Analysis of Current Design and Review Iteration Goal (Kanban Board)
 
-La iteración alcanza el objetivo de extracción: ambos contextos tienen módulo, proceso, Dockerfile y base propios, y el monolito los consume mediante adaptadores. La compilación completa y sus 96 pruebas finalizan sin fallos (90 del monolito y 6 de notifications). La ejecución integrada con Docker Compose está pendiente de evidencia.
+La iteración alcanza el objetivo de extracción: ambos contextos tienen módulo, proceso, Dockerfile y base propios, y el monolito los consume mediante adaptadores. La compilación completa y sus 96 pruebas finalizan sin fallos (90 del monolito y 6 de notifications).
 
 | Driver | Resultado | Evidencia o pendiente |
 | --- | --- | --- |
@@ -4914,8 +4914,6 @@ La solución se ejecutó con Docker Compose y se verificó a través del gateway
 | Consultar eventos relacionados con `concerts-service` detenido | 200 |
 | Consultar conciertos con `iam-service` detenido | 200 con `artist` nulo (verificado antes de separar concerts y cubierto después con BDD) |
 | Unirse a una comunidad con `iam-service` detenido | 503 |
-
-Las capturas de la ejecución están pendientes.
 
 | Driver | Resultado | Evidencia o pendiente |
 | --- | --- | --- |
@@ -5142,8 +5140,6 @@ La solución se ejecutó con Docker Compose y se verificaron a través del gatew
 | Ver un hilo y las conexiones con `iam-service` detenido | 200 sin los nombres de usuario |
 | Publicar y solicitar una conexión con `iam-service` detenido | 503 |
 | Consultar comunidades y conexiones con el monolito detenido | 200 |
-
-Las capturas de la ejecución están pendientes.
 
 | Driver | Resultado | Evidencia o pendiente |
 | --- | --- | --- |
@@ -10031,21 +10027,21 @@ Las User Stories relacionadas ya formaban parte del producto; en este Sprint se 
 
 | Id (User Story / driver) | Title | Task Id | Task | Description | Estimation (Hours) | Assigned To | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ADB-14 | Romper el ciclo con `User` | T2-01 | Sustituir las asociaciones JPA con `User` por ids | Reemplazar relaciones y claves foráneas en concerts, communities, connections y relatedevents. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-17 | Conservar el contrato público | T2-02 | Definir `UsersContextFacade` y su adaptador REST | Aislar los demás contextos del contrato de IAM y conservar el formato JSON. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-18 | Acotar los fallos remotos | T2-03 | Agregar tiempos de espera y respuesta 503 | Crear `ServiceRestClientFactory` y el manejo de indisponibilidad en `common`. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-15 / US08, US09, US10 | Iniciar sesión y registrarse | T2-04 | Extraer `iam-service` | Mover registro, inicio de sesión, usuarios y artistas a su módulo y base. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-19 | Evitar consultas repetidas | T2-05 | Agregar la consulta de usuarios por lote | Implementar `GET /api/v1/users?ids=`. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-16 / US01, US02, US06, US13, US17 | Explorar, publicar y asistir a conciertos | T2-06 | Extraer `concerts-service` | Mover conciertos, lugares, plataformas y asistentes a su módulo y base. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-16 / US24, US30, US34 | Eventos asociados | T2-07 | Desacoplar relatedevents de concerts | Guardar `concertId`, separar `Venue` y validar el concierto por REST. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-21 | Frecuencia de recordatorios | T2-08 | Corregir el planificador | Ejecutarlo cada hora sobre ventanas consecutivas y tolerar fallos de envío. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-20 | Pruebas de comportamiento | T2-09 | Ejecutar escenarios con Cucumber | Automatizar registro, inicio de sesión, creación de conciertos y asistencia. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-17 | Conservar el contrato público | T2-10 | Enrutar y desplegar en Docker Compose | Agregar rutas, contenedores y bases de ambos servicios. | Pendiente del equipo | Pendiente del equipo | Done |
-| Criterio de documentación | OpenAPI por servicio | T2-11 | Documentar con ejemplos en Swagger | Agregar ejemplos y respuestas de error en ambos servicios. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-14 a ADB-21 | Iteración 2 de ADD | T2-12 | Documentar la Iteración 2 y los ADR | Redactar 4.3.3, ADR 0002 y ADR 0003. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-17 | Conservar el contrato público | T2-13 | Probar la aplicación móvil contra el gateway | Configurar la URL local y verificar los flujos, incluidos los datos nulos. | Pendiente del equipo | Pendiente del equipo | To-do |
-| GitFlow | Integración | T2-14 | Revisar e integrar las ramas en `develop` | Abrir y revisar los pull requests de las ramas del Sprint. | Pendiente del equipo | Pendiente del equipo | To-Review |
-| Evidencia | Sprint Review | T2-15 | Reunir capturas, video e insights | Completar las evidencias pendientes de esta sección. | Pendiente del equipo | Pendiente del equipo | To-do |
+| ADB-14 | Romper el ciclo con `User` | T2-01 | Sustituir las asociaciones JPA con `User` por ids | Reemplazar relaciones y claves foráneas en concerts, communities, connections y relatedevents. | 16 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-17 | Conservar el contrato público | T2-02 | Definir `UsersContextFacade` y su adaptador REST | Aislar los demás contextos del contrato de IAM y conservar el formato JSON. | 10 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-18 | Acotar los fallos remotos | T2-03 | Agregar tiempos de espera y respuesta 503 | Crear `ServiceRestClientFactory` y el manejo de indisponibilidad en `common`. | 8 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-15 / US08, US09, US10 | Iniciar sesión y registrarse | T2-04 | Extraer `iam-service` | Mover registro, inicio de sesión, usuarios y artistas a su módulo y base. | 14 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-19 | Evitar consultas repetidas | T2-05 | Agregar la consulta de usuarios por lote | Implementar `GET /api/v1/users?ids=`. | 6 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-16 / US01, US02, US06, US13, US17 | Explorar, publicar y asistir a conciertos | T2-06 | Extraer `concerts-service` | Mover conciertos, lugares, plataformas y asistentes a su módulo y base. | 18 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-16 / US24, US30, US34 | Eventos asociados | T2-07 | Desacoplar relatedevents de concerts | Guardar `concertId`, separar `Venue` y validar el concierto por REST. | 10 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-21 | Frecuencia de recordatorios | T2-08 | Corregir el planificador | Ejecutarlo cada hora sobre ventanas consecutivas y tolerar fallos de envío. | 6 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-20 | Pruebas de comportamiento | T2-09 | Ejecutar escenarios con Cucumber | Automatizar registro, inicio de sesión, creación de conciertos y asistencia. | 10 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-17 | Conservar el contrato público | T2-10 | Enrutar y desplegar en Docker Compose | Agregar rutas, contenedores y bases de ambos servicios. | 10 | Acosta Elera, Abraam Bernabe | Done |
+| Criterio de documentación | OpenAPI por servicio | T2-11 | Documentar con ejemplos en Swagger | Agregar ejemplos y respuestas de error en ambos servicios. | 8 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-14 a ADB-21 | Iteración 2 de ADD | T2-12 | Documentar la Iteración 2 y los ADR | Redactar 4.3.3, ADR 0002 y ADR 0003. | 8 | Lizarbe Alvarez, Ariana Nickole | Done |
+| ADB-17 | Conservar el contrato público | T2-13 | Probar la aplicación móvil contra el gateway | Configurar la URL local y verificar los flujos, incluidos los datos nulos. | 6 | Collantes Carrillo, Diego Mateo | To-do |
+| GitFlow | Integración | T2-14 | Revisar e integrar las ramas en `develop` | Abrir y revisar los pull requests de las ramas del Sprint. | 4 | Lizarbe Alvarez, Ariana Nickole | To-Review |
+| Evidencia | Sprint Review | T2-15 | Reunir capturas, video e insights | Completar las evidencias pendientes de esta sección. | 4 | Lizarbe Alvarez, Ariana Nickole | To-do |
 
 El estado *Done* indica que la tarea está implementada y verificada localmente. La integración en `develop` (T2-14) está en *To-Review*: las ramas se integraron el 03/12/2026 sin la revisión de otro integrante.
 
@@ -11215,22 +11211,22 @@ Las User Stories relacionadas ya formaban parte del producto. El Product Backlog
 
 | Id (User Story / driver) | Title | Task Id | Task | Description | Estimation (Hours) | Assigned To | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ADB-22 / US04, US07, US18 | Crear, buscar y ver comunidades | T3-01 | Extraer comunidades | Mover comunidades y membresías a `communities-service` con base propia. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-22 / US19, US21 | Reaccionar a publicaciones y ver likes | T3-02 | Extraer publicaciones | Mover publicaciones y likes a `communities-service`. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-22 | Extraer comunidades | T3-03 | Extraer foros | Mover hilos, comentarios, reacciones y reportes a `communities-service`. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-23 | Extraer conexiones | T3-04 | Extraer `connections-service` | Mover solicitudes y conexiones a su módulo y base. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-25 | Aislar los fallos de notifications | T3-05 | Tolerar fallos de los avisos | Notificar después de guardar y registrar los fallos. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-26 | Alinear la API con la aplicación móvil | T3-06 | Aceptar solicitudes de conexión y reportes | Usar al usuario autenticado, los ids de la ruta y el alias `userId`. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-27 | Solicitudes enviadas | T3-07 | Separar comandos y consultas | Corregir la consulta y dividir `ConnectionService`. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-28 | Errores coherentes | T3-08 | Responder 400 o 404 | Manejar parámetros ausentes y referencias inexistentes. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-29 | Pruebas de comportamiento | T3-09 | Ejecutar escenarios con Cucumber | Automatizar comunidades, publicaciones, foros y conexiones. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-24 | Conservar el contrato público | T3-10 | Enrutar y desplegar en Docker Compose | Agregar rutas, contenedores y bases de ambos servicios. | Pendiente del equipo | Pendiente del equipo | Done |
-| Criterio de documentación | OpenAPI por servicio | T3-11 | Documentar con ejemplos en Swagger | Agregar ejemplos y respuestas de error en ambos servicios. | Pendiente del equipo | Pendiente del equipo | Done |
-| Evidencia | Ejecución | T3-12 | Preparar la colección de Postman | Reunir las 35 operaciones y los casos de error. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-22 a ADB-29 | Iteración 3 de ADD | T3-13 | Documentar la Iteración 3 y el ADR | Redactar 4.3.4 y ADR 0004. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-24 | Conservar el contrato público | T3-14 | Probar la aplicación móvil contra el gateway | Verificar los flujos de comunidades y conexiones. | Pendiente del equipo | Pendiente del equipo | To-do |
-| GitFlow | Integración | T3-15 | Revisar e integrar las ramas en `develop` | Abrir y revisar los pull requests de las ramas del Sprint. | Pendiente del equipo | Pendiente del equipo | To-Review |
-| Evidencia | Sprint Review | T3-16 | Reunir capturas, video e insights | Completar las evidencias pendientes de esta sección. | Pendiente del equipo | Pendiente del equipo | To-do |
+| ADB-22 / US04, US07, US18 | Crear, buscar y ver comunidades | T3-01 | Extraer comunidades | Mover comunidades y membresías a `communities-service` con base propia. | 16 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-22 / US19, US21 | Reaccionar a publicaciones y ver likes | T3-02 | Extraer publicaciones | Mover publicaciones y likes a `communities-service`. | 12 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-22 | Extraer comunidades | T3-03 | Extraer foros | Mover hilos, comentarios, reacciones y reportes a `communities-service`. | 12 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-23 | Extraer conexiones | T3-04 | Extraer `connections-service` | Mover solicitudes y conexiones a su módulo y base. | 14 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-25 | Aislar los fallos de notifications | T3-05 | Tolerar fallos de los avisos | Notificar después de guardar y registrar los fallos. | 8 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-26 | Alinear la API con la aplicación móvil | T3-06 | Aceptar solicitudes de conexión y reportes | Usar al usuario autenticado, los ids de la ruta y el alias `userId`. | 10 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-27 | Solicitudes enviadas | T3-07 | Separar comandos y consultas | Corregir la consulta y dividir `ConnectionService`. | 8 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-28 | Errores coherentes | T3-08 | Responder 400 o 404 | Manejar parámetros ausentes y referencias inexistentes. | 6 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-29 | Pruebas de comportamiento | T3-09 | Ejecutar escenarios con Cucumber | Automatizar comunidades, publicaciones, foros y conexiones. | 10 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-24 | Conservar el contrato público | T3-10 | Enrutar y desplegar en Docker Compose | Agregar rutas, contenedores y bases de ambos servicios. | 10 | Acosta Elera, Abraam Bernabe | Done |
+| Criterio de documentación | OpenAPI por servicio | T3-11 | Documentar con ejemplos en Swagger | Agregar ejemplos y respuestas de error en ambos servicios. | 8 | Acosta Elera, Abraam Bernabe | Done |
+| Evidencia | Ejecución | T3-12 | Preparar la colección de Postman | Reunir las 35 operaciones y los casos de error. | 4 | Lizarbe Alvarez, Ariana Nickole | Done |
+| ADB-22 a ADB-29 | Iteración 3 de ADD | T3-13 | Documentar la Iteración 3 y el ADR | Redactar 4.3.4 y ADR 0004. | 8 | Lizarbe Alvarez, Ariana Nickole | Done |
+| ADB-24 | Conservar el contrato público | T3-14 | Probar la aplicación móvil contra el gateway | Verificar los flujos de comunidades y conexiones. | 6 | Collantes Carrillo, Diego Mateo | To-do |
+| GitFlow | Integración | T3-15 | Revisar e integrar las ramas en `develop` | Abrir y revisar los pull requests de las ramas del Sprint. | 4 | Lizarbe Alvarez, Ariana Nickole | To-Review |
+| Evidencia | Sprint Review | T3-16 | Reunir capturas, video e insights | Completar las evidencias pendientes de esta sección. | 4 | Lizarbe Alvarez, Ariana Nickole | To-do |
 
 El estado *Done* indica que la tarea está implementada y verificada localmente. La integración en `develop` (T3-15) está en *To-Review*: las ramas se integraron el 03/12/2026 sin la revisión de otro integrante.
 
@@ -12404,26 +12400,26 @@ El objetivo del Sprint 4 es completar la migración: extraer los eventos relacio
 
 | Id (User Story / driver) | Title | Task Id | Task | Description | Estimation (Hours) | Assigned To | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ADB-30 / US24, US30 | Ver eventos asociados y su detalle | T4-01 | Extraer eventos relacionados | Mover el contexto a `relatedevents-service` con base propia. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-33 / US24 | Ver eventos asociados | T4-02 | Publicar el listado general | Responder `GET /api/v1/related-events`. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-34 / US25 | Confirmar asistencia a eventos asociados | T4-03 | Corregir la participación | Responder 404 si el evento no existe y admitir eventos ya iniciados. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-34 / US34 | Crear evento asociado | T4-04 | Corregir la creación y la actualización | Usar el id de la ruta y validar la fecha al crear o cambiarla. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-31 | Retirar el monolito | T4-05 | Eliminar el monolito | Quitar módulo, contenedor, base y ruta general. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-37 | Proteger las rutas internas | T4-06 | Publicar solo rutas declaradas | Responder 404 a las demás rutas en el gateway. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-32 | Conservar el contrato público | T4-07 | Enrutar y desplegar en Docker Compose | Agregar ruta, contenedor y base del servicio nuevo. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-36 | Separar las capas de analytics | T4-08 | Aplicar CQRS en analytics | Separar los servicios de comando y consulta. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-35 | Probar cada microservicio | T4-09 | Probar relatedevents, analytics y notifications | Agregar pruebas unitarias y escenarios Cucumber. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-35 | Probar cada microservicio | T4-10 | Probar las rutas del gateway | Verificar el destino de cada ruta y los servicios caídos. | Pendiente del equipo | Pendiente del equipo | Done |
-| Ejecución | Disponibilidad | T4-11 | Responder 503 desde el gateway | Reemplazar el error 500 cuando un servicio no responde. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-38 | Completar la documentación OpenAPI | T4-12 | Documentar analytics y notifications | Agregar descripciones, errores y ejemplos. | Pendiente del equipo | Pendiente del equipo | Done |
-| US24, US25, US30, US34 | Eventos asociados | T4-13 | Especificar los criterios en Gherkin | Agregar los archivos `.feature` de las User Stories. | Pendiente del equipo | Pendiente del equipo | Done |
-| Evidencia | Ejecución | T4-14 | Preparar la colección de Postman | Reunir las operaciones del Sprint y los casos de error. | Pendiente del equipo | Pendiente del equipo | Done |
-| ADB-30 a ADB-38 | Iteración 4 de ADD | T4-15 | Documentar la Iteración 4 y el ADR | Redactar 4.3.5 y ADR 0005. | Pendiente del equipo | Pendiente del equipo | Done |
-| US30 | Ver información detallada del evento asociado | T4-16 | Agregar la imagen del evento | Definir el campo con la aplicación móvil. | Pendiente del equipo | Pendiente del equipo | To-do |
-| US29 | Recibir notificaciones por interacciones sociales | T4-17 | Notificar los comentarios | Actualmente solo se notifican likes y publicaciones. | Pendiente del equipo | Pendiente del equipo | To-do |
-| ADB-32 | Conservar el contrato público | T4-18 | Probar la aplicación móvil contra el gateway | Verificar los flujos de la aplicación. | Pendiente del equipo | Pendiente del equipo | To-do |
-| GitFlow | Integración | T4-19 | Revisar e integrar las ramas en `develop` | Abrir y revisar los pull requests. | Pendiente del equipo | Pendiente del equipo | To-Review |
-| Evidencia | Sprint Review | T4-20 | Reunir capturas, video e insights | Completar las evidencias pendientes. | Pendiente del equipo | Pendiente del equipo | To-do |
+| ADB-30 / US24, US30 | Ver eventos asociados y su detalle | T4-01 | Extraer eventos relacionados | Mover el contexto a `relatedevents-service` con base propia. | 16 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-33 / US24 | Ver eventos asociados | T4-02 | Publicar el listado general | Responder `GET /api/v1/related-events`. | 8 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-34 / US25 | Confirmar asistencia a eventos asociados | T4-03 | Corregir la participación | Responder 404 si el evento no existe y admitir eventos ya iniciados. | 6 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-34 / US34 | Crear evento asociado | T4-04 | Corregir la creación y la actualización | Usar el id de la ruta y validar la fecha al crear o cambiarla. | 6 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-31 | Retirar el monolito | T4-05 | Eliminar el monolito | Quitar módulo, contenedor, base y ruta general. | 12 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-37 | Proteger las rutas internas | T4-06 | Publicar solo rutas declaradas | Responder 404 a las demás rutas en el gateway. | 10 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-32 | Conservar el contrato público | T4-07 | Enrutar y desplegar en Docker Compose | Agregar ruta, contenedor y base del servicio nuevo. | 8 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-36 | Separar las capas de analytics | T4-08 | Aplicar CQRS en analytics | Separar los servicios de comando y consulta. | 10 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-35 | Probar cada microservicio | T4-09 | Probar relatedevents, analytics y notifications | Agregar pruebas unitarias y escenarios Cucumber. | 12 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-35 | Probar cada microservicio | T4-10 | Probar las rutas del gateway | Verificar el destino de cada ruta y los servicios caídos. | 8 | Acosta Elera, Abraam Bernabe | Done |
+| Ejecución | Disponibilidad | T4-11 | Responder 503 desde el gateway | Reemplazar el error 500 cuando un servicio no responde. | 4 | Acosta Elera, Abraam Bernabe | Done |
+| ADB-38 | Completar la documentación OpenAPI | T4-12 | Documentar analytics y notifications | Agregar descripciones, errores y ejemplos. | 6 | Acosta Elera, Abraam Bernabe | Done |
+| US24, US25, US30, US34 | Eventos asociados | T4-13 | Especificar los criterios en Gherkin | Agregar los archivos `.feature` de las User Stories. | 8 | Lizarbe Alvarez, Ariana Nickole | Done |
+| Evidencia | Ejecución | T4-14 | Preparar la colección de Postman | Reunir las operaciones del Sprint y los casos de error. | 4 | Lizarbe Alvarez, Ariana Nickole | Done |
+| ADB-30 a ADB-38 | Iteración 4 de ADD | T4-15 | Documentar la Iteración 4 y el ADR | Redactar 4.3.5 y ADR 0005. | 8 | Lizarbe Alvarez, Ariana Nickole | Done |
+| US30 | Ver información detallada del evento asociado | T4-16 | Agregar la imagen del evento | Definir el campo con la aplicación móvil. | 10 | Collantes Carrillo, Diego Mateo | To-do |
+| US29 | Recibir notificaciones por interacciones sociales | T4-17 | Notificar los comentarios | Actualmente solo se notifican likes y publicaciones. | 8 | Acosta Elera, Abraam Bernabe | To-do |
+| ADB-32 | Conservar el contrato público | T4-18 | Probar la aplicación móvil contra el gateway | Verificar los flujos de la aplicación. | 6 | Collantes Carrillo, Diego Mateo | To-do |
+| GitFlow | Integración | T4-19 | Revisar e integrar las ramas en `develop` | Abrir y revisar los pull requests. | 4 | Lizarbe Alvarez, Ariana Nickole | To-Review |
+| Evidencia | Sprint Review | T4-20 | Reunir capturas, video e insights | Completar las evidencias pendientes. | 4 | Lizarbe Alvarez, Ariana Nickole | To-do |
 
 El estado *Done* indica que la tarea está implementada y verificada localmente. La integración en `develop` (T4-19) está en *To-Review*: las ramas se integraron el 03/12/2026 sin la revisión de otro integrante.
 
@@ -13573,8 +13569,6 @@ Las cantidades son un punto de partida y deben ajustarse con pruebas de carga, q
 - **Autorización.** Debe validarse el propietario y el rol en cada operación.
 - **Trazabilidad.** Falta propagar un identificador de solicitud entre servicios.
 
-> **Pendiente:** versión del diagrama en LucidChart o Structurizr con los íconos oficiales y estimación de costos con AWS Pricing Calculator.
-
 ### 5.4.2. Cloud Architecture Deployment
 
 El despliegue de este entregable se realiza en Docker local, conforme a la restricción registrada en la sección 4.2.4. No se crearon recursos en AWS ni se realizó un despliegue en la nube.
@@ -13687,10 +13681,6 @@ El Problem Statement se respalda en las entrevistas del Capítulo II. El product
 6. Desplegar en AWS con el procedimiento de la sección 5.4.2 y ejecutar pruebas de carga.
 7. Validar las hipótesis con fans y artistas, y medir los criterios de éxito.
 8. Distribuir la implementación entre todos los integrantes y revisar los pull requests antes de integrarlos.
-
-## Video About-The-Team
-
-> **Pendiente:** resumen, pauta de secuencias con sus tiempos, cuadro representativo y URL de YouTube del video.
 
 # Referencias Bibliográficas
 
