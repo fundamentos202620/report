@@ -19,7 +19,7 @@ NRC: 9199
 <br><br>
 Docente: Daniel Enrique Mori Yzaguirre
 <br><br>
-<strong>Informe de TP1</strong>
+<strong>Informe de Trabajo Final</strong>
 <br><br>
 Startup: StayBits
 <br><br>
@@ -35,7 +35,7 @@ Lizarbe Alvarez, Ariana Nickole (u202311704)
 <br><br>
 <br>
 
-**Octubre, 2026**
+**Diciembre, 2026**
 
 </h3>
 </div>
@@ -9892,7 +9892,7 @@ Las estrategias de descomposición aplicadas fueron Strangler Fig, descomposici�
 | fundamentos202620/report | `feature/add-iteration-2` | `0c84005` | docs(architecture): add iteration 2 with iam-service extraction | Document drivers, design concepts, views, decisions and pending work of the second ADD iteration. | 02/12/2026 |
 | fundamentos202620/report | `feature/add-iteration-2` | `3b1f1c3` | docs(architecture): complete iteration 2 with concerts-service | Update views, decisions, verification results and pending work after extracting concerts. | 02/12/2026 |
 
-> **Pendiente:** los commits están en ramas locales. Tras publicarlos, verificar que los identificadores coincidan y agregar los pull requests.
+> **Pendiente:** agregar los pull requests de las ramas publicadas.
 
 #### 5.3.2.3 Testing Suite Evidence for Sprint Review
 
@@ -10121,7 +10121,7 @@ En `gigmap-acceptance-tests` se agregaron `US10.feature`, `US13.feature` y `US17
 
 Los commits de extracción también trasladan y adaptan las pruebas unitarias y de integración existentes.
 
-> **Pendiente:** captura de la ejecución de las pruebas y del pipeline de GitHub Actions, que aún no se ha ejecutado sobre estas ramas. Los escenarios de US01, US06, US24, US30 y US34 no están automatizados en el backend.
+> **Pendiente:** captura de la ejecución de las pruebas y del pipeline de GitHub Actions. Los escenarios de US01, US06, US24, US30 y US34 no están automatizados en el backend.
 
 #### 5.3.2.4 Execution Evidence for Sprint Review
 
@@ -10963,7 +10963,7 @@ El volumen debe ser nuevo porque el anterior conserva claves foráneas hacia `us
 
 #### 5.3.2.7 Team Collaboration Insights during Sprint
 
-Con corte al 02/12/2026, el trabajo del Sprint está en ramas locales y aún no aparece en los Insights de GitHub.
+Con corte al 02/12/2026, el trabajo del Sprint está publicado en ramas `feature/*` y aún no se integra a `main`, por lo que no aparece en la vista Contributors de GitHub Insights.
 
 | Repositorio | Ramas | Commits |
 | --- | --- | --- |
@@ -11056,7 +11056,7 @@ Además, solo el destinatario puede aceptar una solicitud, no se admite una soli
 | fundamentos202620/report | `feature/add-iteration-3` | `f60fd85` | docs(architecture): add iteration 3 design | Define the drivers, design concepts, interfaces, views and decisions to extract communities and connections from the monolith. | 02/12/2026 |
 | fundamentos202620/report | `feature/add-iteration-3` | `c9ba2df` | docs(architecture): add iteration 3 analysis | Record the verified results of communities and connections, the pending work and the table of contents entries. | 02/12/2026 |
 
-> **Pendiente:** los commits están en ramas locales. Tras publicarlos, verificar que los identificadores coincidan y agregar los pull requests.
+> **Pendiente:** agregar los pull requests de las ramas publicadas.
 
 #### 5.3.3.3 Testing Suite Evidence for Sprint Review
 
@@ -11309,7 +11309,7 @@ Feature: Conectar con otros fans
 
 Los commits de extracción también trasladan y amplían las pruebas unitarias y de integración existentes.
 
-> **Pendiente:** captura de la ejecución de las pruebas y del pipeline de GitHub Actions, que aún no se ha ejecutado sobre estas ramas. Los escenarios de US07 y US21 no están automatizados en el backend.
+> **Pendiente:** captura de la ejecución de las pruebas y del pipeline de GitHub Actions. Los escenarios de US07 y US21 no están automatizados en el backend.
 
 #### 5.3.3.4 Execution Evidence for Sprint Review
 
@@ -12130,7 +12130,7 @@ Las rutas, los contenedores y las bases se agregaron en los commits de extracci�
 
 #### 5.3.3.7 Team Collaboration Insights during Sprint
 
-Con corte al 02/12/2026, el trabajo del Sprint está en ramas locales y aún no aparece en los Insights de GitHub.
+Con corte al 02/12/2026, el trabajo del Sprint está publicado en ramas `feature/*` y aún no se integra a `main`, por lo que no aparece en la vista Contributors de GitHub Insights.
 
 | Repositorio | Ramas | Commits |
 | --- | --- | --- |
@@ -12233,7 +12233,7 @@ También se corrigieron los siguientes problemas:
 | fundamentos202620/report | `feature/add-iteration-4` | `e95fac4` | docs(report): complete iteration 4 analysis | Record build results, execution cases and remaining work. | 02/12/2026 |
 | fundamentos202620/gigmap-acceptance-tests | `feature/add-sprint-4-features` | `74771c4` | docs(features): add related events user stories | Describe US24, US25, US30 and US34 according to the published behavior. | 02/12/2026 |
 
-> **Pendiente:** los commits están en ramas locales. Tras publicarlos, verificar que los identificadores coincidan y agregar los pull requests.
+> **Pendiente:** agregar los pull requests de las ramas publicadas.
 
 #### 5.3.4.3 Testing Suite Evidence for Sprint Review
 
@@ -12518,7 +12518,7 @@ Feature: Recibir notificaciones
 | fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `0b13d0b` | fix(gateway): answer 503 when a service cannot be reached | Replace the generic 500 response and verify it with a stopped service. | 02/12/2026 |
 | fundamentos202620/gigmap-acceptance-tests | `feature/add-sprint-4-features` | `74771c4` | docs(features): add related events user stories | Describe US24, US25, US30 and US34 according to the published behavior. | 02/12/2026 |
 
-> **Pendiente:** captura de la ejecución de las pruebas y del pipeline de GitHub Actions, que aún no se ha ejecutado sobre estas ramas. No se cubre el aviso por comentarios de US29 ni la imagen del evento de US30, que no están implementados.
+> **Pendiente:** captura de la ejecución de las pruebas y del pipeline de GitHub Actions. No se cubre el aviso por comentarios de US29 ni la imagen del evento de US30, que no están implementados.
 
 #### 5.3.4.4 Execution Evidence for Sprint Review
 
@@ -13127,7 +13127,7 @@ El volumen debe ser nuevo porque las bases se crean solo en la primera inicializ
 
 #### 5.3.4.7 Team Collaboration Insights during Sprint
 
-Con corte al 02/12/2026, el trabajo del Sprint está en ramas locales y aún no aparece en los Insights de GitHub.
+Con corte al 02/12/2026, el trabajo del Sprint está publicado en ramas `feature/*` y aún no se integra a `main`, por lo que no aparece en la vista Contributors de GitHub Insights.
 
 | Repositorio | Ramas | Commits |
 | --- | --- | --- |
