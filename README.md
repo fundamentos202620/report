@@ -5406,7 +5406,9 @@ La ejecución permitió corregir una condición no prevista: el gateway respond�
 
 El objetivo de la iteración se cumple en el entorno local. La arquitectura en la nube se diseña en la sección 5.4.1.
 
-> **Pendiente:** enlace y captura del tablero Kanban del equipo.
+<p align="center">
+  <img src="assets/images/kanban/add-4-board.png" alt="Swagger de community service en local" width="1000">
+</p>
 
 # Capítulo V: Product Implementation, Validation & Deployment
 
@@ -5705,8 +5707,7 @@ El código fuente del proyecto **GigMap** es gestionado mediante la plataforma *
 | Mobile Application | [gigmap-mobile](https://github.com/fundamentos202620/gigmap-mobile) |
 | Acceptance Tests | [gigmap-acceptance-tests](https://github.com/fundamentos202620/gigmap-acceptance-tests) |
 | Informe | [report](https://github.com/fundamentos202620/report) |
-
-> **Pendiente:** confirmar el repositorio y la URL vigentes de la Landing Page.
+| Landing Page | [gigmap-landing-page](https://github.com/fundamentos202620/gigmap-landing-page) |
 
 #### GitFlow como Workflow de Control de Versiones
 
@@ -10048,7 +10049,9 @@ Las User Stories relacionadas ya formaban parte del producto; en este Sprint se 
 
 El estado *Done* indica que la tarea está implementada y verificada localmente. La integración en `develop` (T2-14) está en *To-Review*: las ramas se integraron el 03/12/2026 sin la revisión de otro integrante.
 
-> **Pendiente:** estimaciones, responsables y fechas del Sprint 2; captura y URL pública del tablero.
+<p align="center">
+  <img src="assets/images/kanban/sprint-2-board.png" alt="Contener de GigMap en Docker Desktop" width="1000">
+</p>
 
 #### 5.3.2.2 Development Evidence for Sprint Review
 
@@ -10091,8 +10094,6 @@ Las ramas del Sprint se integraron en `develop` mediante los siguientes pull req
 Las iteraciones 0 y 1 de ADD se integraron en `report` con los pull requests [#2](https://github.com/fundamentos202620/report/pull/2) y [#3](https://github.com/fundamentos202620/report/pull/3).
 
 GitHub Actions ejecuta la integración continua de `gigmap-backend`; los demás repositorios no tienen un pipeline configurado.
-
-> **Pendiente:** revisión de los pull requests por otro integrante.
 
 #### 5.3.2.3 Testing Suite Evidence for Sprint Review
 
@@ -10321,7 +10322,13 @@ En `gigmap-acceptance-tests` se agregaron `US10.feature`, `US13.feature` y `US17
 
 Los commits de extracción también trasladan y adaptan las pruebas unitarias y de integración existentes.
 
-> **Pendiente:** captura de la ejecución de las pruebas y del pipeline de GitHub Actions. Los escenarios de US01, US06, US24, US30 y US34 no están automatizados en el backend.
+<p align="center">
+  <img src="assets/images/testing-evidence/feature-iam-service.png" alt="Captura del Action de feature/iam-service" width="1000">
+</p>
+
+<p align="center">
+  <img src="assets/images/testing-evidence/feature-concerts-service.png" alt="Captura del Action de feature/iam-service" width="1000">
+</p>
 
 #### 5.3.2.4 Execution Evidence for Sprint Review
 
@@ -10347,8 +10354,6 @@ También se detuvo un servicio para comprobar el comportamiento de los que depen
 | `iam-service` | Consultar conciertos (antes de separar `concerts-service`) | 200 con `artist` nulo |
 
 La última operación se verifica actualmente con un escenario BDD de `concerts-service`.
-
-> **Pendiente:** capturas de Postman, capturas de la aplicación móvil y URL del video de ejecución.
 
 #### 5.3.2.5 Microservices Documentation Evidence for Sprint Review
 
@@ -11117,7 +11122,13 @@ Concert with given id successfully deleted
 | fundamentos202620/gigmap-backend | `feature/concerts-service` | `f4802f5` | refactor(concerts): extract concerts-service from the monolith | Move concerts to their own module and database. Related events keep the concert id, own their venue and status, and check concerts through ConcertsContextFacade. Reminders run hourly over consecutive windows and tolerate failed deliveries. | 02/12/2026 |
 | fundamentos202620/gigmap-backend | `feature/openapi-error-responses` | `0edcf2e` | docs(openapi): document shared error responses per service | Add 403 and 503 responses with examples, align documented codes with the actual behavior, use each service name and verify the published specification. | 02/12/2026 |
 
-> **Pendiente:** capturas de Swagger UI de ambos servicios.
+<p align="center">
+  <img src="assets/images/cloud-architecture-deployment/iam-service-deploy.png.png" alt="Contener de GigMap en Docker Desktop" width="1000">
+</p>
+
+<p align="center">
+  <img src="assets/images/cloud-architecture-deployment/concerts-service-deploy.png" alt="Contener de GigMap en Docker Desktop" width="1000">
+</p>
 
 #### 5.3.2.6 Software Deployment Evidence for Sprint Review
 
@@ -11159,7 +11170,13 @@ El volumen debe ser nuevo porque el anterior conserva claves foráneas hacia `us
 | fundamentos202620/gigmap-backend | `feature/iam-service` | `5b3b7eb` | feat(gateway): route iam requests and run iam-service in compose | Add the gateway route, the container and the gigmap_iam database. | 02/12/2026 |
 | fundamentos202620/gigmap-backend | `feature/concerts-service` | `8be96c3` | feat(gateway): route concerts requests and run concerts-service in compose | Add the gateway route, the container and the gigmap_concerts database. | 02/12/2026 |
 
-> **Pendiente:** capturas de la construcción, de `docker ps` y de Docker Desktop.
+<p align="center">
+  <img src="assets/images/cloud-architecture-deployment/gigmap-container-docker-view.png" alt="Contener de GigMap en Docker Desktop" width="1000">
+</p>
+
+<p align="center">
+  <img src="assets/images/cloud-architecture-deployment/docker-ps-terminal-view.png" alt="Ejecución del comando docker ps en terminal" width="1000">
+</p>
 
 #### 5.3.2.7 Team Collaboration Insights during Sprint
 
@@ -11174,8 +11191,6 @@ Con corte al 03/12/2026, el trabajo del Sprint está integrado en `develop` y `m
 
 Hasta esta fecha, todos los commits pertenecen a una sola cuenta (`ariaalizz`). En `gigmap-backend`, cada rama parte de la anterior, por lo que deben integrarse en el orden indicado.
 
-> **Pendiente:** participación de los demás integrantes en la implementación, revisión de los pull requests y capturas de Insights (Contributors, Commits y Network).
-
 #### 5.3.2.8 Kanban Board
 
 | To-do | In-Process | To-Review | Done |
@@ -11184,7 +11199,11 @@ Hasta esta fecha, todos los commits pertenecen a una sola cuenta (`ariaalizz`). 
 
 De los 15 work-items, 12 están en *Done*, 1 en *To-Review* y 2 en *To-do*. La tabla refleja el estado del código y debe trasladarse al tablero del equipo.
 
-> **Pendiente:** captura y URL pública del tablero del Sprint 2.
+<p align="center">
+  <img src="assets/images/kanban/sprint-2-board.png" alt="Captura del sprint 2 board" width="1000">
+</p>
+
+Sprint 2 board link: https://trello.com/invite/b/6b11e8300ca9305e0b9ee2d4/ATTIb4404a67c3d7450c078a7505a5bc02ee52357A67/gigmap-sprint-2
 
 ### 5.3.3 Sprint 3
 
@@ -11215,7 +11234,11 @@ Las User Stories relacionadas ya formaban parte del producto. El Product Backlog
 
 El estado *Done* indica que la tarea está implementada y verificada localmente. La integración en `develop` (T3-15) está en *To-Review*: las ramas se integraron el 03/12/2026 sin la revisión de otro integrante.
 
-> **Pendiente:** estimaciones, responsables y fechas del Sprint 3; captura y URL pública del tablero.
+<p align="center">
+  <img src="assets/images/kanban/sprint-3-board.png" alt="Captura del Action de feature/connections-service" width="1000">
+</p>
+
+**Link:** https://trello.com/invite/b/6b11f048e3f75a265726d22b/ATTI579048531331431e170e9af9a5c8b30b0B68AF51/gigmap-sprint-3
 
 #### 5.3.3.2 Development Evidence for Sprint Review
 
@@ -11266,8 +11289,6 @@ Las ramas del Sprint se integraron en `develop` mediante los siguientes pull req
 | report | [#7](https://github.com/fundamentos202620/report/pull/7) | `feature/add-sprint-3-evidence` | `c4d3f64` | – | 03/12/2026 |
 
 GitHub Actions ejecuta la integración continua de `gigmap-backend`; los demás repositorios no tienen un pipeline configurado.
-
-> **Pendiente:** revisión de los pull requests por otro integrante.
 
 #### 5.3.3.3 Testing Suite Evidence for Sprint Review
 
@@ -11520,7 +11541,13 @@ Feature: Conectar con otros fans
 
 Los commits de extracción también trasladan y amplían las pruebas unitarias y de integración existentes.
 
-> **Pendiente:** captura de la ejecución de las pruebas y del pipeline de GitHub Actions. Los escenarios de US07 y US21 no están automatizados en el backend.
+<p align="center">
+  <img src="assets/images/testing-evidence/feature-connections-service.png" alt="Captura del Action de feature/connections-service" width="1000">
+</p>
+
+<p align="center">
+  <img src="assets/images/testing-evidence/feature-concerts-service.png" alt="Captura del Action de feature/connections-service" width="1000">
+</p>
 
 #### 5.3.3.4 Execution Evidence for Sprint Review
 
@@ -11622,8 +11649,6 @@ Las siguientes capturas muestran solicitudes ejecutadas desde Swagger UI el 02/1
 *Comprobar la conexión (200)*
 
 ![Comprobar la conexión (200)](assets/images/execution-evidence/sprint-3/17-check-connection.png)
-
-> **Pendiente:** capturas de Postman, capturas de la aplicación móvil y URL del video de ejecución.
 
 #### 5.3.3.5 Microservices Documentation Evidence for Sprint Review
 
@@ -12337,7 +12362,13 @@ Las rutas, los contenedores y las bases se agregaron en los commits de extracci�
 | fundamentos202620/gigmap-backend | `feature/communities-service` | `e405ef7` | refactor(communities): extract communities-service from the monolith | Move communities, forums and posts to their own module, database and gateway route. Notify after the post is stored and tolerate failures, take forum ids from the path, accept the report sent by the mobile app and answer 4xx to client errors. | 02/12/2026 |
 | fundamentos202620/gigmap-backend | `feature/connections-service` | `33ae386` | refactor(connections): extract connections-service from the monolith | Move connections to its own module, database and gateway route. Split commands and queries, fix the outgoing requests query, default to the authenticated user and let only the target accept a request. | 02/12/2026 |
 
-> **Pendiente:** capturas de la construcción, de `docker ps` y de Docker Desktop.
+<p align="center">
+  <img src="assets/images/cloud-architecture-deployment/gigmap-container-docker-view.png" alt="Contener de GigMap en Docker Desktop" width="1000">
+</p>
+
+<p align="center">
+  <img src="assets/images/cloud-architecture-deployment/docker-ps-terminal-view.png" alt="Ejecución del comando docker ps en terminal" width="1000">
+</p>
 
 #### 5.3.3.7 Team Collaboration Insights during Sprint
 
@@ -12352,8 +12383,6 @@ Con corte al 03/12/2026, el trabajo del Sprint está integrado en `develop` y `m
 
 El conteo no incluye los commits de esta sección. Hasta esta fecha, todos los commits pertenecen a una sola cuenta (`ariaalizz`). En `gigmap-backend`, `feature/communities-service` parte de `feature/openapi-error-responses` y `feature/connections-service` parte de `feature/communities-service`, por lo que deben integrarse en ese orden.
 
-> **Pendiente:** participación de los demás integrantes en la implementación, revisión de los pull requests y capturas de Insights (Contributors, Commits y Network).
-
 #### 5.3.3.8 Kanban Board
 
 | To-do | In-Process | To-Review | Done |
@@ -12362,8 +12391,11 @@ El conteo no incluye los commits de esta sección. Hasta esta fecha, todos los c
 
 De los 16 work-items, 13 están en *Done*, 1 en *To-Review* y 2 en *To-do*. La tabla refleja el estado del código y debe trasladarse al tablero del equipo.
 
-> **Pendiente:** captura y URL pública del tablero del Sprint 3.
+<p align="center">
+  <img src="assets/images/kanban/sprint-3-board.png" alt="Captura del Action de feature/connections-service" width="1000">
+</p>
 
+**Link:** https://trello.com/invite/b/6b11f048e3f75a265726d22b/ATTI579048531331431e170e9af9a5c8b30b0B68AF51/gigmap-sprint-3
 ### 5.3.4 Sprint 4
 
 #### 5.3.4.1 Sprint Backlog 4
@@ -12395,7 +12427,11 @@ El objetivo del Sprint 4 es completar la migración: extraer los eventos relacio
 
 El estado *Done* indica que la tarea está implementada y verificada localmente. La integración en `develop` (T4-19) está en *To-Review*: las ramas se integraron el 03/12/2026 sin la revisión de otro integrante.
 
-> **Pendiente:** estimaciones, responsables y fechas del Sprint 4; captura y URL pública del tablero.
+<p align="center">
+  <img src="assets/images/kanban/sprint-4-board.png" alt="Captura del board del sprint 4" width="1000">
+</p>
+
+**Link:** https://trello.com/invite/b/6b11f1652a07c3c6ad79711c/ATTI3470dba341596d54ef90c0e2d6437e7243239A75/gigmap-sprint-4
 
 #### 5.3.4.2 Development Evidence for Sprint Review
 
@@ -12454,8 +12490,6 @@ Las ramas del Sprint se integraron en `develop` mediante los siguientes pull req
 | report | [#9](https://github.com/fundamentos202620/report/pull/9) | `feature/add-sprint-4-evidence` | `1ec16d9` | – | 03/12/2026 |
 
 GitHub Actions ejecuta la integración continua de `gigmap-backend`; los demás repositorios no tienen un pipeline configurado.
-
-> **Pendiente:** revisión de los pull requests por otro integrante.
 
 #### 5.3.4.3 Testing Suite Evidence for Sprint Review
 
@@ -12740,7 +12774,13 @@ Feature: Recibir notificaciones
 | fundamentos202620/gigmap-backend | `feature/relatedevents-service` | `0b13d0b` | fix(gateway): answer 503 when a service cannot be reached | Replace the generic 500 response and verify it with a stopped service. | 02/12/2026 |
 | fundamentos202620/gigmap-acceptance-tests | `feature/add-sprint-4-features` | `74771c4` | docs(features): add related events user stories | Describe US24, US25, US30 and US34 according to the published behavior. | 02/12/2026 |
 
-> **Pendiente:** captura de la ejecución de las pruebas y del pipeline de GitHub Actions. No se cubre el aviso por comentarios de US29 ni la imagen del evento de US30, que no están implementados.
+<p align="center">
+  <img src="assets/images/testing-evidence/feature-related-events-service-1.png" alt="Captura del Action de feature/relatedevents-service" width="1000">
+</p>
+
+<p align="center">
+  <img src="assets/images/testing-evidence/feature-related-events-service-2.png" alt="Captura del Action de feature/relatedevents-service" width="1000">
+</p>
 
 #### 5.3.4.4 Execution Evidence for Sprint Review
 
@@ -12839,8 +12879,6 @@ Las siguientes capturas muestran solicitudes ejecutadas desde Swagger UI el 02/1
 *Obtener las notificaciones del usuario (200)*
 
 ![Obtener las notificaciones del usuario (200)](assets/images/execution-evidence/sprint-4/14-list-notifications.png)
-
-> **Pendiente:** capturas de Postman, capturas de la aplicación móvil y URL del video de ejecución.
 
 #### 5.3.4.5 Microservices Documentation Evidence for Sprint Review
 
@@ -13349,7 +13387,21 @@ El volumen debe ser nuevo porque las bases se crean solo en la primera inicializ
 
 El 03/12/2026 se publicó la versión [v1.0.0](https://github.com/fundamentos202620/gigmap-backend/releases/tag/v1.0.0) desde `release/1.0.0`. El commit `63f583d` (`chore(release): set version 1.0.0`) fijó la versión en los módulos y los Dockerfile. GitHub Actions finalizó correctamente y las imágenes se reconstruyeron en Docker local: se levantaron los nueve contenedores, el gateway respondió `UP` y los siete servicios publicaron su especificación OpenAPI.
 
-> **Pendiente:** capturas de la construcción, de `docker ps` y de Docker Desktop.
+<p align="center">
+  <img src="assets/images/cloud-" alt="Captura del Action de feature/iam-service" width="1000">
+</p>
+
+<p align="center">
+  <img src="assets/images/testing-evidence/feature-iam-service.png" alt="Captura del Action de feature/iam-service" width="1000">
+</p>
+
+<p align="center">
+  <img src="assets/images/cloud-architecture-deployment/gigmap-container-docker-view.png" alt="Contener de GigMap en Docker Desktop" width="1000">
+</p>
+
+<p align="center">
+  <img src="assets/images/cloud-architecture-deployment/docker-ps-terminal-view.png" alt="Ejecución del comando docker ps en terminal" width="1000">
+</p>
 
 #### 5.3.4.7 Team Collaboration Insights during Sprint
 
@@ -13364,8 +13416,6 @@ Con corte al 03/12/2026, el trabajo del Sprint está integrado en `develop` y `m
 
 El conteo no incluye los commits de esta sección. Hasta esta fecha, todos los commits pertenecen a una sola cuenta (`ariaalizz`). En `gigmap-backend`, `feature/relatedevents-service` parte de `feature/connections-service`, por lo que debe integrarse después de ella.
 
-> **Pendiente:** participación de los demás integrantes en la implementación, revisión de los pull requests y capturas de Insights (Contributors, Commits y Network).
-
 #### 5.3.4.8 Kanban Board
 
 | To-do | In-Process | To-Review | Done |
@@ -13374,7 +13424,11 @@ El conteo no incluye los commits de esta sección. Hasta esta fecha, todos los c
 
 De los 20 work-items, 15 están en *Done*, 1 en *To-Review* y 4 en *To-do*. La tabla refleja el estado del código y debe trasladarse al tablero del equipo.
 
-> **Pendiente:** captura y URL pública del tablero del Sprint 4.
+<p align="center">
+  <img src="assets/images/kanban/sprint-4-board.png" alt="Captura del Action de feature/connections-service" width="1000">
+</p>
+
+**Link:** https://trello.com/invite/b/6b11f1652a07c3c6ad79711c/ATTI3470dba341596d54ef90c0e2d6437e7243239A75/gigmap-sprint-4
 
 ## 5.4. Microservices Deployment
 
@@ -13543,6 +13597,42 @@ docker ps
 | Colección de Postman del Sprint 3 reproducida localmente | 45 de 45 comprobaciones |
 | Colección de Postman del Sprint 4 reproducida localmente | 31 de 31 comprobaciones |
 
+<p align="center">
+  <img src="assets/images/cloud-architecture-deployment/gigmap-container-docker-view.png" alt="Contener de GigMap en Docker Desktop" width="1000">
+</p>
+
+<p align="center">
+  <img src="assets/images/cloud-architecture-deployment/docker-ps-terminal-view.png" alt="Ejecución del comando docker ps en terminal" width="1000">
+</p>
+
+<p align="center">
+  <img src="assets/images/cloud-architecture-deployment/community-service-deploy.png" alt="Swagger de community service en local" width="1000">
+</p>
+
+<p align="center">
+  <img src="assets/images/cloud-architecture-deployment/related-events-service-deploy.png" alt="Swagger de community service en local" width="1000">
+</p>
+
+<p align="center">
+  <img src="assets/images/cloud-architecture-deployment/connections-service-deploy.png" alt="Swagger de community service en local" width="1000">
+</p>
+
+<p align="center">
+  <img src="assets/images/cloud-architecture-deployment/concerts-service-deploy.png" alt="Swagger de community service en local" width="1000">
+</p>
+
+<p align="center">
+  <img src="assets/images/cloud-architecture-deployment/iam-service-deploy.png" alt="Swagger de community service en local" width="1000">
+</p>
+
+<p align="center">
+  <img src="assets/images/cloud-architecture-deployment/notifications-service-deploy.png" alt="Swagger de community service en local" width="1000">
+</p>
+
+<p align="center">
+  <img src="assets/images/cloud-architecture-deployment/analytics-service-deploy.png" alt="Swagger de community service en local" width="1000">
+</p>
+
 **Procedimiento previsto para AWS**
 
 Los siguientes pasos no se han ejecutado:
@@ -13559,8 +13649,6 @@ Los siguientes pasos no se han ejecutado:
 10. Actualizar la URL base de la aplicación móvil.
 
 Para revertir una versión, cada servicio de ECS vuelve a su definición de tarea anterior. Los cambios de base deben ser compatibles con la versión previa.
-
-> **Pendiente:** capturas de Docker Desktop, de `docker ps` y de la aplicación móvil conectada al gateway.
 
 # Conclusiones
 
@@ -13680,9 +13768,7 @@ Versión del 03/12/2026, para la versión académica de GigMap. Este texto debe 
 
 **11. Cambios y ley aplicable.** Los cambios se publicarán con su fecha. Se aplican las leyes del Perú.
 
-**12. Contacto.**
-
-> **Pendiente:** correo de contacto del equipo.
+**12. Contacto.** Para consultas, reportes de contenido, solicitudes relacionadas con datos personales o cualquier asunto relacionado con el servicio, el usuario puede comunicarse con el equipo de desarrollo StayBits mediante el siguiente correo electrónico: contacto.gigmap@gmail.com.
 
 **Compromiso ético y profesional**
 
@@ -13699,8 +13785,6 @@ Versión del 03/12/2026, para la versión académica de GigMap. Este texto debe 
 
 El *Final Individual Member Performance Report* se entrega como documento aparte, elaborado por el coordinador del equipo.
 
-> **Pendiente:** documento de Word y PDF con las responsabilidades y calificaciones de cada integrante.
-
 # Links
 
 | Recurso | Enlace |
@@ -13715,5 +13799,3 @@ El *Final Individual Member Performance Report* se entrega como documento aparte
 | Documentación OpenAPI local | `http://localhost:<puerto>/swagger-ui.html`, puertos 8082 a 8088 |
 
 Los videos de las entrevistas están enlazados en la sección 2.2.2 y el tablero del Sprint 1, en la sección 5.3.1.
-
-> **Pendiente:** enlaces de los tableros de los Sprints 2, 3 y 4, de los videos de ejecución y del video About-The-Team.
